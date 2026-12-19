@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { and, eq } from "drizzle-orm";
-import { getAuth } from "@/lib/auth";
+import { getAuth, getAuthDiagnostics } from "@/lib/auth";
 import { getDb } from "@/db";
 import { pairedDevices, user, userProfiles, userProgress } from "@/db/schema";
 
@@ -9,13 +9,17 @@ export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
   const auth = getAuth();
   const db = getDb();
+  const diagnostics = getAuthDiagnostics();
   if (!auth || !db) {
-    return NextResponse.json({ configured: false }, { status: 200 });
+    return NextResponse.json({ configured: false, diagnostics }, { status: 200 });
   }
 
   const session = await auth.api.getSession({ headers: request.headers });
   if (!session?.user) {
-    return NextResponse.json({ configured: true, authenticated: false }, { status: 200 });
+    return NextResponse.json(
+      { configured: true, authenticated: false, diagnostics },
+      { status: 200 }
+    );
   }
 
   const profiles = await db

@@ -16,6 +16,15 @@ interface PairedDeviceRow {
   lastSeenAt: string;
 }
 
+interface AuthDiagnosticsState {
+  configured: boolean;
+  hasDatabase: boolean;
+  hasGoogleClientId: boolean;
+  hasGoogleClientSecret: boolean;
+  hasAuthSecret: boolean;
+  callbackUrl: string;
+}
+
 const LOCAL_PROFILE_KEY = "epoch_local_profile_v1";
 
 export const ProfileWorkspace: React.FC = () => {
@@ -31,6 +40,8 @@ export const ProfileWorkspace: React.FC = () => {
 
   const [tab, setTab] = useState<ProfileTab>("profile");
   const [authConfigured, setAuthConfigured] = useState(false);
+  const [authDiagnostics, setAuthDiagnostics] = useState<AuthDiagnosticsState | null>(null);
+  const [isSigningIn, setIsSigningIn] = useState(false);
   const [authenticated, setAuthenticated] = useState(false);
   const [pairedDevices, setPairedDevices] = useState<PairedDeviceRow[]>([]);
 
@@ -76,6 +87,9 @@ export const ProfileWorkspace: React.FC = () => {
       .then((res) => res.json())
       .then((data) => {
         setAuthConfigured(Boolean(data.configured));
+        if (data.diagnostics) {
+          setAuthDiagnostics(data.diagnostics);
+        }
         setAuthenticated(Boolean(data.authenticated));
         if (data.authenticated && data.profile) {
           setUsername(data.profile.username || "epoch-learner");
@@ -222,6 +236,24 @@ export const ProfileWorkspace: React.FC = () => {
     setStatusMessage("Data lokal dan sesi akun berhasil dibersihkan.");
   };
 
+  const handleGoogleSignIn = async () => {
+    setIsSigningIn(true);
+    setStatusMessage(null);
+    const result = await triggerGoogleSignIn("/profile");
+    if (!result.ok) {
+      const missing: string[] = [];
+      if (authDiagnostics && !authDiagnostics.hasDatabase) missing.push("DATABASE_URL");
+      if (authDiagnostics && !authDiagnostics.hasGoogleClientId) missing.push("GOOGLE_CLIENT_ID");
+      if (authDiagnostics && !authDiagnostics.hasGoogleClientSecret) missing.push("GOOGLE_CLIENT_SECRET");
+      const detail =
+        missing.length > 0
+          ? `Environment Vercel belum terpasang atau belum di-redeploy: ${missing.join(", ")}.`
+          : result.error || "Gagal menghubungkan ke Google OAuth.";
+      setStatusMessage(detail);
+      setIsSigningIn(false);
+    }
+  };
+
   const tabs: { id: ProfileTab; label: string }[] = [
     { id: "profile", label: "Profil & Preferensi" },
     { id: "connections", label: "Akun, Drive & Perangkat" },
@@ -243,10 +275,15 @@ export const ProfileWorkspace: React.FC = () => {
           {!authenticated && (
             <button
               type="button"
-              onClick={() => void triggerGoogleSignIn("/profile")}
-              className="epoch-btn-primary px-4 py-2 text-[13px] min-h-[44px]"
+              disabled={isSigningIn}
+              onClick={() => void handleGoogleSignIn()}
+              className="epoch-btn-primary px-4 py-2 text-[13px] min-h-[44px] disabled:opacity-60"
             >
-              {authConfigured ? "Masuk dengan Google SSO" : "Masuk Google SSO (Perlu Env)"}
+              {isSigningIn
+                ? "Menghubungkan ke Google..."
+                : authConfigured
+                ? "Masuk dengan Google SSO"
+                : "Masuk Google SSO (Perlu Env)"}
             </button>
           )}
           <Link
@@ -257,6 +294,36 @@ export const ProfileWorkspace: React.FC = () => {
           </Link>
         </div>
       </header>
+
+      {!authenticated && authDiagnostics && !authDiagnostics.configured && (
+        <div className="epoch-card space-y-2 border-accent-border bg-elevated">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-accent-ink">
+            Status Konfigurasi Google SSO Server
+          </p>
+          <p className="text-[13px] text-ink-secondary">
+            Tambahkan variabel berikut di Vercel Settings &rarr; Environment Variables lalu{" "}
+            <strong className="text-ink">Redeploy</strong> agar login Google aktif:
+          </p>
+          <ul className="flex flex-wrap gap-3 font-mono text-[12px]">
+            <li className={authDiagnostics.hasDatabase ? "text-forest-ink" : "text-accent-ink"}>
+              {authDiagnostics.hasDatabase ? "[OK]" : "[KURANG]"} DATABASE_URL
+            </li>
+            <li className={authDiagnostics.hasGoogleClientId ? "text-forest-ink" : "text-accent-ink"}>
+              {authDiagnostics.hasGoogleClientId ? "[OK]" : "[KURANG]"} GOOGLE_CLIENT_ID
+            </li>
+            <li className={authDiagnostics.hasGoogleClientSecret ? "text-forest-ink" : "text-accent-ink"}>
+              {authDiagnostics.hasGoogleClientSecret ? "[OK]" : "[KURANG]"} GOOGLE_CLIENT_SECRET
+            </li>
+            <li className={authDiagnostics.hasAuthSecret ? "text-forest-ink" : "text-ink-muted"}>
+              {authDiagnostics.hasAuthSecret ? "[OK]" : "[OPSIONAL]"} BETTER_AUTH_SECRET
+            </li>
+          </ul>
+          <p className="text-[12px] text-ink-muted">
+            Redirect URI di Google Cloud Console:{" "}
+            <code className="font-mono text-ink">{authDiagnostics.callbackUrl}</code>
+          </p>
+        </div>
+      )}
 
       {showMergePrompt && (
         <div

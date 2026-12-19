@@ -12,7 +12,7 @@ export function isDatabaseConfigured(): boolean {
 export function getDb(): NeonHttpDatabase<typeof schema> | null {
   if (!isDatabaseConfigured()) return null;
   if (!cachedDb) {
-    const sql = neon(process.env.DATABASE_URL!);
+    const sql = neon(process.env.DATABASE_URL!.trim());
     cachedDb = drizzle(sql, { schema });
   }
   return cachedDb;
