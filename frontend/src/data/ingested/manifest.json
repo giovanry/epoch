@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-12-15T14:50:45.026Z",
+  "notebooksCount": 49,
+  "lessonsCount": 30,
+  "usefulLinksCount": 110,
+  "videosCount": 57,
+  "categories": {
+    "Dasar Data Science": 11,
+    "Latihan EDA & Data": 10,
+    "Classical ML & Scikit-Learn": 12,
+    "Studi Kasus Komparasi": 1,
+    "Deep Learning From Scratch": 7,
+    "Deep Learning Praktis": 8
+  }
+}

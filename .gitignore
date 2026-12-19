@@ -32,8 +32,8 @@ venv/
 
 # Ingestion scratch cache & local raw study materials
 scripts/ingest/_cache/
-materials/
-data/
+/materials/
+/data/
 
 # OS & agent metadata
 .DS_Store

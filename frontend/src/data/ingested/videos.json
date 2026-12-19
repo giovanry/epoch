@@ -1,0 +1,886 @@
+[
+  {
+    "id": "vid-rfscVS0vtbw",
+    "youtubeId": "rfscVS0vtbw",
+    "title": "Python Core & Data Structures (Full Course)",
+    "channel": "freeCodeCamp",
+    "seriesName": "Python Foundations",
+    "topicTags": [
+      "python-memory-vectors",
+      "cs50p-functions-variables",
+      "python-ml"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-D6xkbGLQesk",
+    "youtubeId": "D6xkbGLQesk",
+    "title": "Big-O Asymptotic Complexity & Hash Tables",
+    "channel": "CS Dojo",
+    "seriesName": "Python Foundations",
+    "topicTags": [
+      "py-bigo-complexity"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-JP7ITIXGpHk",
+    "youtubeId": "JP7ITIXGpHk",
+    "title": "CS50P Functions & Pandas DataFrames",
+    "channel": "Harvard CS50 / Corey Schafer",
+    "seriesName": "CS50P / Python",
+    "topicTags": [
+      "cs50p-functions-variables",
+      "pandas-data-cleaning"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-_b6NgY_pMdw",
+    "youtubeId": "_b6NgY_pMdw",
+    "title": "Conditionals & Exploratory Data Statistics",
+    "channel": "Python Tutorials",
+    "seriesName": "CS50P / Python",
+    "topicTags": [
+      "cs50p-conditionals",
+      "exploratory-statistics"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid--7xg8pGcP6w",
+    "youtubeId": "-7xg8pGcP6w",
+    "title": "Train-Test Splitting & Preventing Leakage",
+    "channel": "StatQuest",
+    "seriesName": "Data Science",
+    "topicTags": [
+      "data-splitting-leakage"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-aircAruvnKk",
+    "youtubeId": "aircAruvnKk",
+    "title": "Linear Algebra Matrices & Dot Products",
+    "channel": "MIT / 3B1B Review",
+    "seriesName": "Mathematics for AI",
+    "topicTags": [
+      "linear-algebra-matrices",
+      "math-linalg"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z",
+    "replacedFrom": "WvhQxXnnpk8"
+  },
+  {
+    "id": "vid-aircAruvnKk",
+    "youtubeId": "aircAruvnKk",
+    "title": "Multivariate Gradients & Chain Rule",
+    "channel": "Calculus Visualized",
+    "seriesName": "Mathematics for AI",
+    "topicTags": [
+      "multivariate-calculus-gradients",
+      "math-calc"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z",
+    "replacedFrom": "fR_P3mngoxg"
+  },
+  {
+    "id": "vid-aircAruvnKk",
+    "youtubeId": "aircAruvnKk",
+    "title": "Gradient Descent & Learning Rate Stability",
+    "channel": "StatQuest",
+    "seriesName": "Mathematics for AI",
+    "topicTags": [
+      "gradient-descent-optimization"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z",
+    "replacedFrom": "tIrcGEbpt48"
+  },
+  {
+    "id": "vid-aircAruvnKk",
+    "youtubeId": "aircAruvnKk",
+    "title": "Loss Functions, Bias-Variance & L1/L2 Regularization",
+    "channel": "StatQuest",
+    "seriesName": "Classical ML",
+    "topicTags": [
+      "loss-functions-regularization"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z",
+    "replacedFrom": "e4Wq_u2U-dY"
+  },
+  {
+    "id": "vid-aircAruvnKk",
+    "youtubeId": "aircAruvnKk",
+    "title": "ROC-AUC, F1 Score & Validation Tuning",
+    "channel": "StatQuest",
+    "seriesName": "Classical ML",
+    "topicTags": [
+      "complexity-validation-tuning",
+      "roc-auc-f1-evaluation"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z",
+    "replacedFrom": "hy3ZdJduqJU"
+  },
+  {
+    "id": "vid-jYdJDICpQ_0",
+    "youtubeId": "jYdJDICpQ_0",
+    "playlistId": "PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+    "title": "TA Lecture 1: Linear Algebra Review",
+    "channel": "Stanford Online",
+    "seriesName": "Stanford CS229",
+    "topicTags": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics",
+      "math-linalg"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-UzxYlbK2c7E",
+    "youtubeId": "UzxYlbK2c7E",
+    "playlistId": "PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+    "title": "Lecture 1: Introduction (Machine Learning)",
+    "channel": "Stanford Online",
+    "seriesName": "Stanford CS229",
+    "topicTags": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics",
+      "math-linalg"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-5u4G23_OohI",
+    "youtubeId": "5u4G23_OohI",
+    "playlistId": "PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+    "title": "Lecture 2: Linear Regression & Gradient Descent",
+    "channel": "Stanford Online",
+    "seriesName": "Stanford CS229",
+    "topicTags": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics",
+      "math-linalg"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-jGwO_UgTS7I",
+    "youtubeId": "jGwO_UgTS7I",
+    "playlistId": "PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+    "title": "Stanford CS229: Machine Learning Lecture 1 - Andrew Ng (Autumn 2018)",
+    "channel": "Stanford Online",
+    "seriesName": "Stanford CS229",
+    "topicTags": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics",
+      "math-linalg"
+    ],
+    "embeddable": false,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-4b4MUYve_U8",
+    "youtubeId": "4b4MUYve_U8",
+    "playlistId": "PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+    "title": "Stanford CS229: Machine Learning - Linear Regression and Gradient Descent |  Lecture 2 (Autumn 2018)",
+    "channel": "Stanford Online",
+    "seriesName": "Stanford CS229",
+    "topicTags": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics",
+      "math-linalg"
+    ],
+    "embeddable": false,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-het9HFqo1TQ",
+    "youtubeId": "het9HFqo1TQ",
+    "playlistId": "PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+    "title": "Locally Weighted & Logistic Regression | Stanford CS229: Machine Learning - Lecture 3 (Autumn 2018)",
+    "channel": "Stanford Online",
+    "seriesName": "Stanford CS229",
+    "topicTags": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics",
+      "math-linalg"
+    ],
+    "embeddable": false,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-iZTeva0WSTQ",
+    "youtubeId": "iZTeva0WSTQ",
+    "playlistId": "PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+    "title": "Lecture 4 - Perceptron & Generalized Linear Model | Stanford CS229: Machine Learning (Autumn 2018)",
+    "channel": "Stanford Online",
+    "seriesName": "Stanford CS229",
+    "topicTags": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics",
+      "math-linalg"
+    ],
+    "embeddable": false,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-nt63k3bfXS0",
+    "youtubeId": "nt63k3bfXS0",
+    "playlistId": "PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+    "title": "Lecture 5 - GDA & Naive Bayes | Stanford CS229: Machine Learning Andrew Ng (Autumn 2018)",
+    "channel": "Stanford Online",
+    "seriesName": "Stanford CS229",
+    "topicTags": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics",
+      "math-linalg"
+    ],
+    "embeddable": false,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-lDwow4aOrtg",
+    "youtubeId": "lDwow4aOrtg",
+    "playlistId": "PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+    "title": "Lecture 6 - Support Vector Machines | Stanford CS229: Machine Learning Andrew Ng (Autumn 2018)",
+    "channel": "Stanford Online",
+    "seriesName": "Stanford CS229",
+    "topicTags": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics",
+      "math-linalg"
+    ],
+    "embeddable": false,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-8NYoQiRANpg",
+    "youtubeId": "8NYoQiRANpg",
+    "playlistId": "PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+    "title": "Lecture 7 - Kernels | Stanford CS229: Machine Learning Andrew Ng (Autumn 2018)",
+    "channel": "Stanford Online",
+    "seriesName": "Stanford CS229",
+    "topicTags": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics",
+      "math-linalg"
+    ],
+    "embeddable": false,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-rjbkWSTjHzM",
+    "youtubeId": "rjbkWSTjHzM",
+    "playlistId": "PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+    "title": "Lecture 8 - Data Splits, Models & Cross-Validation | Stanford CS229: Machine Learning (Autumn 2018)",
+    "channel": "Stanford Online",
+    "seriesName": "Stanford CS229",
+    "topicTags": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics",
+      "math-linalg"
+    ],
+    "embeddable": false,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-iVOxMcumR4A",
+    "youtubeId": "iVOxMcumR4A",
+    "playlistId": "PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+    "title": "Discussion Section: Learning Theory | Stanford CS229: Machine Learning (Autumn 2018)",
+    "channel": "Stanford Online",
+    "seriesName": "Stanford CS229",
+    "topicTags": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics",
+      "math-linalg"
+    ],
+    "embeddable": false,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-wr9gUr-eWdA",
+    "youtubeId": "wr9gUr-eWdA",
+    "playlistId": "PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+    "title": "Lecture 9 - Decision Trees and Ensemble Methods | Stanford CS229: Machine Learning (Autumn 2018)",
+    "channel": "Stanford Online",
+    "seriesName": "Stanford CS229",
+    "topicTags": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics",
+      "math-linalg"
+    ],
+    "embeddable": false,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-MfIjxPh6Pys",
+    "youtubeId": "MfIjxPh6Pys",
+    "playlistId": "PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+    "title": "Lecture 10 - Introduction to Neural Networks | Stanford CS229: Machine Learning (Autumn 2018)",
+    "channel": "Stanford Online",
+    "seriesName": "Stanford CS229",
+    "topicTags": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics",
+      "math-linalg"
+    ],
+    "embeddable": false,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-zUazLXZZA2U",
+    "youtubeId": "zUazLXZZA2U",
+    "playlistId": "PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+    "title": "Lecture 11 - Backprop & Improving Neural Networks | Stanford CS229: Machine Learning (Autumn 2018)",
+    "channel": "Stanford Online",
+    "seriesName": "Stanford CS229",
+    "topicTags": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics",
+      "math-linalg"
+    ],
+    "embeddable": false,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-ORrStCArmP4",
+    "youtubeId": "ORrStCArmP4",
+    "playlistId": "PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+    "title": "Lecture 12 - Debugging ML Models and Error Analysis | Stanford CS229: Machine Learning (Autumn 2018)",
+    "channel": "Stanford Online",
+    "seriesName": "Stanford CS229",
+    "topicTags": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics",
+      "math-linalg"
+    ],
+    "embeddable": false,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-rVfZHWTwXSA",
+    "youtubeId": "rVfZHWTwXSA",
+    "playlistId": "PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+    "title": "Lecture 13 - Expectation-Maximization Algorithms | Stanford CS229: Machine Learning (Autumn 2018)",
+    "channel": "Stanford Online",
+    "seriesName": "Stanford CS229",
+    "topicTags": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics",
+      "math-linalg"
+    ],
+    "embeddable": false,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-tw6cmL5STuY",
+    "youtubeId": "tw6cmL5STuY",
+    "playlistId": "PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+    "title": "Lecture 14 - EM Algorithm & Factor Analysis | Stanford CS229: Machine Learning Andrew Ng -Autumn2018",
+    "channel": "Stanford Online",
+    "seriesName": "Stanford CS229",
+    "topicTags": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics",
+      "math-linalg"
+    ],
+    "embeddable": false,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-aircAruvnKk",
+    "youtubeId": "aircAruvnKk",
+    "playlistId": "PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+    "title": "Chapter 1: But what is a neural network?",
+    "channel": "3Blue1Brown",
+    "seriesName": "3Blue1Brown",
+    "topicTags": [
+      "dl-core",
+      "nlp-transformers",
+      "math-calc",
+      "neural-networks-backprop"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-IHZwWFHWa-w",
+    "youtubeId": "IHZwWFHWa-w",
+    "playlistId": "PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+    "title": "Chapter 2: Gradient descent, how neural networks learn",
+    "channel": "3Blue1Brown",
+    "seriesName": "3Blue1Brown",
+    "topicTags": [
+      "dl-core",
+      "nlp-transformers",
+      "math-calc",
+      "neural-networks-backprop"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-Ilg3gGewQ5U",
+    "youtubeId": "Ilg3gGewQ5U",
+    "playlistId": "PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+    "title": "Chapter 3: Backpropagation, intuitively",
+    "channel": "3Blue1Brown",
+    "seriesName": "3Blue1Brown",
+    "topicTags": [
+      "dl-core",
+      "nlp-transformers",
+      "math-calc",
+      "neural-networks-backprop"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-tIeHLnjs5U8",
+    "youtubeId": "tIeHLnjs5U8",
+    "playlistId": "PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+    "title": "Chapter 4: Backpropagation calculus",
+    "channel": "3Blue1Brown",
+    "seriesName": "3Blue1Brown",
+    "topicTags": [
+      "dl-core",
+      "nlp-transformers",
+      "math-calc",
+      "neural-networks-backprop"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-wjZofJX0v4M",
+    "youtubeId": "wjZofJX0v4M",
+    "playlistId": "PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+    "title": "Chapter 5: Transformers, the tech behind LLMs",
+    "channel": "3Blue1Brown",
+    "seriesName": "3Blue1Brown",
+    "topicTags": [
+      "dl-core",
+      "nlp-transformers",
+      "math-calc",
+      "neural-networks-backprop"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-eMlx5fFNoYc",
+    "youtubeId": "eMlx5fFNoYc",
+    "playlistId": "PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+    "title": "Chapter 6: Attention in transformers, visually explained",
+    "channel": "3Blue1Brown",
+    "seriesName": "3Blue1Brown",
+    "topicTags": [
+      "dl-core",
+      "nlp-transformers",
+      "math-calc",
+      "neural-networks-backprop"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-LPZh9BOjkQs",
+    "youtubeId": "LPZh9BOjkQs",
+    "playlistId": "PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+    "title": "Large Language Models explained briefly",
+    "channel": "3Blue1Brown",
+    "seriesName": "3Blue1Brown",
+    "topicTags": [
+      "dl-core",
+      "nlp-transformers",
+      "math-calc",
+      "neural-networks-backprop"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-9-Jl0dxWQs8",
+    "youtubeId": "9-Jl0dxWQs8",
+    "playlistId": "PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+    "title": "How might LLMs store facts | Deep Learning Chapter 7",
+    "channel": "3Blue1Brown",
+    "seriesName": "3Blue1Brown",
+    "topicTags": [
+      "dl-core",
+      "nlp-transformers",
+      "math-calc",
+      "neural-networks-backprop"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-GlYgs6v2YfU",
+    "youtubeId": "GlYgs6v2YfU",
+    "playlistId": "PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+    "title": "Cross-entropy: Compression ratios as loss functions | Compression is Intelligence, part 2",
+    "channel": "3Blue1Brown",
+    "seriesName": "3Blue1Brown",
+    "topicTags": [
+      "dl-core",
+      "nlp-transformers",
+      "math-calc",
+      "neural-networks-backprop"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-iv-5mZ_9CPY",
+    "youtubeId": "iv-5mZ_9CPY",
+    "playlistId": "PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+    "title": "But how do AI images and videos actually work? | Guest video by Welch Labs",
+    "channel": "3Blue1Brown",
+    "seriesName": "3Blue1Brown",
+    "topicTags": [
+      "dl-core",
+      "nlp-transformers",
+      "math-calc",
+      "neural-networks-backprop"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-gGxe2mN3kAg",
+    "youtubeId": "gGxe2mN3kAg",
+    "playlistId": "PLfYUBJiXbdtSvpQjSnJJ_PmDQB_VyT5iU",
+    "title": "Lesson 0: Practical Deep Learning for Coders",
+    "channel": "Jeremy Howard (fast.ai)",
+    "seriesName": "fast.ai",
+    "topicTags": [
+      "dl-core",
+      "cv-resnet",
+      "mlops-deploy",
+      "gbdt-boosting"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-8SF_h3xF3cE",
+    "youtubeId": "8SF_h3xF3cE",
+    "playlistId": "PLfYUBJiXbdtSvpQjSnJJ_PmDQB_VyT5iU",
+    "title": "Lesson 1: Getting Started & Training Your First Model",
+    "channel": "Jeremy Howard (fast.ai)",
+    "seriesName": "fast.ai",
+    "topicTags": [
+      "dl-core",
+      "cv-resnet",
+      "mlops-deploy",
+      "gbdt-boosting"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-F4tvM4Vb3A0",
+    "youtubeId": "F4tvM4Vb3A0",
+    "playlistId": "PLfYUBJiXbdtSvpQjSnJJ_PmDQB_VyT5iU",
+    "title": "Lesson 2: Deployment & Production",
+    "channel": "Jeremy Howard (fast.ai)",
+    "seriesName": "fast.ai",
+    "topicTags": [
+      "dl-core",
+      "cv-resnet",
+      "mlops-deploy",
+      "gbdt-boosting"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-hBBOjCiFcuo",
+    "youtubeId": "hBBOjCiFcuo",
+    "playlistId": "PLfYUBJiXbdtSvpQjSnJJ_PmDQB_VyT5iU",
+    "title": "Lesson 3: Neural Net Foundations",
+    "channel": "Jeremy Howard (fast.ai)",
+    "seriesName": "fast.ai",
+    "topicTags": [
+      "dl-core",
+      "cv-resnet",
+      "mlops-deploy",
+      "gbdt-boosting"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-_rXzeWq4C6w",
+    "youtubeId": "_rXzeWq4C6w",
+    "playlistId": "PLfYUBJiXbdtSvpQjSnJJ_PmDQB_VyT5iU",
+    "title": "Lesson 5: From-Scratch Model & Random Forests",
+    "channel": "Jeremy Howard (fast.ai)",
+    "seriesName": "fast.ai",
+    "topicTags": [
+      "dl-core",
+      "cv-resnet",
+      "mlops-deploy",
+      "gbdt-boosting"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-toUgBQv1BT8",
+    "youtubeId": "toUgBQv1BT8",
+    "playlistId": "PLfYUBJiXbdtSvpQjSnJJ_PmDQB_VyT5iU",
+    "title": "Lesson 4: Practical Deep Learning for Coders 2022",
+    "channel": "Jeremy Howard (fast.ai)",
+    "seriesName": "fast.ai",
+    "topicTags": [
+      "dl-core",
+      "cv-resnet",
+      "mlops-deploy",
+      "gbdt-boosting"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-AdhG64NF76E",
+    "youtubeId": "AdhG64NF76E",
+    "playlistId": "PLfYUBJiXbdtSvpQjSnJJ_PmDQB_VyT5iU",
+    "title": "Lesson 6: Practical Deep Learning for Coders 2022",
+    "channel": "Jeremy Howard (fast.ai)",
+    "seriesName": "fast.ai",
+    "topicTags": [
+      "dl-core",
+      "cv-resnet",
+      "mlops-deploy",
+      "gbdt-boosting"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-p4ZZq0736Po",
+    "youtubeId": "p4ZZq0736Po",
+    "playlistId": "PLfYUBJiXbdtSvpQjSnJJ_PmDQB_VyT5iU",
+    "title": "Lesson 7: Practical Deep Learning for Coders 2022",
+    "channel": "Jeremy Howard (fast.ai)",
+    "seriesName": "fast.ai",
+    "topicTags": [
+      "dl-core",
+      "cv-resnet",
+      "mlops-deploy",
+      "gbdt-boosting"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-htiNBPxcXgo",
+    "youtubeId": "htiNBPxcXgo",
+    "playlistId": "PLfYUBJiXbdtSvpQjSnJJ_PmDQB_VyT5iU",
+    "title": "Lesson 8 - Practical Deep Learning for Coders 2022",
+    "channel": "Jeremy Howard (fast.ai)",
+    "seriesName": "fast.ai",
+    "topicTags": [
+      "dl-core",
+      "cv-resnet",
+      "mlops-deploy",
+      "gbdt-boosting"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-VMj-3S1tku0",
+    "youtubeId": "VMj-3S1tku0",
+    "playlistId": "PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
+    "title": "The spelled-out intro to neural networks and backpropagation: building micrograd",
+    "channel": "Andrej Karpathy",
+    "seriesName": "Zero to Hero",
+    "topicTags": [
+      "dl-core",
+      "makemore-mlp",
+      "build-gpt",
+      "nlp-transformers"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-PaCmpygFfXo",
+    "youtubeId": "PaCmpygFfXo",
+    "playlistId": "PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
+    "title": "The spelled-out intro to language modeling: building makemore",
+    "channel": "Andrej Karpathy",
+    "seriesName": "Zero to Hero",
+    "topicTags": [
+      "dl-core",
+      "makemore-mlp",
+      "build-gpt",
+      "nlp-transformers"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-TCH_1BHY58I",
+    "youtubeId": "TCH_1BHY58I",
+    "playlistId": "PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
+    "title": "Building makemore Part 2: MLP",
+    "channel": "Andrej Karpathy",
+    "seriesName": "Zero to Hero",
+    "topicTags": [
+      "dl-core",
+      "makemore-mlp",
+      "build-gpt",
+      "nlp-transformers"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-P6sfmUTpUmc",
+    "youtubeId": "P6sfmUTpUmc",
+    "playlistId": "PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
+    "title": "Building makemore Part 3: Activations & Gradients, BatchNorm",
+    "channel": "Andrej Karpathy",
+    "seriesName": "Zero to Hero",
+    "topicTags": [
+      "dl-core",
+      "makemore-mlp",
+      "build-gpt",
+      "nlp-transformers"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-q8SA3rM6ckI",
+    "youtubeId": "q8SA3rM6ckI",
+    "playlistId": "PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
+    "title": "Building makemore Part 4: Becoming a Backprop Ninja",
+    "channel": "Andrej Karpathy",
+    "seriesName": "Zero to Hero",
+    "topicTags": [
+      "dl-core",
+      "makemore-mlp",
+      "build-gpt",
+      "nlp-transformers"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-t3YJ5hKiMQ0",
+    "youtubeId": "t3YJ5hKiMQ0",
+    "playlistId": "PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
+    "title": "Building makemore Part 5: Building a WaveNet",
+    "channel": "Andrej Karpathy",
+    "seriesName": "Zero to Hero",
+    "topicTags": [
+      "dl-core",
+      "makemore-mlp",
+      "build-gpt",
+      "nlp-transformers"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-kCc8FmEb1nY",
+    "youtubeId": "kCc8FmEb1nY",
+    "playlistId": "PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
+    "title": "Let's build GPT: from scratch, in code, spelled out",
+    "channel": "Andrej Karpathy",
+    "seriesName": "Zero to Hero",
+    "topicTags": [
+      "dl-core",
+      "makemore-mlp",
+      "build-gpt",
+      "nlp-transformers"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-bZQun8Y4L2A",
+    "youtubeId": "bZQun8Y4L2A",
+    "playlistId": "PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
+    "title": "State of GPT | BRK216HFS",
+    "channel": "Andrej Karpathy",
+    "seriesName": "Zero to Hero",
+    "topicTags": [
+      "dl-core",
+      "makemore-mlp",
+      "build-gpt",
+      "nlp-transformers"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-zduSFxRajkE",
+    "youtubeId": "zduSFxRajkE",
+    "playlistId": "PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
+    "title": "Let's build the GPT Tokenizer",
+    "channel": "Andrej Karpathy",
+    "seriesName": "Zero to Hero",
+    "topicTags": [
+      "dl-core",
+      "makemore-mlp",
+      "build-gpt",
+      "nlp-transformers"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  },
+  {
+    "id": "vid-l8pRSuU81PU",
+    "youtubeId": "l8pRSuU81PU",
+    "playlistId": "PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
+    "title": "Let's reproduce GPT-2 (124M)",
+    "channel": "Andrej Karpathy",
+    "seriesName": "Zero to Hero",
+    "topicTags": [
+      "dl-core",
+      "makemore-mlp",
+      "build-gpt",
+      "nlp-transformers"
+    ],
+    "embeddable": true,
+    "verifiedAt": "2026-12-15T14:50:48.191Z"
+  }
+]

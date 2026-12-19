@@ -1,0 +1,2093 @@
+[
+  {
+    "id": "link-ms-ds-beginners",
+    "title": "Microsoft Data Science For Beginners (20 Lessons)",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners",
+    "category": "Python & Data Science",
+    "type": "Repositori",
+    "difficulty": "Pemula",
+    "description": "Kurikulum 20 pelajaran resmi dari Microsoft Cloud Advocates: statistika, manipulasi data, visualisasi, dan DS terapan.",
+    "tags": [
+      "microsoft",
+      "eda",
+      "pandas",
+      "notebooks"
+    ],
+    "linkedRoadmapNodeIds": [
+      "data-pandas",
+      "eda-stats",
+      "classical-ml"
+    ],
+    "sourceDomain": "github.com"
+  },
+  {
+    "id": "link-kader-xai-portal",
+    "title": "Kader XAI Learning Portal",
+    "url": "https://kader-xai.github.io",
+    "category": "Peta Belajar & Referensi",
+    "type": "Portal",
+    "difficulty": "Semua Tingkat",
+    "description": "Portal belajar Data Science & Machine Learning dengan panduan jalur riset, notebook praktik, dan studi kasus.",
+    "tags": [
+      "kader-xai",
+      "portal",
+      "roadmap"
+    ],
+    "linkedRoadmapNodeIds": [
+      "python-ml",
+      "classical-ml",
+      "house-prices-case"
+    ],
+    "sourceDomain": "kader-xai.github.io"
+  },
+  {
+    "id": "link-kader-xai-gh",
+    "title": "Kader XAI GitHub Organization",
+    "url": "https://github.com/kader-xai",
+    "category": "Repositori & Notebook",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "Indeks repositori terbuka Kader XAI berisi koleksi notebook EDA, ML, kurasi link, dan peta belajar AI.",
+    "tags": [
+      "kader-xai",
+      "github"
+    ],
+    "linkedRoadmapNodeIds": [
+      "data-pandas",
+      "classical-ml"
+    ],
+    "sourceDomain": "github.com"
+  },
+  {
+    "id": "link-kader-ds-roadmap",
+    "title": "Kader XAI - Data Science Roadmap",
+    "url": "https://github.com/kader-xai/data-science-roadmap",
+    "category": "Peta Belajar & Referensi",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "Peta jalan bertahap dari fondasi matematika & Python hingga penerapan Machine Learning produksi.",
+    "tags": [
+      "roadmap",
+      "data-science",
+      "curriculum"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "python-ml",
+      "classical-ml"
+    ],
+    "sourceDomain": "github.com"
+  },
+  {
+    "id": "link-kader-house-prices",
+    "title": "9 Algorithms for House Prices Prediction (Case Study)",
+    "url": "https://github.com/kader-xai/9-algorithms-house-prices",
+    "category": "Repositori & Notebook",
+    "type": "Repositori",
+    "difficulty": "Menengah",
+    "description": "Studi kasus komparasi 9 algoritma regresi ML untuk prediksi harga rumah lengkap dengan preprocessing & metrik.",
+    "tags": [
+      "regression",
+      "benchmark",
+      "house-prices"
+    ],
+    "linkedRoadmapNodeIds": [
+      "house-prices-case",
+      "supervised-reg",
+      "gbdt-boosting"
+    ],
+    "sourceDomain": "github.com"
+  },
+  {
+    "id": "link-kader-ai-resources",
+    "title": "Kader XAI - AI Full Resources Directory",
+    "url": "https://github.com/kader-xai/AI-Full-Resources",
+    "category": "Peta Belajar & Referensi",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "Direktori referensi buku, paper, kursus, dan repositori praktik kecerdasan buatan yang terkurasi.",
+    "tags": [
+      "curated",
+      "books",
+      "courses",
+      "ai"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "dl-core",
+      "nlp-transformers"
+    ],
+    "sourceDomain": "github.com"
+  },
+  {
+    "id": "link-kader-ds-practice",
+    "title": "Kader XAI - Datascience Practice Notebooks",
+    "url": "https://github.com/kader-xai/Datascience-Practice-Notebooks",
+    "category": "Python & Data Science",
+    "type": "Repositori",
+    "difficulty": "Pemula",
+    "description": "Kumpulan notebook latihan NumPy, Pandas, pembersihan data, dan Exploratory Data Analysis.",
+    "tags": [
+      "pandas",
+      "numpy",
+      "eda",
+      "practice"
+    ],
+    "linkedRoadmapNodeIds": [
+      "data-pandas",
+      "data-fe",
+      "eda-stats"
+    ],
+    "sourceDomain": "github.com"
+  },
+  {
+    "id": "link-kader-ml-course",
+    "title": "Kader XAI - ML Course Notebooks",
+    "url": "https://github.com/kader-xai/ml-course-notebooks",
+    "category": "Machine Learning",
+    "type": "Repositori",
+    "difficulty": "Menengah",
+    "description": "Seri notebook kursus Machine Learning mencakup regresi, klasifikasi, clustering, dan evaluasi.",
+    "tags": [
+      "ml",
+      "notebooks",
+      "scikit-learn"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ],
+    "sourceDomain": "github.com"
+  },
+  {
+    "id": "link-gmonce-sklearn",
+    "title": "Learning scikit-learn Book Notebooks (gmonce)",
+    "url": "https://github.com/gmonce/scikit-learn-book",
+    "category": "Machine Learning",
+    "type": "Repositori",
+    "difficulty": "Menengah",
+    "description": "Implementasi notebook Bab 1-4 buku Learning scikit-learn: klasifikasi, regresi, feature extraction, dan model selection.",
+    "tags": [
+      "scikit-learn",
+      "classification",
+      "book"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ],
+    "sourceDomain": "github.com"
+  },
+  {
+    "id": "link-pirknn-python-ml",
+    "title": "Pirknn - Python for ML Resources",
+    "url": "https://pirknn.com/p/Python-for-ML-Resources-c674f70da98746e89940a6dcfae04fe5",
+    "category": "Python & Data Science",
+    "type": "Portal",
+    "difficulty": "Pemula",
+    "description": "Sumber referensi terpadu ekosistem Python untuk ML: NumPy, Pandas, visualisasi, dan pipeline awal.",
+    "tags": [
+      "python",
+      "pirknn",
+      "numpy",
+      "pandas"
+    ],
+    "linkedRoadmapNodeIds": [
+      "python-ml",
+      "data-pandas"
+    ],
+    "sourceDomain": "pirknn.com"
+  },
+  {
+    "id": "link-notion-ml-free",
+    "title": "Notion - Resources That Teach You Machine Learning for Free",
+    "url": "https://app.notion.com/p/Resources-That-Teach-You-Machine-Learning-for-Free-3c2fc6987d028033a98acd82202b61b2",
+    "category": "Machine Learning",
+    "type": "Notion",
+    "difficulty": "Semua Tingkat",
+    "description": "Peta kurasi sumber belajar Machine Learning gratis terbaik: kuliah universitas, buku teks, dan jalur praktik.",
+    "tags": [
+      "notion",
+      "free-courses",
+      "ml"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg"
+    ],
+    "sourceDomain": "app.notion.com"
+  },
+  {
+    "id": "link-notion-math-ml",
+    "title": "Notion - Mathematics for ML Roadmap",
+    "url": "https://app.notion.com/p/Mathematics-for-ML-Roadmap-3b1fc6987d0280a39f62c0e82c26fd4f",
+    "category": "Matematika AI",
+    "type": "Notion",
+    "difficulty": "Semua Tingkat",
+    "description": "Rute terstruktur Matematika untuk ML: Aljabar Linear, Kalkulus Multivariabel, Probabilitas, dan Optimasi.",
+    "tags": [
+      "notion",
+      "math",
+      "linear-algebra",
+      "calculus"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ],
+    "sourceDomain": "app.notion.com"
+  },
+  {
+    "id": "link-pl-cs229",
+    "title": "Playlist: Stanford CS229 Machine Learning (Andrew Ng)",
+    "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+    "category": "Machine Learning",
+    "type": "Playlist",
+    "difficulty": "Menengah",
+    "description": "Kuliah resmi Stanford CS229 membahas regresi, regularisasi, kernel SVM, generative learning, dan teori learning.",
+    "tags": [
+      "stanford",
+      "cs229",
+      "andrew-ng",
+      "video"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "classical-ml",
+      "supervised-reg"
+    ],
+    "sourceDomain": "youtube.com"
+  },
+  {
+    "id": "link-pl-3b1b",
+    "title": "Playlist: 3Blue1Brown Neural Networks & Transformers",
+    "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+    "category": "Matematika AI",
+    "type": "Playlist",
+    "difficulty": "Pemula",
+    "description": "Visualisasi geometris intuitif cara kerja neural network, gradient descent, backpropagation, dan Transformer.",
+    "tags": [
+      "3blue1brown",
+      "intuition",
+      "attention",
+      "backprop"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-calc",
+      "dl-core",
+      "nlp-transformers"
+    ],
+    "sourceDomain": "youtube.com"
+  },
+  {
+    "id": "link-pl-fastai",
+    "title": "Playlist: fast.ai Practical Deep Learning for Coders",
+    "url": "https://www.youtube.com/playlist?list=PLfYUBJiXbdtSvpQjSnJJ_PmDQB_VyT5iU",
+    "category": "Deep Learning & LLM",
+    "type": "Playlist",
+    "difficulty": "Menengah",
+    "description": "Kursus top-down Jeremy Howard dari pelatihan model vision/tabular pertama hingga deployment produksi.",
+    "tags": [
+      "fastai",
+      "pytorch",
+      "deployment",
+      "vision"
+    ],
+    "linkedRoadmapNodeIds": [
+      "dl-core",
+      "cv-resnet",
+      "mlops-deploy"
+    ],
+    "sourceDomain": "youtube.com"
+  },
+  {
+    "id": "link-pl-karpathy",
+    "title": "Playlist: Andrej Karpathy - Neural Networks: Zero to Hero",
+    "url": "https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
+    "category": "Deep Learning & LLM",
+    "type": "Playlist",
+    "difficulty": "Lanjutan",
+    "description": "Membangun micrograd autograd engine, MLP makemore, BatchNorm, WaveNet, hingga GPT dari nol dalam Python.",
+    "tags": [
+      "karpathy",
+      "micrograd",
+      "makemore",
+      "gpt"
+    ],
+    "linkedRoadmapNodeIds": [
+      "dl-core",
+      "makemore-mlp",
+      "build-gpt"
+    ],
+    "sourceDomain": "youtube.com"
+  },
+  {
+    "id": "link-karpathy-repo",
+    "title": "Andrej Karpathy - nn-zero-to-hero Notebooks",
+    "url": "https://github.com/karpathy/nn-zero-to-hero",
+    "category": "Repositori & Notebook",
+    "type": "Repositori",
+    "difficulty": "Lanjutan",
+    "description": "Repositori notebook resmi pendamping seri Neural Networks: Zero to Hero.",
+    "tags": [
+      "karpathy",
+      "notebooks",
+      "from-scratch"
+    ],
+    "linkedRoadmapNodeIds": [
+      "dl-core",
+      "makemore-mlp",
+      "build-gpt"
+    ],
+    "sourceDomain": "github.com"
+  },
+  {
+    "id": "link-fastai-book",
+    "title": "fastai/fastbook - Practical Deep Learning Notebooks",
+    "url": "https://github.com/fastai/fastbook",
+    "category": "Repositori & Notebook",
+    "type": "Repositori",
+    "difficulty": "Menengah",
+    "description": "Versi notebook bersih buku Deep Learning for Coders dengan PyTorch dan fastai.",
+    "tags": [
+      "fastai",
+      "fastbook",
+      "notebooks"
+    ],
+    "linkedRoadmapNodeIds": [
+      "dl-core",
+      "cv-resnet",
+      "mlops-deploy"
+    ],
+    "sourceDomain": "github.com"
+  },
+  {
+    "id": "link-19",
+    "title": "rasbt/LLMs-from-scratch",
+    "url": "https://github.com/rasbt/LLMs-from-scratch",
+    "sourceDomain": "github.com",
+    "category": "Deep Learning & LLM",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi Part 8  -  LLMs from Scratch *(Raschka deep-dive)* dari kader-xai/data-science-roadmap.",
+    "tags": [
+      "deep",
+      "github"
+    ],
+    "linkedRoadmapNodeIds": [
+      "dl-core",
+      "makemore-mlp",
+      "build-gpt"
+    ]
+  },
+  {
+    "id": "link-20",
+    "title": "50 ML projects to understand LLMs",
+    "url": "https://github.com/mikexcohen/ML4LLM_book",
+    "sourceDomain": "github.com",
+    "category": "Deep Learning & LLM",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi Part 15  -  Mechanistic Interpretability Workshop *(Cohen ML4LLM deep-dives  -  analyzing LLMs as data)* dari kader-xai/data-science-roadmap.",
+    "tags": [
+      "deep",
+      "github"
+    ],
+    "linkedRoadmapNodeIds": [
+      "dl-core",
+      "makemore-mlp",
+      "build-gpt"
+    ]
+  },
+  {
+    "id": "link-21",
+    "title": "TrainYourLanguageModelCourse",
+    "url": "https://github.com/ImadSaddik/Train_Your_Language_Model_Course",
+    "sourceDomain": "github.com",
+    "category": "Deep Learning & LLM",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi Part 16  -  Architecture Ablations *(Imad Saddik Train-Your-LLM deep-dives)* dari kader-xai/data-science-roadmap.",
+    "tags": [
+      "deep",
+      "github"
+    ],
+    "linkedRoadmapNodeIds": [
+      "dl-core",
+      "makemore-mlp",
+      "build-gpt"
+    ]
+  },
+  {
+    "id": "link-22",
+    "title": "HOW TO GET STARTED WITH MACHINE LEARNING!",
+    "url": "https://www.youtube.com/watch?v=I74ymkoNTnw",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi Why AI / Data Science and how to get started? dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-23",
+    "title": "Luis Serrano: A Friendly Introduction to Machine Learning",
+    "url": "https://www.youtube.com/watch?v=IpGxLWOIZy4",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi Intro to ML (gentle, no prerequisites) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-24",
+    "title": "StatQuest: A Gentle Introduction to Machine Learning",
+    "url": "https://www.youtube.com/watch?v=Gv9_4yMHFhI",
+    "sourceDomain": "youtube.com",
+    "category": "Matematika AI",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi Intro to ML (gentle, no prerequisites) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "matematika",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "link-25",
+    "title": "Essence of Linear Algebra",
+    "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+    "sourceDomain": "youtube.com",
+    "category": "Matematika AI",
+    "type": "Playlist",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi Math for Machine Learning dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "matematika",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "link-26",
+    "title": "Essence of Calculus",
+    "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr",
+    "sourceDomain": "youtube.com",
+    "category": "Matematika AI",
+    "type": "Playlist",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi Math for Machine Learning dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "matematika",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "link-27",
+    "title": "Differential Equations",
+    "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDNPOjrT6KVlfJuKtYTftqH6",
+    "sourceDomain": "youtube.com",
+    "category": "Matematika AI",
+    "type": "Playlist",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi Math for Machine Learning dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "matematika",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "link-28",
+    "title": "Gilbert Strang: Linear Algebra vs Calculus",
+    "url": "https://www.youtube.com/watch?v=osEADxaIKIc",
+    "sourceDomain": "youtube.com",
+    "category": "Matematika AI",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi Math for Machine Learning dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "matematika",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "link-29",
+    "title": "Basics of Integral Calculus in Tamil",
+    "url": "https://www.youtube.com/watch?v=yMQjCFvMFgA",
+    "sourceDomain": "youtube.com",
+    "category": "Matematika AI",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi Math for Machine Learning dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "matematika",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "link-30",
+    "title": "fast.ai: Computational Linear Algebra",
+    "url": "https://www.fast.ai/2017/07/17/num-lin-alg",
+    "sourceDomain": "fast.ai",
+    "category": "Matematika AI",
+    "type": "Portal",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi Math for Machine Learning dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "matematika",
+      "fast"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "link-31",
+    "title": "Python Programming Tutorials by Socratica",
+    "url": "https://www.youtube.com/watch?v=bY6m6_IIN94&list=PLi01XoE8jYohWFPpC17Z-wWhPOSuh8Er-",
+    "sourceDomain": "youtube.com",
+    "category": "Python & Data Science",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi Python dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "python",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "python-ml",
+      "data-pandas",
+      "data-fe"
+    ]
+  },
+  {
+    "id": "link-32",
+    "title": "Python NumPy Tutorial for Beginners",
+    "url": "https://www.youtube.com/watch?v=QUT1VHiLmmI",
+    "sourceDomain": "youtube.com",
+    "category": "Python & Data Science",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi NumPy dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "python",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "python-ml",
+      "data-pandas",
+      "data-fe"
+    ]
+  },
+  {
+    "id": "link-33",
+    "title": "Deep Learning Prerequisites: The NumPy Stack in Python",
+    "url": "https://www.youtube.com/playlist?list=PLxgDUj5eygKmlhteKFiXIIhdqmdD2TwVM",
+    "sourceDomain": "youtube.com",
+    "category": "Python & Data Science",
+    "type": "Playlist",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi NumPy dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "python",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "python-ml",
+      "data-pandas",
+      "data-fe"
+    ]
+  },
+  {
+    "id": "link-34",
+    "title": "100 numpy exercises (with solutions)",
+    "url": "https://github.com/rougier/numpy-100",
+    "sourceDomain": "github.com",
+    "category": "Python & Data Science",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi NumPy dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "python",
+      "github"
+    ],
+    "linkedRoadmapNodeIds": [
+      "python-ml",
+      "data-pandas",
+      "data-fe"
+    ]
+  },
+  {
+    "id": "link-35",
+    "title": "Data analysis in Python with pandas by Data School",
+    "url": "https://www.youtube.com/watch?v=yzIMircGU5I&list=PL5-da3qGB5ICCsgW1MxlZ0Hq8LL5U3u9y",
+    "sourceDomain": "youtube.com",
+    "category": "Python & Data Science",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi Pandas dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "python",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "python-ml",
+      "data-pandas",
+      "data-fe"
+    ]
+  },
+  {
+    "id": "link-36",
+    "title": "Best practices with pandas by Data School",
+    "url": "https://www.youtube.com/watch?v=hl-TGI4550M&list=PL5-da3qGB5IBITZj_dYSFqnd_15JgqwA6",
+    "sourceDomain": "youtube.com",
+    "category": "Python & Data Science",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi Pandas dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "python",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "python-ml",
+      "data-pandas",
+      "data-fe"
+    ]
+  },
+  {
+    "id": "link-37",
+    "title": "Bias and Variance",
+    "url": "https://www.youtube.com/watch?v=EuBBz3bI-aA",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi ML Fundamentals (terms used in every algorithm below) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-38",
+    "title": "Cross Validation",
+    "url": "https://www.youtube.com/watch?v=fSytzGwwBVw",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi ML Fundamentals (terms used in every algorithm below) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-39",
+    "title": "The Confusion Matrix",
+    "url": "https://www.youtube.com/watch?v=Kdsp6soqA7o",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi ML Fundamentals (terms used in every algorithm below) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-40",
+    "title": "Sensitivity and Specificity",
+    "url": "https://www.youtube.com/watch?v=sunUKFXMHGk",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi ML Fundamentals (terms used in every algorithm below) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-41",
+    "title": "ROC and AUC, Clearly Explained!",
+    "url": "https://www.youtube.com/watch?v=4jRBRDbJemM",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi ML Fundamentals (terms used in every algorithm below) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-42",
+    "title": "R-squared, explained",
+    "url": "https://www.youtube.com/watch?v=2AQKmw14mHM",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi ML Fundamentals (terms used in every algorithm below) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-43",
+    "title": "Regularization Part 1: Ridge Regression",
+    "url": "https://www.youtube.com/watch?v=Q81RR3yKn30",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi ML Fundamentals (terms used in every algorithm below) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-44",
+    "title": "Regularization Part 2: Lasso Regression",
+    "url": "https://www.youtube.com/watch?v=NGf0voTMlcs",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi ML Fundamentals (terms used in every algorithm below) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-45",
+    "title": "Maximum Likelihood",
+    "url": "https://www.youtube.com/watch?v=XepXtl9YKwc",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi ML Fundamentals (terms used in every algorithm below) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-46",
+    "title": "Covariance and Correlation",
+    "url": "https://www.youtube.com/watch?v=qtaqvPAeEJY",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi ML Fundamentals (terms used in every algorithm below) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-47",
+    "title": "The Mean, Variance and Standard Deviation",
+    "url": "https://www.youtube.com/watch?v=SzZ6GpcfoQY",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi ML Fundamentals (terms used in every algorithm below) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-48",
+    "title": "Population Parameters",
+    "url": "https://www.youtube.com/watch?v=vikkiwjQqfU",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi ML Fundamentals (terms used in every algorithm below) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-49",
+    "title": "Looking at R-Squared",
+    "url": "https://medium.com/@erika.dauria/looking-at-r-squared-721252709098",
+    "sourceDomain": "medium.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi ML Fundamentals (terms used in every algorithm below) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "medium"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-50",
+    "title": "Glossary: Statistics",
+    "url": "https://github.com/nature-of-code/NOC-S17-2-Intelligence-Learning/wiki/Glossary:-Statistics",
+    "sourceDomain": "github.com",
+    "category": "Matematika AI",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi Glossaries (keep these open as reference) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "matematika",
+      "github"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "link-51",
+    "title": "Glossary: Machine Learning",
+    "url": "https://github.com/nature-of-code/NOC-S17-2-Intelligence-Learning/wiki/Glossary:-Machine-Learning",
+    "sourceDomain": "github.com",
+    "category": "Machine Learning",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi Glossaries (keep these open as reference) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "github"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-52",
+    "title": "Machine Learning by Andrew Ng, Stanford",
+    "url": "https://www.coursera.org/learn/machine-learning",
+    "sourceDomain": "coursera.org",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi MOOCs (pick one as your spine) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "coursera"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-53",
+    "title": "Introduction to Machine Learning for Coders! (fast.ai)",
+    "url": "http://course18.fast.ai/ml",
+    "sourceDomain": "course18.fast.ai",
+    "category": "Deep Learning & LLM",
+    "type": "Portal",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi MOOCs (pick one as your spine) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "deep",
+      "course18"
+    ],
+    "linkedRoadmapNodeIds": [
+      "dl-core",
+      "makemore-mlp",
+      "build-gpt"
+    ]
+  },
+  {
+    "id": "link-54",
+    "title": "StatQuest: Machine Learning",
+    "url": "https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF",
+    "sourceDomain": "youtube.com",
+    "category": "Matematika AI",
+    "type": "Playlist",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi ML YouTube Playlists (follow alongside) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "matematika",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "link-55",
+    "title": "CodeBasics: Machine Learning Tutorial Python",
+    "url": "https://www.youtube.com/watch?v=gmvvaobm7eQ&list=PLeo1K3hjS3uvCeTYTeyfe0-rN5r8zn9rw",
+    "sourceDomain": "youtube.com",
+    "category": "Python & Data Science",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi ML YouTube Playlists (follow alongside) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "python",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "python-ml",
+      "data-pandas",
+      "data-fe"
+    ]
+  },
+  {
+    "id": "link-56",
+    "title": "sentdex: Machine Learning with Python",
+    "url": "https://www.youtube.com/playlist?list=PLQVvvaa0QuDfKTOs3Keq_kaG2P55YRn5v",
+    "sourceDomain": "youtube.com",
+    "category": "Python & Data Science",
+    "type": "Playlist",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi ML YouTube Playlists (follow alongside) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "python",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "python-ml",
+      "data-pandas",
+      "data-fe"
+    ]
+  },
+  {
+    "id": "link-57",
+    "title": "Simplilearn: Machine Learning Tutorial Videos",
+    "url": "https://www.youtube.com/playlist?list=PLEiEAq2VkUULYYgj13YHUWmRePqiu8Ddy",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Playlist",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi ML YouTube Playlists (follow alongside) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-58",
+    "title": "deeplizard: ML & DL Fundamentals",
+    "url": "https://www.youtube.com/playlist?list=PLZbbT5o_s2xq7LwI2y8_QtvuXZedL6tQU",
+    "sourceDomain": "youtube.com",
+    "category": "Deep Learning & LLM",
+    "type": "Playlist",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi ML YouTube Playlists (follow alongside) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "deep",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "dl-core",
+      "makemore-mlp",
+      "build-gpt"
+    ]
+  },
+  {
+    "id": "link-59",
+    "title": "Linear Regression: A friendly introduction by Luis Serrano",
+    "url": "https://www.youtube.com/watch?v=wYPUhge9w5c",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 1. Linear Regression dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-60",
+    "title": "Statistics 101: Linear Regression, The Very Basics",
+    "url": "https://www.youtube.com/watch?v=ZkjP5RJLQF4",
+    "sourceDomain": "youtube.com",
+    "category": "Matematika AI",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 1. Linear Regression dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "matematika",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "link-61",
+    "title": "Gradient Descent, Step-by-Step",
+    "url": "https://www.youtube.com/watch?v=sDv4f4s2SB8",
+    "sourceDomain": "youtube.com",
+    "category": "Peta Belajar & Referensi",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 2. Gradient Descent (the engine behind training) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "peta",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "dl-core"
+    ]
+  },
+  {
+    "id": "link-62",
+    "title": "Stochastic Gradient Descent, Clearly Explained!!!",
+    "url": "https://www.youtube.com/watch?v=vMh0zPT0tLI",
+    "sourceDomain": "youtube.com",
+    "category": "Peta Belajar & Referensi",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 2. Gradient Descent (the engine behind training) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "peta",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "dl-core"
+    ]
+  },
+  {
+    "id": "link-63",
+    "title": "Linear Regression using Gradient Descent",
+    "url": "https://towardsdatascience.com/linear-regression-using-gradient-descent-97a6c8700931",
+    "sourceDomain": "towardsdatascience.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 2. Gradient Descent (the engine behind training) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "towardsdatascience"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-64",
+    "title": "Code",
+    "url": "https://github.com/chasinginfinity/ml-from-scratch",
+    "sourceDomain": "github.com",
+    "category": "Machine Learning",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 2. Gradient Descent (the engine behind training) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "github"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-65",
+    "title": "Polynomial Regression",
+    "url": "https://towardsdatascience.com/polynomial-regression-bbe8b9d97491",
+    "sourceDomain": "towardsdatascience.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 2. Gradient Descent (the engine behind training) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "towardsdatascience"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-66",
+    "title": "Neural Network Backpropagation Basics For Dummies",
+    "url": "https://www.youtube.com/watch?v=8d6jf7s6_Qs",
+    "sourceDomain": "youtube.com",
+    "category": "Deep Learning & LLM",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 2. Gradient Descent (the engine behind training) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "deep",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "dl-core",
+      "makemore-mlp",
+      "build-gpt"
+    ]
+  },
+  {
+    "id": "link-67",
+    "title": "3.4: Linear Regression with Gradient Descent",
+    "url": "https://www.youtube.com/watch?v=L-Lsfu4ab74",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 2. Gradient Descent (the engine behind training) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-68",
+    "title": "3.5: Mathematics of Gradient Descent",
+    "url": "https://www.youtube.com/watch?v=jc2IthslyzM",
+    "sourceDomain": "youtube.com",
+    "category": "Matematika AI",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 2. Gradient Descent (the engine behind training) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "matematika",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "link-69",
+    "title": "3.5a: Calculus: Power Rule",
+    "url": "https://www.youtube.com/watch?v=IKb_3FJtA1U",
+    "sourceDomain": "youtube.com",
+    "category": "Matematika AI",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 2. Gradient Descent (the engine behind training) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "matematika",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "link-70",
+    "title": "3.5b: Calculus: Chain Rule",
+    "url": "https://www.youtube.com/watch?v=cE6wr0_ad8Y",
+    "sourceDomain": "youtube.com",
+    "category": "Matematika AI",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 2. Gradient Descent (the engine behind training) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "matematika",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "link-71",
+    "title": "3.5c: Calculus: Partial Derivative",
+    "url": "https://www.youtube.com/watch?v=-WVBXXV81R4",
+    "sourceDomain": "youtube.com",
+    "category": "Matematika AI",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 2. Gradient Descent (the engine behind training) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "matematika",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "link-72",
+    "title": "Vanishing Gradient Problem",
+    "url": "https://www.youtube.com/watch?v=SKMpmAOUa2Q",
+    "sourceDomain": "youtube.com",
+    "category": "Peta Belajar & Referensi",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 2. Gradient Descent (the engine behind training) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "peta",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "dl-core"
+    ]
+  },
+  {
+    "id": "link-73",
+    "title": "How to overcome Vanishing Gradient Problem",
+    "url": "https://www.youtube.com/watch?v=puux7KZQfsE",
+    "sourceDomain": "youtube.com",
+    "category": "Peta Belajar & Referensi",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 2. Gradient Descent (the engine behind training) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "peta",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "dl-core"
+    ]
+  },
+  {
+    "id": "link-74",
+    "title": "The problem of local optima (Coursera)",
+    "url": "https://www.coursera.org/learn/deep-neural-network/lecture/RFANA/the-problem-of-local-optima",
+    "sourceDomain": "coursera.org",
+    "category": "Deep Learning & LLM",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 2. Gradient Descent (the engine behind training) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "deep",
+      "coursera"
+    ],
+    "linkedRoadmapNodeIds": [
+      "dl-core",
+      "makemore-mlp",
+      "build-gpt"
+    ]
+  },
+  {
+    "id": "link-75",
+    "title": "Linear Regression vs Logistic Regression (Edureka)",
+    "url": "https://www.youtube.com/watch?v=OCwZyYH14uw",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 3. Logistic Regression dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-76",
+    "title": "Logistic Regression and the Perceptron Algorithm by Luis Serrano",
+    "url": "https://www.youtube.com/watch?v=jbluHIgBmBo",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 3. Logistic Regression dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-77",
+    "title": "StatQuest: Decision Trees",
+    "url": "https://www.youtube.com/watch?v=7VeUPuFGJHk",
+    "sourceDomain": "youtube.com",
+    "category": "Matematika AI",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 4. Decision Tree dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "matematika",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "link-78",
+    "title": "StatQuest: Decision Trees, Part 2  -  Feature Selection and Missing Data",
+    "url": "https://www.youtube.com/watch?v=wpNl-JwwplA",
+    "sourceDomain": "youtube.com",
+    "category": "Matematika AI",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 4. Decision Tree dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "matematika",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "link-79",
+    "title": "StatQuest: Random Forests Part 1  -  Building, Using and Evaluating",
+    "url": "https://www.youtube.com/watch?v=J4Wdy0Wc_xQ",
+    "sourceDomain": "youtube.com",
+    "category": "Matematika AI",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 5. Random Forest dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "matematika",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "link-80",
+    "title": "StatQuest: Random Forests Part 2  -  Missing data and clustering",
+    "url": "https://www.youtube.com/watch?v=nyxTdL_4Q-Q",
+    "sourceDomain": "youtube.com",
+    "category": "Matematika AI",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 5. Random Forest dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "matematika",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "link-81",
+    "title": "Boosting Machine Learning Tutorial (Edureka)",
+    "url": "https://www.youtube.com/watch?v=kho6oANGu_A",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 6. Boosting (AdaBoost, Gradient Boost, XGBoost) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-82",
+    "title": "AdaBoost, Clearly Explained",
+    "url": "https://www.youtube.com/watch?v=LsK-xG1cLYA",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 6. Boosting (AdaBoost, Gradient Boost, XGBoost) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-83",
+    "title": "Gradient Boost Part 1: Regression Main Ideas",
+    "url": "https://www.youtube.com/watch?v=3CC4N4z3GJc",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 6. Boosting (AdaBoost, Gradient Boost, XGBoost) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-84",
+    "title": "Gradient Boost Part 2: Regression Details",
+    "url": "https://www.youtube.com/watch?v=2xudPOBz-vs",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 6. Boosting (AdaBoost, Gradient Boost, XGBoost) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-85",
+    "title": "Gradient Boost Part 3: Classification",
+    "url": "https://www.youtube.com/watch?v=jxuNLH5dXCs",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 6. Boosting (AdaBoost, Gradient Boost, XGBoost) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-86",
+    "title": "Gradient Boost Part 4: Classification Details",
+    "url": "https://www.youtube.com/watch?v=StWY5QWMXCw",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 6. Boosting (AdaBoost, Gradient Boost, XGBoost) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-87",
+    "title": "XGBoost Part 1: Trees for Regression",
+    "url": "https://www.youtube.com/watch?v=OtD8wVaFm6E",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 6. Boosting (AdaBoost, Gradient Boost, XGBoost) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-88",
+    "title": "XGBoost Part 2: Trees For Classification",
+    "url": "https://www.youtube.com/watch?v=8b1JEDvenQU",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 6. Boosting (AdaBoost, Gradient Boost, XGBoost) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-89",
+    "title": "Ensemble methods (scikit-learn)",
+    "url": "https://scikit-learn.org/stable/modules/ensemble.html",
+    "sourceDomain": "scikit-learn.org",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 6. Boosting (AdaBoost, Gradient Boost, XGBoost) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "scikit-learn"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-90",
+    "title": "SVMs: A friendly introduction by Luis Serrano",
+    "url": "https://www.youtube.com/watch?v=Lpr__X8zuE8",
+    "sourceDomain": "youtube.com",
+    "category": "Peta Belajar & Referensi",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 7. Support Vector Machines (SVM) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "peta",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "dl-core"
+    ]
+  },
+  {
+    "id": "link-91",
+    "title": "SVMs, Clearly Explained!!! by StatQuest",
+    "url": "https://www.youtube.com/watch?v=efR1C6CvhmE",
+    "sourceDomain": "youtube.com",
+    "category": "Matematika AI",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 7. Support Vector Machines (SVM) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "matematika",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "link-92",
+    "title": "SVM Part 2: The Polynomial Kernel",
+    "url": "https://www.youtube.com/watch?v=Toet3EiSFcM",
+    "sourceDomain": "youtube.com",
+    "category": "Peta Belajar & Referensi",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 7. Support Vector Machines (SVM) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "peta",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "dl-core"
+    ]
+  },
+  {
+    "id": "link-93",
+    "title": "SVM Part 3: The Radial (RBF) Kernel",
+    "url": "https://www.youtube.com/watch?v=Qc5IyLW_hns",
+    "sourceDomain": "youtube.com",
+    "category": "Peta Belajar & Referensi",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 7. Support Vector Machines (SVM) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "peta",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "dl-core"
+    ]
+  },
+  {
+    "id": "link-94",
+    "title": "How SVMs work / How to open a black box",
+    "url": "https://www.youtube.com/watch?v=-Z4aojJ-pdg",
+    "sourceDomain": "youtube.com",
+    "category": "Peta Belajar & Referensi",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 7. Support Vector Machines (SVM) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "peta",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "dl-core"
+    ]
+  },
+  {
+    "id": "link-95",
+    "title": "SVM  -  The Math of Intelligence (Week 1)",
+    "url": "https://www.youtube.com/watch?v=g8D5YL6cOSE",
+    "sourceDomain": "youtube.com",
+    "category": "Matematika AI",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 7. Support Vector Machines (SVM) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "matematika",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "link-96",
+    "title": "Demystifying Support Vector Machines",
+    "url": "https://towardsdatascience.com/demystifying-support-vector-machines-8453b39f7368",
+    "sourceDomain": "towardsdatascience.com",
+    "category": "Peta Belajar & Referensi",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 7. Support Vector Machines (SVM) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "peta",
+      "towardsdatascience"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "dl-core"
+    ]
+  },
+  {
+    "id": "link-97",
+    "title": "SVM  -  Fun and Easy Machine Learning",
+    "url": "https://www.youtube.com/watch?v=Y6RRHw9uN9o",
+    "sourceDomain": "youtube.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Semua Tingkat",
+    "description": "Referensi 7. Support Vector Machines (SVM) dari kader-xai/AI-Full-Resources.",
+    "tags": [
+      "machine",
+      "youtube"
+    ],
+    "linkedRoadmapNodeIds": [
+      "classical-ml",
+      "supervised-reg",
+      "eval-metrics"
+    ]
+  },
+  {
+    "id": "link-98",
+    "title": "kader-xai/Remote-Monitor",
+    "url": "https://github.com/kader-xai/Remote-Monitor",
+    "sourceDomain": "github.com",
+    "category": "Repositori & Notebook",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "A remote monitoring & management tool, built with Django, Vue and Go.",
+    "tags": [
+      "repositori",
+      "github"
+    ],
+    "linkedRoadmapNodeIds": [
+      "data-pandas",
+      "classical-ml"
+    ]
+  },
+  {
+    "id": "link-99",
+    "title": "kader-xai/llm-from-scratch",
+    "url": "https://github.com/kader-xai/llm-from-scratch",
+    "sourceDomain": "github.com",
+    "category": "Repositori & Notebook",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "Build a GPT language model from scratch in pure PyTorch  -  14 chapters, todo + answer notebooks, runs free on Google Colab. Inspired by nanoGPT & EveryonesLLM.",
+    "tags": [
+      "repositori",
+      "github"
+    ],
+    "linkedRoadmapNodeIds": [
+      "data-pandas",
+      "classical-ml"
+    ]
+  },
+  {
+    "id": "link-100",
+    "title": "kader-xai/kader-xai.github.io",
+    "url": "https://github.com/kader-xai/kader-xai.github.io",
+    "sourceDomain": "github.com",
+    "category": "Repositori & Notebook",
+    "type": "Portal",
+    "difficulty": "Semua Tingkat",
+    "description": "Repositori praktik kader-xai.github.io oleh Kader XAI.",
+    "tags": [
+      "repositori",
+      "github"
+    ],
+    "linkedRoadmapNodeIds": [
+      "data-pandas",
+      "classical-ml"
+    ]
+  },
+  {
+    "id": "link-101",
+    "title": "kader-xai/indicator-lab",
+    "url": "https://github.com/kader-xai/indicator-lab",
+    "sourceDomain": "github.com",
+    "category": "Repositori & Notebook",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "Interactive indicator learning lab with formulas, chart replay, and market psychology",
+    "tags": [
+      "repositori",
+      "github"
+    ],
+    "linkedRoadmapNodeIds": [
+      "data-pandas",
+      "classical-ml"
+    ]
+  },
+  {
+    "id": "link-102",
+    "title": "kader-xai/owasp-ai-range",
+    "url": "https://github.com/kader-xai/owasp-ai-range",
+    "sourceDomain": "github.com",
+    "category": "Repositori & Notebook",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "Independent local LLM security training range aligned to OWASP LLM Top 10:2025. Ten bounded labs, Ollama, vision input and vulnerable/defended comparisons. Not OWASP-endorsed.",
+    "tags": [
+      "repositori",
+      "github"
+    ],
+    "linkedRoadmapNodeIds": [
+      "data-pandas",
+      "classical-ml"
+    ]
+  },
+  {
+    "id": "link-103",
+    "title": "kader-xai/stock-screener",
+    "url": "https://github.com/kader-xai/stock-screener",
+    "sourceDomain": "github.com",
+    "category": "Repositori & Notebook",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "Stock scanner with multiple fundamental and technical criteria. Features 80+ filters, AI chatbot (Groq/DeepSeek/Gemini),   theme discovery, and StockBee-style breadth indicators.",
+    "tags": [
+      "repositori",
+      "github"
+    ],
+    "linkedRoadmapNodeIds": [
+      "data-pandas",
+      "classical-ml"
+    ]
+  },
+  {
+    "id": "link-104",
+    "title": "kader-xai/llm-from-scratch-colab",
+    "url": "https://github.com/kader-xai/llm-from-scratch-colab",
+    "sourceDomain": "github.com",
+    "category": "Repositori & Notebook",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "Ready-to-run Colab notebook for the llm-from-scratch GPT workshop",
+    "tags": [
+      "repositori",
+      "github"
+    ],
+    "linkedRoadmapNodeIds": [
+      "data-pandas",
+      "classical-ml"
+    ]
+  },
+  {
+    "id": "link-105",
+    "title": "kader-xai/LearningAIPapers",
+    "url": "https://github.com/kader-xai/LearningAIPapers",
+    "sourceDomain": "github.com",
+    "category": "Repositori & Notebook",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "Learning AI Papers  -  paragraph-by-paragraph walkthroughs of 11 landmark AI papers with PDF screenshots and interactive visualizations",
+    "tags": [
+      "repositori",
+      "github"
+    ],
+    "linkedRoadmapNodeIds": [
+      "data-pandas",
+      "classical-ml"
+    ]
+  },
+  {
+    "id": "link-106",
+    "title": "kader-xai/addlm",
+    "url": "https://github.com/kader-xai/addlm",
+    "sourceDomain": "github.com",
+    "category": "Repositori & Notebook",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "A language model without matrix multiplication  -  ternary weights + tropical attention",
+    "tags": [
+      "repositori",
+      "github"
+    ],
+    "linkedRoadmapNodeIds": [
+      "data-pandas",
+      "classical-ml"
+    ]
+  },
+  {
+    "id": "link-107",
+    "title": "kader-xai/lupus",
+    "url": "https://github.com/kader-xai/lupus",
+    "sourceDomain": "github.com",
+    "category": "Repositori & Notebook",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "Repositori praktik lupus oleh Kader XAI.",
+    "tags": [
+      "repositori",
+      "github"
+    ],
+    "linkedRoadmapNodeIds": [
+      "data-pandas",
+      "classical-ml"
+    ]
+  },
+  {
+    "id": "link-108",
+    "title": "kader-xai/EmployeeRecall",
+    "url": "https://github.com/kader-xai/EmployeeRecall",
+    "sourceDomain": "github.com",
+    "category": "Repositori & Notebook",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "AI system that captures a departing employee’s knowledge and communication style using LoRA + RAG, enabling seamless persona continuity and knowledge transfer.",
+    "tags": [
+      "repositori",
+      "github"
+    ],
+    "linkedRoadmapNodeIds": [
+      "data-pandas",
+      "classical-ml"
+    ]
+  },
+  {
+    "id": "link-109",
+    "title": "kader-xai/nlp_course",
+    "url": "https://github.com/kader-xai/nlp_course",
+    "sourceDomain": "github.com",
+    "category": "Repositori & Notebook",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "YSDA course in Natural Language Processing",
+    "tags": [
+      "repositori",
+      "github"
+    ],
+    "linkedRoadmapNodeIds": [
+      "data-pandas",
+      "classical-ml"
+    ]
+  },
+  {
+    "id": "link-110",
+    "title": "kader-xai/trading-bot-mvp",
+    "url": "https://github.com/kader-xai/trading-bot-mvp",
+    "sourceDomain": "github.com",
+    "category": "Repositori & Notebook",
+    "type": "Repositori",
+    "difficulty": "Semua Tingkat",
+    "description": "AI-Powered Trading Bot with Real-Time Market Data, Multi-Model AI Analysis, and Paper Trading",
+    "tags": [
+      "repositori",
+      "github"
+    ],
+    "linkedRoadmapNodeIds": [
+      "data-pandas",
+      "classical-ml"
+    ]
+  }
+]
