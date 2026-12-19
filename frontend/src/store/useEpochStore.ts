@@ -143,6 +143,13 @@ export interface EpochState {
   isKernelModalOpen: boolean;
   isAssistantOpen: boolean;
 
+  // Transient cloud session and sync state (never persisted locally)
+  cloudAuthenticated: boolean;
+  cloudUser: { id: string; name?: string | null; email?: string | null; image?: string | null } | null;
+  driveConnected: boolean;
+  cloudSyncState: "idle" | "syncing" | "synced" | "error";
+  lastSyncedAt: string | null;
+
   // Actions
   setTheme: (theme: ThemeMode) => void;
   toggleTheme: () => void;
@@ -191,7 +198,7 @@ export interface EpochState {
   resetLocalProgress: () => void;
   runStartupMigration: () => void;
 
-  // UI toggles
+  // UI toggles & cloud sync actions
   setSidebarOpen: (open: boolean) => void;
   setCommandPaletteOpen: (open: boolean) => void;
   openGlossary: (termId?: string | null) => void;
@@ -201,6 +208,20 @@ export interface EpochState {
   setDropzoneOpen: (open: boolean) => void;
   setKernelModalOpen: (open: boolean) => void;
   setAssistantOpen: (open: boolean) => void;
+  setCloudSessionStatus: (payload: {
+    authenticated?: boolean;
+    user?: { id: string; name?: string | null; email?: string | null; image?: string | null } | null;
+    driveConnected?: boolean;
+    syncState?: "idle" | "syncing" | "synced" | "error";
+    lastSyncedAt?: string | null;
+  }) => void;
+  applyCloudProgressMerge: (payload: {
+    completedModules?: string[];
+    inProgressModules?: string[];
+    completedNotebooks?: string[];
+    solvedProblemScores?: Record<string, number>;
+    experimentRuns?: ExperimentRun[];
+  }) => void;
 }
 
 const DEFAULT_PERSISTED = {
@@ -246,6 +267,11 @@ export const useEpochStore = create<EpochState>()(
       isDropzoneOpen: false,
       isKernelModalOpen: false,
       isAssistantOpen: false,
+      cloudAuthenticated: false,
+      cloudUser: null,
+      driveConnected: false,
+      cloudSyncState: "idle",
+      lastSyncedAt: null,
 
       setTheme: (theme) => {
         syncDocumentAttributes(theme, get().locale);
@@ -576,6 +602,58 @@ export const useEpochStore = create<EpochState>()(
       setDropzoneOpen: (isDropzoneOpen) => set({ isDropzoneOpen }),
       setKernelModalOpen: (isKernelModalOpen) => set({ isKernelModalOpen }),
       setAssistantOpen: (isAssistantOpen) => set({ isAssistantOpen }),
+      setCloudSessionStatus: (payload) =>
+        set((state) => ({
+          cloudAuthenticated:
+            payload.authenticated !== undefined
+              ? payload.authenticated
+              : state.cloudAuthenticated,
+          cloudUser: payload.user !== undefined ? payload.user : state.cloudUser,
+          driveConnected:
+            payload.driveConnected !== undefined ? payload.driveConnected : state.driveConnected,
+          cloudSyncState:
+            payload.syncState !== undefined ? payload.syncState : state.cloudSyncState,
+          lastSyncedAt:
+            payload.lastSyncedAt !== undefined ? payload.lastSyncedAt : state.lastSyncedAt,
+        })),
+      applyCloudProgressMerge: (payload) =>
+        set((state) => {
+          const completedModules = Array.from(
+            new Set([...state.completedModules, ...(payload.completedModules ?? [])])
+          );
+          const inProgressModules = Array.from(
+            new Set([...state.inProgressModules, ...(payload.inProgressModules ?? [])])
+          ).filter((slug) => !completedModules.includes(slug));
+          const completedNotebooks = Array.from(
+            new Set([...state.completedNotebooks, ...(payload.completedNotebooks ?? [])])
+          );
+          const solvedProblems = { ...state.solvedProblems };
+          for (const [probId, score] of Object.entries(payload.solvedProblemScores ?? {})) {
+            const existing = solvedProblems[probId];
+            if (!existing || score > existing.score) {
+              solvedProblems[probId] = {
+                score,
+                solvedAt: existing?.solvedAt || new Date().toISOString(),
+                attempts: existing?.attempts || 1,
+                assisted: existing?.assisted,
+              };
+            }
+          }
+          const runMap = new Map<string, ExperimentRun>();
+          for (const run of payload.experimentRuns ?? []) {
+            if (run?.id) runMap.set(run.id, run);
+          }
+          for (const run of state.experimentRuns) {
+            runMap.set(run.id, run);
+          }
+          return {
+            completedModules,
+            inProgressModules,
+            completedNotebooks,
+            solvedProblems,
+            experimentRuns: Array.from(runMap.values()).slice(-100),
+          };
+        }),
     }),
     {
       name: "epoch_app_state_v1",

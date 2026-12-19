@@ -14,7 +14,7 @@ import {
   probeCompanionHealth,
   type CompanionHealth,
 } from "@/lib/companionClient";
-import { buildGoogleDriveAuthorizeUrl } from "@/lib/auth-client";
+import { triggerGoogleDriveConnect } from "@/lib/auth-client";
 import type { KernelVariableInfo } from "@/lib/kernelClient";
 import { CheckMark } from "@/lib/icons";
 import { SPRING_CRISP } from "@/lib/motion";
@@ -70,6 +70,7 @@ export const NotebooksHub: React.FC<NotebooksHubProps> = ({
   initialOpenNotebookId,
 }) => {
   const completedNotebooks = useEpochStore((s) => s.completedNotebooks);
+  const driveConnected = useEpochStore((s) => s.driveConnected);
 
   const [activeTab, setActiveTab] = useState<"collection" | "mine">("collection");
   const [selectedNotebookId, setSelectedNotebookId] = useState<string | null>(
@@ -590,12 +591,19 @@ export const NotebooksHub: React.FC<NotebooksHubProps> = ({
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <a
-                      href={buildGoogleDriveAuthorizeUrl()}
-                      className="rounded-[8px] border border-subtle bg-canvas px-2.5 py-1 text-[11px] text-ink-secondary no-underline hover:text-ink"
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        setSyncStatus("Menyimpan...");
+                        const res = await triggerGoogleDriveConnect("/notebooks");
+                        if (!res.ok) {
+                          setSyncStatus("Tersimpan Lokal (Offline)");
+                        }
+                      }}
+                      className="rounded-[8px] border border-subtle bg-canvas px-2.5 py-1 text-[11px] text-ink-secondary hover:text-ink"
                     >
-                      Hubungkan Google Drive
-                    </a>
+                      {driveConnected ? "Google Drive Terhubung" : "Hubungkan Google Drive"}
+                    </button>
                     <button
                       type="button"
                       onClick={() => void syncNotebookToDrive(activeUserNotebook)}

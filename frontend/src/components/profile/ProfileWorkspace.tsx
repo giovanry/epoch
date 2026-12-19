@@ -4,7 +4,8 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useEpochStore } from "@/store/useEpochStore";
-import { buildGoogleDriveAuthorizeUrl, triggerGoogleSignIn } from "@/lib/auth-client";
+import { triggerGoogleDriveConnect, triggerGoogleSignIn } from "@/lib/auth-client";
+import { syncCloudBidirectional } from "@/lib/cloudSync";
 import { SPRING_CRISP } from "@/lib/motion";
 
 type ProfileTab = "profile" | "connections" | "privacy";
@@ -37,6 +38,9 @@ export const ProfileWorkspace: React.FC = () => {
   const groqModel = useEpochStore((s) => s.groqModel);
   const setGroqConfig = useEpochStore((s) => s.setGroqConfig);
   const resetLocalProgress = useEpochStore((s) => s.resetLocalProgress);
+  const driveConnected = useEpochStore((s) => s.driveConnected);
+  const cloudSyncState = useEpochStore((s) => s.cloudSyncState);
+  const lastSyncedAt = useEpochStore((s) => s.lastSyncedAt);
 
   const [tab, setTab] = useState<ProfileTab>("profile");
   const [authConfigured, setAuthConfigured] = useState(false);
@@ -170,31 +174,7 @@ export const ProfileWorkspace: React.FC = () => {
   };
 
   const handleMergeGuestProgress = async () => {
-    const roadmapStates: Record<string, "done"> = {};
-    for (const slug of completedModules) roadmapStates[slug] = "done";
-    const todayKey = new Date().toISOString().slice(0, 10);
-    const activityCount = Object.keys(solvedProblems).length + completedModules.length;
-
-    const res = await fetch("/api/progress/merge", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        xpEarned: activityCount * 50,
-        roadmapStates,
-        heatmapLog: activityCount > 0 ? { [todayKey]: activityCount } : {},
-        experimentLogbook: experimentRuns,
-      }),
-    });
-
-    if (res.ok) {
-      try {
-        localStorage.setItem("epoch_merged", "true");
-      } catch {
-        // ignore
-      }
-      setShowMergePrompt(false);
-      setStatusMessage("Progres belajar lokal berhasil digabungkan ke akun Google Anda.");
-    }
+    await handleManualSync();
   };
 
   const handleRevokeDevice = async (deviceId: string) => {
@@ -254,6 +234,34 @@ export const ProfileWorkspace: React.FC = () => {
     }
   };
 
+  const handleConnectGoogleDrive = async () => {
+    setIsSigningIn(true);
+    setStatusMessage(null);
+    const result = await triggerGoogleDriveConnect("/profile");
+    if (!result.ok) {
+      setStatusMessage(result.error || "Gagal menghubungkan izin Google Drive.");
+      setIsSigningIn(false);
+    }
+  };
+
+  const handleManualSync = async () => {
+    setStatusMessage("Menyinkronkan progres ke Neon Postgres...");
+    const result = await syncCloudBidirectional();
+    if (result.error) {
+      setStatusMessage(`Sinkronisasi gagal: ${result.error}`);
+      return;
+    }
+    if (result.authenticated) {
+      try {
+        localStorage.setItem("epoch_merged", "true");
+      } catch {
+        // ignore storage quota
+      }
+      setShowMergePrompt(false);
+      setStatusMessage("Semua progres modul, soal, notebook, dan eksperimen tersinkron ke akun Google.");
+    }
+  };
+
   const tabs: { id: ProfileTab; label: string }[] = [
     { id: "profile", label: "Profil & Preferensi" },
     { id: "connections", label: "Akun, Drive & Perangkat" },
@@ -272,7 +280,7 @@ export const ProfileWorkspace: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {!authenticated && (
+          {!authenticated ? (
             <button
               type="button"
               disabled={isSigningIn}
@@ -284,6 +292,19 @@ export const ProfileWorkspace: React.FC = () => {
                 : authConfigured
                 ? "Masuk dengan Google SSO"
                 : "Masuk Google SSO (Perlu Env)"}
+            </button>
+          ) : (
+            <button
+              type="button"
+              disabled={cloudSyncState === "syncing"}
+              onClick={() => void handleManualSync()}
+              className="epoch-btn-primary px-4 py-2 text-[13px] min-h-[44px] disabled:opacity-60"
+            >
+              {cloudSyncState === "syncing"
+                ? "Menyinkronkan..."
+                : lastSyncedAt
+                ? "Sinkronkan Progres Sekarang"
+                : "Sync Cloud"}
             </button>
           )}
           <Link
@@ -524,12 +545,14 @@ export const ProfileWorkspace: React.FC = () => {
                 Simpan `.ipynb` di folder <code className="font-mono text-ink">Epoch Workspace/</code> milik akun Google Anda sendiri tanpa penyimpanan server pusat.
               </p>
             </div>
-            <a
-              href={buildGoogleDriveAuthorizeUrl()}
-              className="epoch-btn-primary px-4 py-2 text-[13px] no-underline shrink-0"
+            <button
+              type="button"
+              disabled={isSigningIn}
+              onClick={() => void handleConnectGoogleDrive()}
+              className="epoch-btn-primary px-4 py-2 text-[13px] min-h-[44px] shrink-0 disabled:opacity-60"
             >
-              Hubungkan Google Drive
-            </a>
+              {driveConnected ? "Google Drive Terhubung (Refresh Izin)" : "Hubungkan Google Drive"}
+            </button>
           </section>
 
           <section className="epoch-card space-y-3">

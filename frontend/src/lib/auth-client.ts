@@ -11,11 +11,15 @@ export interface GoogleSignInResult {
   error?: string;
 }
 
-export async function triggerGoogleSignIn(callbackURL = "/profile"): Promise<GoogleSignInResult> {
+async function startGoogleOAuth(
+  callbackURL: string,
+  scopes?: string[]
+): Promise<GoogleSignInResult> {
   try {
     const result = await authClient.signIn.social({
       provider: "google",
       callbackURL,
+      ...(scopes && scopes.length > 0 ? { scopes } : {}),
     });
     const maybeErr = (
       result as {
@@ -50,9 +54,13 @@ export async function triggerGoogleSignIn(callbackURL = "/profile"): Promise<Goo
   }
 }
 
-// Incremental OAuth request adding the non-sensitive drive.file scope without breaking guest/login state.
-export function buildGoogleDriveAuthorizeUrl(): string {
-  return `/api/auth/sign-in/social?provider=google&scopes=${encodeURIComponent(
-    "https://www.googleapis.com/auth/drive.file"
-  )}`;
+export async function triggerGoogleSignIn(callbackURL = "/profile"): Promise<GoogleSignInResult> {
+  return startGoogleOAuth(callbackURL);
+}
+
+/** Triggers Better Auth POST social flow requesting incremental non-sensitive `drive.file` scope. */
+export async function triggerGoogleDriveConnect(
+  callbackURL = "/profile"
+): Promise<GoogleSignInResult> {
+  return startGoogleOAuth(callbackURL, ["https://www.googleapis.com/auth/drive.file"]);
 }

@@ -28,6 +28,9 @@ export const TopHeader: React.FC = () => {
   const setSidebarOpen = useEpochStore((s) => s.setSidebarOpen);
   const setCommandPaletteOpen = useEpochStore((s) => s.setCommandPaletteOpen);
   const activeExamSession = useEpochStore((s) => s.activeExamSession);
+  const cloudAuthenticated = useEpochStore((s) => s.cloudAuthenticated);
+  const cloudSyncState = useEpochStore((s) => s.cloudSyncState);
+  const cloudUser = useEpochStore((s) => s.cloudUser);
 
   const [countdownText, setCountdownText] = useState<string | null>(null);
 
@@ -135,6 +138,39 @@ export const TopHeader: React.FC = () => {
           <div className="hidden sm:block">
             <KernelHealthBadge />
           </div>
+
+          <Link
+            href="/profile"
+            onClick={(e) => handleExamNavGuard(e, "/profile")}
+            title={
+              cloudAuthenticated
+                ? `Cloud Sync: ${cloudSyncState} (${cloudUser?.email || "Google"})`
+                : "Hubungkan Google SSO untuk sinkronisasi cloud"
+            }
+            className={`hidden md:inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-[10px] border px-2.5 py-1 text-[11px] font-medium no-underline whitespace-nowrap ${
+              cloudAuthenticated
+                ? "border-subtle bg-surface text-forest-ink hover:border-accent-border"
+                : "border-subtle bg-surface text-ink-secondary hover:border-ink-muted hover:text-ink"
+            }`}
+          >
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${
+                cloudAuthenticated
+                  ? cloudSyncState === "syncing"
+                    ? "bg-accent"
+                    : "bg-forest"
+                  : "bg-ink-muted"
+              }`}
+              aria-hidden="true"
+            />
+            <span>
+              {cloudAuthenticated
+                ? cloudSyncState === "syncing"
+                  ? "Syncing..."
+                  : "Cloud Synced"
+                : "Masuk SSO"}
+            </span>
+          </Link>
 
           <motion.button
             type="button"

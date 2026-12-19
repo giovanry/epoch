@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { and, eq } from "drizzle-orm";
 import { getAuth, getAuthDiagnostics } from "@/lib/auth";
 import { getDb } from "@/db";
-import { pairedDevices, user, userProfiles, userProgress } from "@/db/schema";
+import { account, pairedDevices, user, userProfiles, userProgress } from "@/db/schema";
 
 export const dynamic = "force-dynamic";
 
@@ -22,10 +22,37 @@ export async function GET(request: Request) {
     );
   }
 
-  const profiles = await db
+  let profiles = await db
     .select()
     .from(userProfiles)
     .where(eq(userProfiles.userId, session.user.id));
+
+  // Ensure signed-in Google users always have an initialized profile row ready for sync.
+  if (!profiles[0]) {
+    const baseHandle =
+      session.user.email
+        .split("@")[0]
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]/g, "") || "learner";
+    const uniqueSuffix = session.user.id.slice(-4).toLowerCase();
+    const candidateUsername = `${baseHandle}-${uniqueSuffix}`;
+    await db
+      .insert(userProfiles)
+      .values({
+        userId: session.user.id,
+        username: candidateUsername,
+        displayName: session.user.name || "Pembelajar Epoch",
+        bio: "",
+        links: {},
+        isPublic: false,
+      })
+      .onConflictDoNothing();
+    profiles = await db
+      .select()
+      .from(userProfiles)
+      .where(eq(userProfiles.userId, session.user.id));
+  }
+
   const progresses = await db
     .select()
     .from(userProgress)
@@ -39,10 +66,17 @@ export async function GET(request: Request) {
     })
     .from(pairedDevices)
     .where(eq(pairedDevices.userId, session.user.id));
+  const accounts = await db
+    .select({ providerId: account.providerId, scope: account.scope })
+    .from(account)
+    .where(eq(account.userId, session.user.id));
+  const googleAcc = accounts.find((a) => a.providerId === "google");
 
   return NextResponse.json({
     configured: true,
     authenticated: true,
+    diagnostics,
+    driveConnected: Boolean(googleAcc?.scope?.includes("drive.file")),
     user: session.user,
     profile: profiles[0] ?? null,
     progress: progresses[0] ?? null,

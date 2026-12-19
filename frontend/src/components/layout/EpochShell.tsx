@@ -7,6 +7,7 @@ import { MotionConfig, motion } from "framer-motion";
 import { useEpochStore } from "@/store/useEpochStore";
 import { SideNavbar } from "@/components/layout/SideNavbar";
 import { TopHeader } from "@/components/layout/TopHeader";
+import { CloudSyncManager } from "@/components/layout/CloudSyncManager";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { GlossaryDrawer } from "@/components/tools/GlossaryDrawer";
 import { LabNotesDrawer } from "@/components/tools/LabNotesDrawer";
@@ -85,6 +86,7 @@ export const EpochShell: React.FC<EpochShellProps> = ({ children }) => {
 
   return (
     <MotionConfig reducedMotion="user">
+      <CloudSyncManager />
       {isLandingPage ? (
         <div className="min-h-screen w-full overflow-x-clip bg-canvas text-ink">
           <motion.div
