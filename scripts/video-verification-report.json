@@ -1,0 +1,132 @@
+{
+  "verifiedAt": "2026-12-15T14:50:48.191Z",
+  "totalChecked": 57,
+  "seriesVideosCount": 57,
+  "embeddableCount": 42,
+  "directOnlyCount": 15,
+  "brokenSwapped": 5,
+  "brokenIds": [
+    {
+      "youtubeId": "WvhQxXnnpk8",
+      "alive": false,
+      "embeddable": false,
+      "reason": "oembed_http_404"
+    },
+    {
+      "youtubeId": "fR_P3mngoxg",
+      "alive": false,
+      "embeddable": false,
+      "reason": "oembed_http_404"
+    },
+    {
+      "youtubeId": "tIrcGEbpt48",
+      "alive": false,
+      "embeddable": false,
+      "reason": "oembed_http_404"
+    },
+    {
+      "youtubeId": "e4Wq_u2U-dY",
+      "alive": false,
+      "embeddable": false,
+      "reason": "oembed_http_404"
+    },
+    {
+      "youtubeId": "hy3ZdJduqJU",
+      "alive": false,
+      "embeddable": false,
+      "reason": "oembed_http_404"
+    }
+  ],
+  "nonEmbeddableIds": [
+    {
+      "youtubeId": "jGwO_UgTS7I",
+      "alive": true,
+      "embeddable": false,
+      "reason": "oembed_http_401_embed_disabled"
+    },
+    {
+      "youtubeId": "4b4MUYve_U8",
+      "alive": true,
+      "embeddable": false,
+      "reason": "oembed_http_401_embed_disabled"
+    },
+    {
+      "youtubeId": "het9HFqo1TQ",
+      "alive": true,
+      "embeddable": false,
+      "reason": "oembed_http_401_embed_disabled"
+    },
+    {
+      "youtubeId": "iZTeva0WSTQ",
+      "alive": true,
+      "embeddable": false,
+      "reason": "oembed_http_401_embed_disabled"
+    },
+    {
+      "youtubeId": "nt63k3bfXS0",
+      "alive": true,
+      "embeddable": false,
+      "reason": "oembed_http_401_embed_disabled"
+    },
+    {
+      "youtubeId": "lDwow4aOrtg",
+      "alive": true,
+      "embeddable": false,
+      "reason": "oembed_http_401_embed_disabled"
+    },
+    {
+      "youtubeId": "8NYoQiRANpg",
+      "alive": true,
+      "embeddable": false,
+      "reason": "oembed_http_401_embed_disabled"
+    },
+    {
+      "youtubeId": "rjbkWSTjHzM",
+      "alive": true,
+      "embeddable": false,
+      "reason": "oembed_http_401_embed_disabled"
+    },
+    {
+      "youtubeId": "iVOxMcumR4A",
+      "alive": true,
+      "embeddable": false,
+      "reason": "oembed_http_401_embed_disabled"
+    },
+    {
+      "youtubeId": "wr9gUr-eWdA",
+      "alive": true,
+      "embeddable": false,
+      "reason": "oembed_http_401_embed_disabled"
+    },
+    {
+      "youtubeId": "MfIjxPh6Pys",
+      "alive": true,
+      "embeddable": false,
+      "reason": "oembed_http_401_embed_disabled"
+    },
+    {
+      "youtubeId": "zUazLXZZA2U",
+      "alive": true,
+      "embeddable": false,
+      "reason": "oembed_http_401_embed_disabled"
+    },
+    {
+      "youtubeId": "ORrStCArmP4",
+      "alive": true,
+      "embeddable": false,
+      "reason": "oembed_http_401_embed_disabled"
+    },
+    {
+      "youtubeId": "rVfZHWTwXSA",
+      "alive": true,
+      "embeddable": false,
+      "reason": "oembed_http_401_embed_disabled"
+    },
+    {
+      "youtubeId": "tw6cmL5STuY",
+      "alive": true,
+      "embeddable": false,
+      "reason": "oembed_http_401_embed_disabled"
+    }
+  ]
+}

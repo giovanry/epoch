@@ -1,0 +1,43 @@
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+.kaggle/
+
+# Databases & local SQLite state
+*.db
+*.sqlite
+*.sqlite3
+olympus.db
+
+# Node & Next.js build artifacts
+node_modules/
+.next/
+out/
+build/
+dist/
+.turbo/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python caches & companion build metadata
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+*.egg-info/
+
+# Ingestion scratch cache & local raw study materials
+scripts/ingest/_cache/
+materials/
+data/
+
+# OS & agent metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.antigravity/

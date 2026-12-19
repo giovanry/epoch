@@ -1,0 +1,126 @@
+{
+  "executedAt": "2026-12-15T14:30:55.360Z",
+  "deletedCount": 22,
+  "freedBytes": 2175597082,
+  "freedMB": 2074.81,
+  "freedGB": 2.026,
+  "removedDirectories": [
+    "materials/ai/Beginner_AI/Python Import",
+    "materials/ai/Beginner_AI/Python sesi 1",
+    "materials/ai/CS50AI",
+    "frontend/src/app/local-video"
+  ],
+  "deadCodeRemoved": [],
+  "deletedFiles": [
+    {
+      "path": "materials/ai/Beginner_AI/Python Import/audio1904626698.m4a",
+      "category": "local-video-or-zoom",
+      "bytes": 8304
+    },
+    {
+      "path": "materials/ai/Beginner_AI/Python Import/audio2904626698.m4a",
+      "category": "local-video-or-zoom",
+      "bytes": 17105
+    },
+    {
+      "path": "materials/ai/Beginner_AI/Python Import/audio3904626698.m4a",
+      "category": "local-video-or-zoom",
+      "bytes": 38750380
+    },
+    {
+      "path": "materials/ai/Beginner_AI/Python Import/recording.conf",
+      "category": "local-video-or-zoom",
+      "bytes": 126
+    },
+    {
+      "path": "materials/ai/Beginner_AI/Python Import/video1904626698.mp4",
+      "category": "local-video-or-zoom",
+      "bytes": 22406
+    },
+    {
+      "path": "materials/ai/Beginner_AI/Python Import/video2904626698.mp4",
+      "category": "local-video-or-zoom",
+      "bytes": 42156
+    },
+    {
+      "path": "materials/ai/Beginner_AI/Python Import/video3904626698.mp4",
+      "category": "local-video-or-zoom",
+      "bytes": 84870822
+    },
+    {
+      "path": "materials/ai/Beginner_AI/Python sesi 1/audio1541696247.m4a",
+      "category": "local-video-or-zoom",
+      "bytes": 66083095
+    },
+    {
+      "path": "materials/ai/Beginner_AI/Python sesi 1/chat.txt",
+      "category": "local-video-or-zoom",
+      "bytes": 924
+    },
+    {
+      "path": "materials/ai/Beginner_AI/Python sesi 1/recording.conf",
+      "category": "local-video-or-zoom",
+      "bytes": 126
+    },
+    {
+      "path": "materials/ai/Beginner_AI/Python sesi 1/video1541696247.mp4",
+      "category": "local-video-or-zoom",
+      "bytes": 207410452
+    },
+    {
+      "path": "materials/ai/Beginner_AI/Python sesi 2/audio1717238980.m4a",
+      "category": "local-video-or-zoom",
+      "bytes": 62387314
+    },
+    {
+      "path": "materials/ai/Beginner_AI/Python sesi 2/recording.conf",
+      "category": "local-video-or-zoom",
+      "bytes": 126
+    },
+    {
+      "path": "materials/ai/Beginner_AI/Python sesi 2/video1717238980.mp4",
+      "category": "local-video-or-zoom",
+      "bytes": 166292235
+    },
+    {
+      "path": "materials/ai/CS50AI/(DONE) Knowledge - Lecture 1 - CS50's Introduction to Artificial Intelligence with Python 2020.mp4",
+      "category": "local-video-or-zoom",
+      "bytes": 162192695
+    },
+    {
+      "path": "materials/ai/CS50AI/(DONE) Search - Lecture 0 - CS50's Introduction to Artificial Intelligence with Python 2020.mp4",
+      "category": "local-video-or-zoom",
+      "bytes": 166079696
+    },
+    {
+      "path": "materials/ai/CS50AI/Language - Lecture 6 - CS50's Introduction to Artificial Intelligence with Python 2023.mp4",
+      "category": "local-video-or-zoom",
+      "bytes": 145459837
+    },
+    {
+      "path": "materials/ai/CS50AI/Learning - Lecture 4 - CS50's Introduction to Artificial Intelligence with Python 2020.mp4",
+      "category": "local-video-or-zoom",
+      "bytes": 311999255
+    },
+    {
+      "path": "materials/ai/CS50AI/Neural Networks - Lecture 5 - CS50's Introduction to Artificial Intelligence with Python 2020.mp4",
+      "category": "local-video-or-zoom",
+      "bytes": 212286055
+    },
+    {
+      "path": "materials/ai/CS50AI/Optimization - Lecture 3 - CS50's Introduction to Artificial Intelligence with Python 2020.mp4",
+      "category": "local-video-or-zoom",
+      "bytes": 251434318
+    },
+    {
+      "path": "materials/ai/CS50AI/Uncertainty - Lecture 2 - CS50's Introduction to Artificial Intelligence with Python 2020.mp4",
+      "category": "local-video-or-zoom",
+      "bytes": 300254623
+    },
+    {
+      "path": "frontend/src/app/local-video/route.ts",
+      "category": "obsolete-local-video-route",
+      "bytes": 5032
+    }
+  ]
+}
