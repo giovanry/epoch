@@ -72,9 +72,12 @@ export const CompanionSetupWorkspace: React.FC = () => {
     void runDiagnostics(tokenInput);
   };
 
+  const installCommand =
+    'pip install "git+https://github.com/giovanry/epoch.git#subdirectory=companion" && epoch-companion start';
+
   const handleCopyCommand = async () => {
     try {
-      await navigator.clipboard.writeText("pip install epoch-companion && epoch-companion start");
+      await navigator.clipboard.writeText(installCommand);
       setCopiedCmd(true);
       setTimeout(() => setCopiedCmd(false), 1800);
     } catch {
@@ -120,10 +123,13 @@ export const CompanionSetupWorkspace: React.FC = () => {
                   </button>
                 </div>
                 <pre className="overflow-x-auto font-mono text-[13px] text-ink">
-                  <code>pip install epoch-companion{"\n"}epoch-companion start</code>
+                  <code>
+                    pip install "git+https://github.com/giovanry/epoch.git#subdirectory=companion"
+                    {"\n"}epoch-companion start
+                  </code>
                 </pre>
                 <p className="text-[12px] text-ink-muted">
-                  Atau jalankan langsung dari folder repositori lokal: <code className="font-mono text-ink">pip install -e ./companion</code>
+                  Atau jika sudah meng-clone repo lokal di laptop: <code className="font-mono text-ink">pip install -e ./companion &amp;&amp; epoch-companion start</code>
                 </p>
               </div>
 

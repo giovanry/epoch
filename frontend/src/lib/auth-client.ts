@@ -17,11 +17,28 @@ export async function triggerGoogleSignIn(callbackURL = "/profile"): Promise<Goo
       provider: "google",
       callbackURL,
     });
-    const maybeErr = (result as { error?: { message?: string; statusText?: string } | null })?.error;
+    const maybeErr = (
+      result as {
+        error?: {
+          message?: string;
+          error?: string;
+          code?: string;
+          status?: number;
+          statusText?: string;
+        } | null;
+      }
+    )?.error;
     if (maybeErr) {
+      const statusSuffix = maybeErr.status ? ` (HTTP ${maybeErr.status})` : "";
+      const detail =
+        maybeErr.message ||
+        maybeErr.error ||
+        maybeErr.code ||
+        maybeErr.statusText ||
+        "Gagal memulai login Google SSO";
       return {
         ok: false,
-        error: maybeErr.message || maybeErr.statusText || "Gagal memulai login Google SSO.",
+        error: `${detail}${statusSuffix}`,
       };
     }
     return { ok: true };

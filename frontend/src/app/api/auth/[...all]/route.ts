@@ -5,25 +5,48 @@ import { getAuth } from "@/lib/auth";
 export const dynamic = "force-dynamic";
 
 function unconfiguredResponse() {
+  const message = "DATABASE_URL atau Google OAuth belum dikonfigurasi pada environment.";
   return NextResponse.json(
     {
       configured: false,
-      error: "DATABASE_URL atau Google OAuth belum dikonfigurasi pada environment.",
+      message,
+      error: message,
     },
     { status: 503 }
   );
 }
 
+function handleRouteError(err: unknown) {
+  const message =
+    err instanceof Error ? err.message : "Terjadi kesalahan internal pada layanan autentikasi.";
+  return NextResponse.json(
+    {
+      code: "AUTH_HANDLER_ERROR",
+      message,
+      error: message,
+    },
+    { status: 500 }
+  );
+}
+
 export async function GET(request: Request) {
-  const auth = getAuth();
-  if (!auth) return unconfiguredResponse();
-  const handler = toNextJsHandler(auth);
-  return handler.GET(request);
+  try {
+    const auth = getAuth();
+    if (!auth) return unconfiguredResponse();
+    const handler = toNextJsHandler(auth);
+    return await handler.GET(request);
+  } catch (err) {
+    return handleRouteError(err);
+  }
 }
 
 export async function POST(request: Request) {
-  const auth = getAuth();
-  if (!auth) return unconfiguredResponse();
-  const handler = toNextJsHandler(auth);
-  return handler.POST(request);
+  try {
+    const auth = getAuth();
+    if (!auth) return unconfiguredResponse();
+    const handler = toNextJsHandler(auth);
+    return await handler.POST(request);
+  } catch (err) {
+    return handleRouteError(err);
+  }
 }

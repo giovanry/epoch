@@ -28,14 +28,21 @@ const nextConfig = {
             },
           ];
         },
-        async rewrites() {
-          return [
-            {
-              source: "/api/:path*",
-              destination: "http://127.0.0.1:8000/api/:path*",
-            },
-          ];
-        },
+        ...(process.env.VERCEL
+          ? {}
+          : {
+              async rewrites() {
+                return {
+                  // Only proxy legacy /api/v1/* endpoints locally so Next.js /api/auth/* and DB routes are never hijacked.
+                  fallback: [
+                    {
+                      source: "/api/v1/:path*",
+                      destination: "http://127.0.0.1:8000/api/v1/:path*",
+                    },
+                  ],
+                };
+              },
+            }),
       }),
 };
 
