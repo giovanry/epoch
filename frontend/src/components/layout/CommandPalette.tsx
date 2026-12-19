@@ -42,6 +42,16 @@ export const CommandPalette: React.FC = () => {
   const items = useMemo<PaletteItem[]>(() => {
     const actions: PaletteItem[] = [
       {
+        id: "act-studio",
+        category: "Action",
+        label: "Open Epoch Studio Hub",
+        sublabel: "Go to Today's Epoch and the branching curriculum roadmap",
+        onSelect: () => {
+          setOpen(false);
+          router.push("/studio");
+        },
+      },
+      {
         id: "act-theme",
         category: "Action",
         label: "Toggle Theme (Dark / Light)",

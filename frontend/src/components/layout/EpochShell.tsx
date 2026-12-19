@@ -81,51 +81,71 @@ export const EpochShell: React.FC<EpochShellProps> = ({ children }) => {
     setAssistantOpen,
   ]);
 
+  const isLandingPage = pathname === "/";
+
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex min-h-screen w-full overflow-x-clip flex-row bg-canvas text-ink">
-        <SideNavbar />
-
-        <div className="flex min-w-0 flex-1 flex-col overflow-x-clip">
-          <TopHeader />
-          <main className="flex-1 min-w-0 pb-24">
-            <motion.div
-              key={pathname}
-              initial={PAGE_TRANSITION.initial}
-              animate={PAGE_TRANSITION.animate}
-              transition={PAGE_TRANSITION.transition}
-              className="w-full min-w-0"
-            >
-              {children}
-            </motion.div>
-            <footer className="mt-12 border-t border-subtle px-6 py-4 text-[12px] text-ink-muted">
-              <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3">
-                <span>Epoch BYOC AI &amp; Data Science Lab</span>
-                <nav aria-label="Footer links" className="flex flex-wrap items-center gap-4">
-                  <Link href="/companion" className="text-ink-secondary no-underline hover:text-ink">
-                    Companion App
-                  </Link>
-                  <Link href="/profile" className="text-ink-secondary no-underline hover:text-ink">
-                    Profil
-                  </Link>
-                  <Link href="/privacy" className="text-ink-secondary no-underline hover:text-ink">
-                    Privacy Policy
-                  </Link>
-                  <Link href="/terms" className="text-ink-secondary no-underline hover:text-ink">
-                    Terms of Service
-                  </Link>
-                </nav>
-              </div>
-            </footer>
-          </main>
+      {isLandingPage ? (
+        <div className="min-h-screen w-full overflow-x-clip bg-canvas text-ink">
+          <motion.div
+            key={pathname}
+            initial={PAGE_TRANSITION.initial}
+            animate={PAGE_TRANSITION.animate}
+            transition={PAGE_TRANSITION.transition}
+            className="w-full min-w-0"
+          >
+            {children}
+          </motion.div>
+          <CommandPalette />
         </div>
+      ) : (
+        <div className="flex min-h-screen w-full overflow-x-clip flex-row bg-canvas text-ink">
+          <SideNavbar />
 
-        <CommandPalette />
-        <GlossaryDrawer />
-        <LabNotesDrawer />
-        <SmartDropzoneModal />
-        <SocraticAssistant />
-      </div>
+          <div className="flex min-w-0 flex-1 flex-col overflow-x-clip">
+            <TopHeader />
+            <main className="flex-1 min-w-0 pb-24">
+              <motion.div
+                key={pathname}
+                initial={PAGE_TRANSITION.initial}
+                animate={PAGE_TRANSITION.animate}
+                transition={PAGE_TRANSITION.transition}
+                className="w-full min-w-0"
+              >
+                {children}
+              </motion.div>
+              <footer className="mt-12 border-t border-subtle px-6 py-4 text-[12px] text-ink-muted">
+                <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3">
+                  <span>Epoch BYOC AI &amp; Data Science Lab</span>
+                  <nav aria-label="Footer links" className="flex flex-wrap items-center gap-4">
+                    <Link href="/" className="text-ink-secondary no-underline hover:text-ink">
+                      Landing
+                    </Link>
+                    <Link href="/companion" className="text-ink-secondary no-underline hover:text-ink">
+                      Companion App
+                    </Link>
+                    <Link href="/profile" className="text-ink-secondary no-underline hover:text-ink">
+                      Profil
+                    </Link>
+                    <Link href="/privacy" className="text-ink-secondary no-underline hover:text-ink">
+                      Privacy Policy
+                    </Link>
+                    <Link href="/terms" className="text-ink-secondary no-underline hover:text-ink">
+                      Terms of Service
+                    </Link>
+                  </nav>
+                </div>
+              </footer>
+            </main>
+          </div>
+
+          <CommandPalette />
+          <GlossaryDrawer />
+          <LabNotesDrawer />
+          <SmartDropzoneModal />
+          <SocraticAssistant />
+        </div>
+      )}
     </MotionConfig>
   );
 };

@@ -74,7 +74,7 @@ export const TopHeader: React.FC = () => {
   ];
 
   const currentTitle =
-    pathname === "/"
+    pathname === "/studio"
       ? `${dict.brand.wordmark} studio`
       : routeTitles.find((r) => pathname.startsWith(r.prefix))?.label ?? dict.brand.wordmark;
 
@@ -90,7 +90,7 @@ export const TopHeader: React.FC = () => {
   return (
     <header className="sticky top-0 z-30 border-b border-subtle bg-canvas/95">
       <div className="flex h-12 items-center justify-between gap-3 px-4 sm:px-6">
-        {/* Left: Mobile drawer trigger + contextual route title & Home pill */}
+        {/* Left: Mobile drawer trigger + contextual route title & Studio pill */}
         <div className="flex min-w-0 items-center gap-2.5">
           <motion.button
             type="button"
@@ -108,13 +108,13 @@ export const TopHeader: React.FC = () => {
             {currentTitle}
           </span>
 
-          {pathname !== "/" && (
+          {pathname !== "/studio" && (
             <Link
-              href="/"
-              onClick={(e) => handleExamNavGuard(e, "/")}
+              href="/studio"
+              onClick={(e) => handleExamNavGuard(e, "/studio")}
               className="hidden sm:inline-flex whitespace-nowrap rounded-[8px] border border-subtle bg-surface px-2.5 py-1 text-[11px] font-medium text-ink-secondary no-underline hover:border-accent-border hover:text-ink"
             >
-              {dict.nav.home}
+              Studio
             </Link>
           )}
         </div>
