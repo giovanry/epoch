@@ -7,6 +7,12 @@ import { userProgress } from "@/db/schema";
 export const dynamic = "force-dynamic";
 
 type RoadmapStatus = "todo" | "in_progress" | "done";
+type IoaiModuleMap = Record<string, { completedSections: string[]; lastReadAt: string }>;
+type SyllabusMap = Record<string, { theoryDone: boolean; practiceDone: boolean }>;
+type ArenaAttemptsMap = Record<
+  string,
+  { status: "in_progress" | "solved" | "review"; timeSpentSec: number; updatedAt: string }
+>;
 
 function mergeStatus(a?: RoadmapStatus, b?: RoadmapStatus): RoadmapStatus {
   if (a === "done" || b === "done") return "done";
@@ -54,6 +60,22 @@ export async function POST(request: Request) {
   const incomingLogbook = Array.isArray(body.experimentLogbook)
     ? (body.experimentLogbook as Record<string, unknown>[])
     : [];
+
+  const incomingIoaiModules =
+    body.ioaiModuleProgress && typeof body.ioaiModuleProgress === "object"
+      ? (body.ioaiModuleProgress as IoaiModuleMap)
+      : {};
+  const incomingSyllabus =
+    body.syllabus2027Progress && typeof body.syllabus2027Progress === "object"
+      ? (body.syllabus2027Progress as SyllabusMap)
+      : {};
+  const incomingWatched = Array.isArray(body.infermlWatchedIds)
+    ? (body.infermlWatchedIds as unknown[]).filter((s): s is string => typeof s === "string")
+    : [];
+  const incomingAttempts =
+    body.arenaIoaiAttempts && typeof body.arenaIoaiAttempts === "object"
+      ? (body.arenaIoaiAttempts as ArenaAttemptsMap)
+      : {};
 
   const existingRows = await db
     .select()
@@ -105,6 +127,45 @@ export async function POST(request: Request) {
   }
   const mergedLogbook = Array.from(logById.values()).slice(-100);
 
+  const mergedIoaiModules: IoaiModuleMap = { ...(current?.ioaiModuleProgress ?? {}) };
+  for (const [modId, val] of Object.entries(incomingIoaiModules)) {
+    const prev = mergedIoaiModules[modId];
+    mergedIoaiModules[modId] = {
+      completedSections: Array.from(
+        new Set([...(prev?.completedSections ?? []), ...(val?.completedSections ?? [])])
+      ),
+      lastReadAt:
+        !prev || (val?.lastReadAt && val.lastReadAt > prev.lastReadAt)
+          ? val?.lastReadAt || new Date().toISOString()
+          : prev.lastReadAt,
+    };
+  }
+
+  const mergedSyllabus: SyllabusMap = { ...(current?.syllabus2027Progress ?? {}) };
+  for (const [id, val] of Object.entries(incomingSyllabus)) {
+    const prev = mergedSyllabus[id];
+    mergedSyllabus[id] = {
+      theoryDone: Boolean(prev?.theoryDone || val?.theoryDone),
+      practiceDone: Boolean(prev?.practiceDone || val?.practiceDone),
+    };
+  }
+
+  const mergedWatched = Array.from(
+    new Set([...(current?.infermlWatchedIds ?? []), ...incomingWatched])
+  );
+
+  const mergedAttempts: ArenaAttemptsMap = { ...(current?.arenaIoaiAttempts ?? {}) };
+  for (const [probId, val] of Object.entries(incomingAttempts)) {
+    const prev = mergedAttempts[probId];
+    if (!prev || val.status === "solved" || (val.updatedAt && val.updatedAt > prev.updatedAt)) {
+      mergedAttempts[probId] = {
+        status: prev?.status === "solved" ? "solved" : val.status,
+        timeSpentSec: Math.max(prev?.timeSpentSec ?? 0, val.timeSpentSec ?? 0),
+        updatedAt: val.updatedAt || prev?.updatedAt || new Date().toISOString(),
+      };
+    }
+  }
+
   const outCompletedModules: string[] = [];
   const outInProgressModules: string[] = [];
   const outCompletedNotebooks: string[] = [];
@@ -125,10 +186,19 @@ export async function POST(request: Request) {
     }
   }
 
+  const syllabusChecks = Object.values(mergedSyllabus).reduce(
+    (sum, item) => sum + (item.theoryDone ? 1 : 0) + (item.practiceDone ? 1 : 0),
+    0
+  );
+  const ioaiSolvedCount = Object.values(mergedAttempts).filter((a) => a.status === "solved").length;
+
   const computedXp =
     outCompletedModules.length * 50 +
     Object.keys(outProblemScores).length * 40 +
-    outCompletedNotebooks.length * 25;
+    outCompletedNotebooks.length * 25 +
+    syllabusChecks * 15 +
+    ioaiSolvedCount * 60 +
+    mergedWatched.length * 10;
   const mergedXp = Math.max(current?.totalXp ?? 0, computedXp);
   const nextLevel = Math.max(1, Math.floor(mergedXp / 250) + 1);
   const todayStr = new Date().toISOString().slice(0, 10);
@@ -144,6 +214,10 @@ export async function POST(request: Request) {
       branchScores: mergedBranchScores,
       heatmapLog: mergedHeatmap,
       experimentLogbook: mergedLogbook,
+      ioaiModuleProgress: mergedIoaiModules,
+      syllabus2027Progress: mergedSyllabus,
+      infermlWatchedIds: mergedWatched,
+      arenaIoaiAttempts: mergedAttempts,
       lastActiveDate: todayStr,
     });
   } else {
@@ -157,6 +231,10 @@ export async function POST(request: Request) {
         branchScores: mergedBranchScores,
         heatmapLog: mergedHeatmap,
         experimentLogbook: mergedLogbook,
+        ioaiModuleProgress: mergedIoaiModules,
+        syllabus2027Progress: mergedSyllabus,
+        infermlWatchedIds: mergedWatched,
+        arenaIoaiAttempts: mergedAttempts,
         lastActiveDate: todayStr,
         updatedAt: new Date(),
       })
@@ -173,6 +251,10 @@ export async function POST(request: Request) {
     completedNotebooks: outCompletedNotebooks,
     solvedProblemScores: outProblemScores,
     experimentLogbook: mergedLogbook,
+    ioaiModuleProgress: mergedIoaiModules,
+    syllabus2027Progress: mergedSyllabus,
+    infermlWatchedIds: mergedWatched,
+    arenaIoaiAttempts: mergedAttempts,
     syncedAt: new Date().toISOString(),
   });
 }

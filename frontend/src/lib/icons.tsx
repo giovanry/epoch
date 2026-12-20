@@ -228,3 +228,10 @@ export const LinkMark: React.FC<MarkProps> = ({ className = "w-4 h-4" }) => (
     <path d="M9 5.2L10.2 4C11.2 3 12.8 3 13.6 4C14.4 4.8 14.2 6.4 13.2 7.4L11.4 9.2C10.4 10.2 8.8 10.2 8 9.2" strokeLinecap="round" transform="translate(-1 -0.5)" />
   </svg>
 );
+
+export const IoaiMark: React.FC<MarkProps> = ({ className = "w-4 h-4" }) => (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className={className} aria-hidden="true">
+    <circle cx="8" cy="6" r="3.5" />
+    <path d="M6 9L4.8 14L8 12.3L11.2 14L10 9" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);

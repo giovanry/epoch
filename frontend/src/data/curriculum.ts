@@ -1877,6 +1877,97 @@ lr_scores = cross_val_score(make_pipeline(StandardScaler(), LogisticRegression(m
 rf_scores = cross_val_score(RandomForestClassifier(n_estimators=80, random_state=42), X, y, cv=cv, scoring="roc_auc")
 print("Logistic ROC-AUC:", round(float(np.mean(lr_scores)), 4))
 print("RandomForest ROC-AUC:", round(float(np.mean(rf_scores)), 4))`,
+  },
+  {
+    slug: "tools-linux-git-ssh",
+    epochNumber: 51,
+    track: "explore-python",
+    title: "Linux Shell, Git & SSH Workflows",
+    titleId: "Lingkungan Kerja Linux, Git & SSH",
+    summary: "Master core shell navigation, text wrangling, Git version control, GPU monitoring, and remote SSH sessions for IOAI 2027 server environments.",
+    summaryId: "Kuasai navigasi shell Linux, manipulasi teks, kontrol versi Git, pemantauan GPU, dan SSH server sesuai Silabus IOAI 2027.",
+    prerequisites: ["python-memory-vectors"],
+    readingMinutes: 14,
+    datasetId: "uciml_iris",
+    linkedSimulatorId: "numpy-sandbox",
+    legacyIds: ["mit-missing-semester", "linux-git-ssh"],
+    markdownBody: `## Mengapa Lingkungan Server Penting di IOAI 2027
+
+Kompetisi IOAI berlangsung pada server Linux bersama dengan JupyterLab dan GPU. Berdasarkan **MIT The Missing Semester** dan Silabus IOAI 2027, berikut perintah inti yang wajib dikuasai:
+
+### 1. Navigasi Shell & Manajemen Berkas
+- \`ls -la\`, \`cd\`, \`pwd\`, \`mkdir -p\`, \`cp -r\`, \`mv\`, \`rm -i\`
+- \`chmod +x script.sh\` untuk memberi izin eksekusi.
+- \`head -n 20 data.csv\`, \`wc -l train.csv\`, \`grep -rn "TODO" src/\`, dan pipe (\`|\`) untuk inspeksi cepat tanpa memuat seluruh file ke Python.
+
+### 2. Pemantauan Sumber Daya GPU & Proses
+- \`nvidia-smi\` untuk memeriksa utilisasi GPU, memori VRAM, dan PID proses aktif.
+- \`htop\` atau \`df -h\` untuk memantau RAM CPU serta sisa kapasitas penyimpanan dataset.
+
+### 3. Kontrol Versi Git & Kerja Jarak Jauh SSH
+- \`git status\`, \`git diff\`, \`git add -A\`, \`git commit -m "baseline"\`, \`git push origin main\`.
+- \`ssh -i key.pem user@host\` serta port forwarding JupyterLab (\`ssh -L 8888:localhost:8888 user@host\`).`,
+    miniDrill: {
+      title: "Ringkasan Perintah Pipeline Data",
+      starterCode: `commands = [
+    ("Inspeksi GPU", "nvidia-smi"),
+    ("Cek baris CSV", "wc -l train.csv"),
+    ("Status Git", "git status -s"),
+    ("Tunnel Jupyter", "ssh -L 8888:localhost:8888 user@server"),
+]
+for label, cmd in commands:
+    print(f"{label:16s} -> {cmd}")`,
+      expectedNote: "Mencetak daftar 4 perintah inti lingkungan kerja server IOAI 2027.",
+    },
+    starterNotebookCode: `import platform, shutil, os
+print("OS:", platform.platform())
+print("CPU cores:", os.cpu_count())
+disk = shutil.disk_usage(".")
+print(f"Free disk: {disk.free / (1024**3):.2f} GB")`,
+  },
+  {
+    slug: "audio-speech",
+    epochNumber: 52,
+    track: "harness-ai",
+    title: "Audio & Speech Modeling (Whisper, HuBERT)",
+    titleId: "Pemrosesan Audio & Speech (Whisper / HuBERT)",
+    summary: "Convert raw waveforms into spectrograms and leverage pretrained speech encoders (HuBERT, Whisper, Qwen-Audio) for IOAI 2027 tasks.",
+    summaryId: "Ubah sinyal suara menjadi spektrogram dan manfaatkan encoder audio pralatih (HuBERT, Whisper, Qwen-Audio) untuk Silabus IOAI 2027.",
+    prerequisites: ["transformers-self-attention"],
+    readingMinutes: 15,
+    datasetId: "uciml_iris",
+    linkedSimulatorId: "transformer-attention",
+    legacyIds: ["hf-audio", "audio-processing"],
+    markdownBody: `## Representasi Sinyal Audio ke Spektrogram
+
+Gelombang suara digital direpresentasikan sebagai vektor amplitudo 1D pada *sample rate* $f_s$ (umumnya $16\\,\\text{kHz}$ untuk model ucapan). Agar dapat diproses CNN maupun Transformer, sinyal dibagi menjadi jendela pendek lalu ditransformasikan dengan **STFT** (*Short-Time Fourier Transform*) menjadi **Mel-Spectrogram**.
+
+$$S_{\\text{mel}}(t, k) = \\log\\left( \\sum_{f} M_{k, f} \\, |\\text{STFT}(x)(t, f)|^2 + \\epsilon \\right)$$
+
+### Model Audio Pralatih di Silabus IOAI 2027
+- **HuBERT / Wav2Vec 2.0:** *Self-supervised encoder* yang belajar representasi fonetik dari audio mentah tanpa label; kuat untuk klasifikasi nada/emosi dan tugas ekstraksi fitur.
+- **Whisper:** Model *encoder-decoder* seq2seq untuk transkripsi otomatis (ASR) dan translasi multibahasa.
+- **Qwen-Audio / Voxtral:** Model multimodal audio-teks untuk tanya jawab dan pemahaman konteks suara.`,
+    miniDrill: {
+      title: "Hitung Energi Frame Audio",
+      starterCode: `import numpy as np
+
+sr = 16000
+t = np.linspace(0, 1, sr, endpoint=False)
+wave = 0.5 * np.sin(2 * np.pi * 440 * t)
+rms = float(np.sqrt(np.mean(wave ** 2)))
+print("RMS 440Hz sine:", round(rms, 4))`,
+      expectedNote: "Nilai RMS mendekati 0.3536 (0.5 / sqrt(2)).",
+    },
+    starterNotebookCode: `import numpy as np
+
+sr = 16000
+t = np.linspace(0, 1, sr, endpoint=False)
+signal = np.sin(2 * np.pi * 440 * t) + 0.3 * np.sin(2 * np.pi * 880 * t)
+spec = np.abs(np.fft.rfft(signal))
+freqs = np.fft.rfftfreq(sr, 1 / sr)
+peak_hz = float(freqs[np.argmax(spec)])
+print("Frekuensi dominan (Hz):", round(peak_hz, 2))`,
   }
 ];
 

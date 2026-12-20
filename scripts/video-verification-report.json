@@ -1,42 +1,11 @@
 {
-  "verifiedAt": "2026-12-15T14:50:48.191Z",
-  "totalChecked": 57,
-  "seriesVideosCount": 57,
-  "embeddableCount": 42,
+  "verifiedAt": "2026-12-20T15:14:22.348Z",
+  "totalChecked": 115,
+  "seriesVideosCount": 120,
+  "embeddableCount": 105,
   "directOnlyCount": 15,
-  "brokenSwapped": 5,
-  "brokenIds": [
-    {
-      "youtubeId": "WvhQxXnnpk8",
-      "alive": false,
-      "embeddable": false,
-      "reason": "oembed_http_404"
-    },
-    {
-      "youtubeId": "fR_P3mngoxg",
-      "alive": false,
-      "embeddable": false,
-      "reason": "oembed_http_404"
-    },
-    {
-      "youtubeId": "tIrcGEbpt48",
-      "alive": false,
-      "embeddable": false,
-      "reason": "oembed_http_404"
-    },
-    {
-      "youtubeId": "e4Wq_u2U-dY",
-      "alive": false,
-      "embeddable": false,
-      "reason": "oembed_http_404"
-    },
-    {
-      "youtubeId": "hy3ZdJduqJU",
-      "alive": false,
-      "embeddable": false,
-      "reason": "oembed_http_404"
-    }
-  ],
+  "brokenSwapped": 0,
+  "brokenIds": [],
   "nonEmbeddableIds": [
     {
       "youtubeId": "jGwO_UgTS7I",

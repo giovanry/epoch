@@ -12,6 +12,7 @@ export const en = {
     usefulLinks: "Useful Links",
     datasets: "Dataset Hub",
     roadmap: "AI Roadmap",
+    ioai: "IOAI Track",
     labs: "Visual AI Lab",
     lab: "Visual AI Lab",
     arena: "Practice Arena",

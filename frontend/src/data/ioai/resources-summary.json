@@ -1,0 +1,70 @@
+{
+  "generatedAt": "2026-12-20T15:12:34.647Z",
+  "sourcePage": "https://ioai.toki.id/materi.html",
+  "numpyExercisesCount": 100,
+  "ioaiLinksAdded": 36,
+  "mitMissingSemester": [
+    {
+      "slug": "shell",
+      "title": "Course overview + the shell",
+      "url": "https://missing.csail.mit.edu/2020/course-shell/"
+    },
+    {
+      "slug": "shell-tools",
+      "title": "Shell Tools and Scripting",
+      "url": "https://missing.csail.mit.edu/2020/shell-tools/"
+    },
+    {
+      "slug": "editors",
+      "title": "Editors (Vim)",
+      "url": "https://missing.csail.mit.edu/2020/editors/"
+    },
+    {
+      "slug": "data-wrangling",
+      "title": "Data Wrangling",
+      "url": "https://missing.csail.mit.edu/2020/data-wrangling/"
+    },
+    {
+      "slug": "command-line",
+      "title": "Command-line Environment & SSH",
+      "url": "https://missing.csail.mit.edu/2020/command-line/"
+    },
+    {
+      "slug": "version-control",
+      "title": "Version Control (Git)",
+      "url": "https://missing.csail.mit.edu/2020/version-control/"
+    }
+  ],
+  "externalRepositories": [
+    {
+      "name": "Python Data Science Handbook",
+      "url": "https://github.com/jakevdp/PythonDataScienceHandbook",
+      "topic": "NumPy, Pandas, Matplotlib, Scikit-Learn"
+    },
+    {
+      "name": "Hugging Face NLP Course",
+      "url": "https://github.com/huggingface/course",
+      "topic": "Transformers, Tokenizers, Fine-tuning"
+    },
+    {
+      "name": "Hugging Face Audio Course",
+      "url": "https://github.com/huggingface/audio-course",
+      "topic": "Spectrograms, Whisper, HuBERT"
+    },
+    {
+      "name": "Hugging Face Deep RL Course",
+      "url": "https://github.com/huggingface/deep-rl-class",
+      "topic": "Q-Learning, DQN, Policy Gradient, PPO"
+    },
+    {
+      "name": "INRIA Scikit-Learn MOOC",
+      "url": "https://github.com/INRIA/scikit-learn-mooc",
+      "topic": "Pipelines, Cross-Validation, Ensembles"
+    },
+    {
+      "name": "Dive into Deep Learning (d2l.ai)",
+      "url": "https://d2l.ai/",
+      "topic": "CNN, RNN, Attention, Optimization"
+    }
+  ]
+}

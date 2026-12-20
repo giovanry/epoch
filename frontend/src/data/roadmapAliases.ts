@@ -19,6 +19,9 @@ export const ROADMAP_ALIAS_TO_EPOCH_SLUG: Record<string, string> = {
   "build-gpt": "transformers-self-attention",
   "nlp-transformers": "transformers-self-attention",
   "mlops-deploy": "olympiad-ai-patterns",
+  "tools-linux-git-ssh": "tools-linux-git-ssh",
+  "audio-speech": "audio-speech",
+  "q-learning": "olympiad-ai-patterns",
 };
 
 export function resolveRoadmapTargetSlug(rawNodeOrSlug?: string | null): string {

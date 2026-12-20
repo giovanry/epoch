@@ -110,6 +110,23 @@ export const userProgress = pgTable("user_progress", {
   experimentLogbook: jsonb("experiment_logbook")
     .$type<Record<string, unknown>[]>()
     .default([]),
+  ioaiModuleProgress: jsonb("ioai_module_progress")
+    .$type<Record<string, { completedSections: string[]; lastReadAt: string }>>()
+    .default({}),
+  syllabus2027Progress: jsonb("syllabus_2027_progress")
+    .$type<Record<string, { theoryDone: boolean; practiceDone: boolean }>>()
+    .default({}),
+  infermlWatchedIds: jsonb("inferml_watched_ids")
+    .$type<string[]>()
+    .default([]),
+  arenaIoaiAttempts: jsonb("arena_ioai_attempts")
+    .$type<
+      Record<
+        string,
+        { status: "in_progress" | "solved" | "review"; timeSpentSec: number; updatedAt: string }
+      >
+    >()
+    .default({}),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 

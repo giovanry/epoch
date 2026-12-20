@@ -17,10 +17,22 @@ import { QLearningArenaSim } from "@/components/labs/QLearningArenaSim";
 import { NumpyArraySandbox } from "@/components/labs/NumpyArraySandbox";
 import { DatasetAnatomySim } from "@/components/labs/DatasetAnatomySim";
 import { ManualLineFitSim } from "@/components/labs/ManualLineFitSim";
+import { CltSamplingLab } from "@/components/labs/CltSamplingLab";
+import { ProportionalSamplingLab } from "@/components/labs/ProportionalSamplingLab";
+import { DimensionalityPcaLab } from "@/components/labs/DimensionalityPcaLab";
+import { TextVectorizationLab } from "@/components/labs/TextVectorizationLab";
+import { CostCalibrationLab } from "@/components/labs/CostCalibrationLab";
+import { NaiveBayesSmoothingLab } from "@/components/labs/NaiveBayesSmoothingLab";
 
 const SIMULATOR_OPTIONS = [
   { id: "dataset-anatomy", label: "Dataset Anatomy", render: () => <DatasetAnatomySim /> },
   { id: "numpy-sandbox", label: "NumPy Array Sandbox", render: () => <NumpyArraySandbox /> },
+  { id: "clt-sampling", label: "CLT & Sampling", render: () => <CltSamplingLab /> },
+  { id: "proportional-sampling", label: "Stratified Split", render: () => <ProportionalSamplingLab /> },
+  { id: "dimensionality-pca", label: "Curse & PCA (InferML)", render: () => <DimensionalityPcaLab /> },
+  { id: "text-vectorization", label: "BoW / TF-IDF / BM25", render: () => <TextVectorizationLab /> },
+  { id: "cost-calibration", label: "Cost Matrix & Tau", render: () => <CostCalibrationLab /> },
+  { id: "naive-bayes-smoothing", label: "Naive Bayes Smoothing", render: () => <NaiveBayesSmoothingLab /> },
   { id: "manual-line-fit", label: "Manual Line Fit", render: () => <ManualLineFitSim /> },
   { id: "gradient-descent", label: "Gradient Descent", render: () => <GradientDescentSim /> },
   { id: "optimizer-race", label: "Optimizer Race", render: () => <OptimizerRaceSim /> },

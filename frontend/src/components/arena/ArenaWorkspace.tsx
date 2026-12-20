@@ -8,9 +8,11 @@ import { PROBLEM_BANK, type DifficultyLevel, type ProblemKind } from "@/data/pro
 import { ProblemRunner } from "@/components/problems/ProblemRunner";
 import { ReviewQueuePanel } from "@/components/problems/ReviewQueuePanel";
 import { TimedExamShell } from "@/components/problems/TimedExamShell";
+import { Numpy100Pack } from "@/components/arena/Numpy100Pack";
+import Link from "next/link";
 import { SPRING_CRISP, TAB_CONTENT_TRANSITION } from "@/lib/motion";
 
-type ArenaTab = "bank" | "queue" | "exam";
+type ArenaTab = "bank" | "numpy100" | "queue" | "exam";
 
 interface ArenaWorkspaceProps {
   initialTab?: ArenaTab;
@@ -58,6 +60,7 @@ export const ArenaWorkspace: React.FC<ArenaWorkspaceProps> = ({
 
   const tabs: { id: ArenaTab; label: string }[] = [
     { id: "bank", label: `${dict.nav.problems} (${allProblems.length})` },
+    { id: "numpy100", label: "100 Latihan NumPy" },
     { id: "queue", label: `${dict.tools.sidebarQueue} (${reviewQueue.length})` },
     { id: "exam", label: dict.nav.exam },
   ];
@@ -101,12 +104,20 @@ export const ArenaWorkspace: React.FC<ArenaWorkspaceProps> = ({
               </button>
             );
           })}
+          <Link
+            href="/arena/ioai"
+            className="inline-flex min-h-[42px] items-center rounded-[12px] border border-accent-border bg-surface px-4 py-2 text-[13px] font-medium text-accent-ink no-underline hover:bg-elevated"
+          >
+            Arsip EKKA &amp; IOAI
+          </Link>
         </div>
       </header>
 
       <AnimatePresence mode="wait">
         <motion.div key={tab} {...TAB_CONTENT_TRANSITION}>
-          {tab === "queue" ? (
+          {tab === "numpy100" ? (
+            <Numpy100Pack />
+          ) : tab === "queue" ? (
             <ReviewQueuePanel
               onSelectProblem={(pid) => {
                 setSelectedId(pid);

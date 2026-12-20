@@ -1,6 +1,7 @@
 "use client";
 
 import { useEpochStore, type ExperimentRun } from "@/store/useEpochStore";
+import { applyMergedIoaiState, loadIoaiLocalState } from "@/lib/ioaiProgress";
 
 export interface SyncCloudResult {
   authenticated: boolean;
@@ -21,6 +22,8 @@ function buildSyncPayload() {
     state.completedNotebooks.length +
     Object.keys(state.solvedProblems).length;
 
+  const ioai = loadIoaiLocalState();
+
   return {
     completedModules: state.completedModules,
     inProgressModules: state.inProgressModules,
@@ -28,6 +31,10 @@ function buildSyncPayload() {
     solvedProblemScores,
     heatmapLog: dailyActions > 0 ? { [todayKey]: dailyActions } : {},
     experimentLogbook: state.experimentRuns,
+    ioaiModuleProgress: ioai.ioaiModuleProgress,
+    syllabus2027Progress: ioai.syllabus2027Progress,
+    infermlWatchedIds: ioai.infermlWatchedIds,
+    arenaIoaiAttempts: ioai.arenaIoaiAttempts,
   };
 }
 
@@ -72,6 +79,12 @@ export async function pushMergedProgressToCloud(): Promise<SyncCloudResult> {
       experimentRuns: Array.isArray(data.experimentLogbook)
         ? (data.experimentLogbook as ExperimentRun[])
         : [],
+    });
+    applyMergedIoaiState({
+      ioaiModuleProgress: data.ioaiModuleProgress,
+      syllabus2027Progress: data.syllabus2027Progress,
+      infermlWatchedIds: data.infermlWatchedIds,
+      arenaIoaiAttempts: data.arenaIoaiAttempts,
     });
 
     const syncedAt = typeof data.syncedAt === "string" ? data.syncedAt : new Date().toISOString();
@@ -143,6 +156,12 @@ export async function syncCloudBidirectional(): Promise<SyncCloudResult> {
         experimentRuns: Array.isArray(data.progress.experimentLogbook)
           ? (data.progress.experimentLogbook as ExperimentRun[])
           : [],
+      });
+      applyMergedIoaiState({
+        ioaiModuleProgress: data.progress.ioaiModuleProgress,
+        syllabus2027Progress: data.progress.syllabus2027Progress,
+        infermlWatchedIds: data.progress.infermlWatchedIds,
+        arenaIoaiAttempts: data.progress.arenaIoaiAttempts,
       });
     }
 

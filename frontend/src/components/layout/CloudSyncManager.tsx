@@ -64,5 +64,17 @@ export const CloudSyncManager: React.FC = () => {
     experimentRuns.length,
   ]);
 
+  useEffect(() => {
+    if (!hasHydrated || !cloudAuthenticated) return;
+    const onIoaiChange = () => {
+      if (debounceRef.current) window.clearTimeout(debounceRef.current);
+      debounceRef.current = window.setTimeout(() => {
+        void pushMergedProgressToCloud();
+      }, 1200);
+    };
+    window.addEventListener("epoch-ioai-progress-updated", onIoaiChange);
+    return () => window.removeEventListener("epoch-ioai-progress-updated", onIoaiChange);
+  }, [hasHydrated, cloudAuthenticated]);
+
   return null;
 };

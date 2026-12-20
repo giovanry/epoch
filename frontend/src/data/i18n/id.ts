@@ -14,6 +14,7 @@ export const id: TranslationDictionary = {
     usefulLinks: "Useful Links",
     datasets: "Dataset Hub",
     roadmap: "AI Roadmap",
+    ioai: "Jalur IOAI",
     labs: "Lab Visual AI",
     lab: "Lab Visual AI",
     arena: "Arena Latihan",

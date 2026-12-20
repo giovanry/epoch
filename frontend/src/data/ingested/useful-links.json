@@ -2089,5 +2089,678 @@
       "data-pandas",
       "classical-ml"
     ]
+  },
+  {
+    "id": "ioai-link-1",
+    "title": "Khan Academy – Math",
+    "url": "https://www.khanacademy.org/math",
+    "sourceDomain": "khanacademy.org",
+    "category": "Matematika AI",
+    "type": "Artikel",
+    "difficulty": "Pemula",
+    "description": "Rujukan resmi Tahap 1 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 1"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "ioai-link-2",
+    "title": "3Blue1Brown: Essence of Linear Algebra",
+    "url": "https://www.3blue1brown.com/topics/linear-algebra",
+    "sourceDomain": "3blue1brown.com",
+    "category": "Matematika AI",
+    "type": "Playlist",
+    "difficulty": "Pemula",
+    "description": "Rujukan resmi Tahap 1 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 1"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "ioai-link-3",
+    "title": "Essence of Calculus",
+    "url": "https://www.3blue1brown.com/topics/calculus",
+    "sourceDomain": "3blue1brown.com",
+    "category": "Matematika AI",
+    "type": "Playlist",
+    "difficulty": "Pemula",
+    "description": "Rujukan resmi Tahap 1 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 1"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "ioai-link-4",
+    "title": "OpenIntro Statistics",
+    "url": "https://www.openintro.org/book/os/",
+    "sourceDomain": "openintro.org",
+    "category": "Matematika AI",
+    "type": "Artikel",
+    "difficulty": "Pemula",
+    "description": "Rujukan resmi Tahap 1 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 1"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "ioai-link-5",
+    "title": "Mathematics for Machine Learning",
+    "url": "https://mml-book.github.io/book/mml-book.pdf",
+    "sourceDomain": "mml-book.github.io",
+    "category": "Matematika AI",
+    "type": "Artikel",
+    "difficulty": "Pemula",
+    "description": "Rujukan resmi Tahap 1 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 1"
+    ],
+    "linkedRoadmapNodeIds": [
+      "math-linalg",
+      "math-calc",
+      "math-prob"
+    ]
+  },
+  {
+    "id": "ioai-link-6",
+    "title": "Python Official Tutorial",
+    "url": "https://docs.python.org/3/tutorial/",
+    "sourceDomain": "docs.python.org",
+    "category": "Python & Data Science",
+    "type": "Artikel",
+    "difficulty": "Pemula",
+    "description": "Rujukan resmi Tahap 1 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 1"
+    ],
+    "linkedRoadmapNodeIds": [
+      "python-core",
+      "data-numpy",
+      "data-fe",
+      "tools-linux-git-ssh"
+    ]
+  },
+  {
+    "id": "ioai-link-7",
+    "title": "TLX TOKI",
+    "url": "https://tlx.toki.id/",
+    "sourceDomain": "tlx.toki.id",
+    "category": "Python & Data Science",
+    "type": "Artikel",
+    "difficulty": "Pemula",
+    "description": "Rujukan resmi Tahap 1 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 1"
+    ],
+    "linkedRoadmapNodeIds": [
+      "python-core",
+      "data-numpy",
+      "data-fe",
+      "tools-linux-git-ssh"
+    ]
+  },
+  {
+    "id": "ioai-link-8",
+    "title": "Python Data Science Handbook",
+    "url": "https://jakevdp.github.io/PythonDataScienceHandbook/",
+    "sourceDomain": "jakevdp.github.io",
+    "category": "Python & Data Science",
+    "type": "Artikel",
+    "difficulty": "Pemula",
+    "description": "Rujukan resmi Tahap 1 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 1"
+    ],
+    "linkedRoadmapNodeIds": [
+      "python-core",
+      "data-numpy",
+      "data-fe",
+      "tools-linux-git-ssh"
+    ]
+  },
+  {
+    "id": "ioai-link-9",
+    "title": "Pandas Intro Tutorials",
+    "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html",
+    "sourceDomain": "pandas.pydata.org",
+    "category": "Python & Data Science",
+    "type": "Artikel",
+    "difficulty": "Pemula",
+    "description": "Rujukan resmi Tahap 1 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 1"
+    ],
+    "linkedRoadmapNodeIds": [
+      "python-core",
+      "data-numpy",
+      "data-fe",
+      "tools-linux-git-ssh"
+    ]
+  },
+  {
+    "id": "ioai-link-10",
+    "title": "Google Machine Learning Crash Course",
+    "url": "https://developers.google.com/machine-learning/crash-course",
+    "sourceDomain": "developers.google.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Menengah",
+    "description": "Rujukan resmi Tahap 2 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 2"
+    ],
+    "linkedRoadmapNodeIds": [
+      "ml-classical",
+      "ml-supervised",
+      "ml-evaluation"
+    ]
+  },
+  {
+    "id": "ioai-link-11",
+    "title": "Kaggle Learn",
+    "url": "https://www.kaggle.com/learn",
+    "sourceDomain": "kaggle.com",
+    "category": "Machine Learning",
+    "type": "Portal",
+    "difficulty": "Menengah",
+    "description": "Rujukan resmi Tahap 2 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 2"
+    ],
+    "linkedRoadmapNodeIds": [
+      "ml-classical",
+      "ml-supervised",
+      "ml-evaluation"
+    ]
+  },
+  {
+    "id": "ioai-link-12",
+    "title": "Scikit-learn MOOC",
+    "url": "https://inria.github.io/scikit-learn-mooc/",
+    "sourceDomain": "inria.github.io",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Menengah",
+    "description": "Rujukan resmi Tahap 2 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 2"
+    ],
+    "linkedRoadmapNodeIds": [
+      "ml-classical",
+      "ml-supervised",
+      "ml-evaluation"
+    ]
+  },
+  {
+    "id": "ioai-link-13",
+    "title": "scikit-learn User Guide",
+    "url": "https://scikit-learn.org/stable/user_guide.html",
+    "sourceDomain": "scikit-learn.org",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Menengah",
+    "description": "Rujukan resmi Tahap 2 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 2"
+    ],
+    "linkedRoadmapNodeIds": [
+      "ml-classical",
+      "ml-supervised",
+      "ml-evaluation"
+    ]
+  },
+  {
+    "id": "ioai-link-14",
+    "title": "An Introduction to Statistical Learning",
+    "url": "https://www.statlearning.com/",
+    "sourceDomain": "statlearning.com",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Menengah",
+    "description": "Rujukan resmi Tahap 2 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 2"
+    ],
+    "linkedRoadmapNodeIds": [
+      "ml-classical",
+      "ml-supervised",
+      "ml-evaluation"
+    ]
+  },
+  {
+    "id": "ioai-link-15",
+    "title": "lab Python",
+    "url": "https://www.statlearning.com/resources-python",
+    "sourceDomain": "statlearning.com",
+    "category": "Python & Data Science",
+    "type": "Artikel",
+    "difficulty": "Pemula",
+    "description": "Rujukan resmi Tahap 1 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 1"
+    ],
+    "linkedRoadmapNodeIds": [
+      "python-core",
+      "data-numpy",
+      "data-fe",
+      "tools-linux-git-ssh"
+    ]
+  },
+  {
+    "id": "ioai-link-16",
+    "title": "StatQuest",
+    "url": "https://statquest.org/",
+    "sourceDomain": "statquest.org",
+    "category": "Machine Learning",
+    "type": "Playlist",
+    "difficulty": "Menengah",
+    "description": "Rujukan resmi Tahap 2 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 2"
+    ],
+    "linkedRoadmapNodeIds": [
+      "ml-classical",
+      "ml-supervised",
+      "ml-evaluation"
+    ]
+  },
+  {
+    "id": "ioai-link-17",
+    "title": "fast.ai Practical Deep Learning",
+    "url": "https://course.fast.ai/",
+    "sourceDomain": "course.fast.ai",
+    "category": "Deep Learning & LLM",
+    "type": "Artikel",
+    "difficulty": "Lanjutan",
+    "description": "Rujukan resmi Tahap 3 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 3"
+    ],
+    "linkedRoadmapNodeIds": [
+      "dl-core",
+      "nlp-transformer"
+    ]
+  },
+  {
+    "id": "ioai-link-18",
+    "title": "Dive into Deep Learning",
+    "url": "https://d2l.ai/",
+    "sourceDomain": "d2l.ai",
+    "category": "Deep Learning & LLM",
+    "type": "Artikel",
+    "difficulty": "Lanjutan",
+    "description": "Rujukan resmi Tahap 3 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 3"
+    ],
+    "linkedRoadmapNodeIds": [
+      "dl-core",
+      "nlp-transformer"
+    ]
+  },
+  {
+    "id": "ioai-link-19",
+    "title": "PyTorch Tutorials",
+    "url": "https://pytorch.org/tutorials/",
+    "sourceDomain": "pytorch.org",
+    "category": "Deep Learning & LLM",
+    "type": "Artikel",
+    "difficulty": "Lanjutan",
+    "description": "Rujukan resmi Tahap 3 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 3"
+    ],
+    "linkedRoadmapNodeIds": [
+      "dl-core",
+      "nlp-transformer"
+    ]
+  },
+  {
+    "id": "ioai-link-20",
+    "title": "MIT 6.S191 Introduction to Deep Learning",
+    "url": "https://introtodeeplearning.com/",
+    "sourceDomain": "introtodeeplearning.com",
+    "category": "Deep Learning & LLM",
+    "type": "Artikel",
+    "difficulty": "Lanjutan",
+    "description": "Rujukan resmi Tahap 3 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 3"
+    ],
+    "linkedRoadmapNodeIds": [
+      "dl-core",
+      "nlp-transformer"
+    ]
+  },
+  {
+    "id": "ioai-link-21",
+    "title": "Stanford CS231n",
+    "url": "https://cs231n.stanford.edu/",
+    "sourceDomain": "cs231n.stanford.edu",
+    "category": "Deep Learning & LLM",
+    "type": "Artikel",
+    "difficulty": "Lanjutan",
+    "description": "Rujukan resmi Tahap 3 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 3"
+    ],
+    "linkedRoadmapNodeIds": [
+      "cnn-resnet-architectures",
+      "object-detection-yolo-unet"
+    ]
+  },
+  {
+    "id": "ioai-link-22",
+    "title": "Stanford CS224n",
+    "url": "https://web.stanford.edu/class/cs224n/",
+    "sourceDomain": "web.stanford.edu",
+    "category": "Deep Learning & LLM",
+    "type": "Artikel",
+    "difficulty": "Lanjutan",
+    "description": "Rujukan resmi Tahap 3 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 3"
+    ],
+    "linkedRoadmapNodeIds": [
+      "dl-core",
+      "nlp-transformer"
+    ]
+  },
+  {
+    "id": "ioai-link-23",
+    "title": "Hugging Face NLP Course",
+    "url": "https://huggingface.co/learn/nlp-course",
+    "sourceDomain": "huggingface.co",
+    "category": "Deep Learning & LLM",
+    "type": "Artikel",
+    "difficulty": "Lanjutan",
+    "description": "Rujukan resmi Tahap 3 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 3"
+    ],
+    "linkedRoadmapNodeIds": [
+      "dl-core",
+      "nlp-transformer"
+    ]
+  },
+  {
+    "id": "ioai-link-24",
+    "title": "Hugging Face Audio Course",
+    "url": "https://huggingface.co/learn/audio-course",
+    "sourceDomain": "huggingface.co",
+    "category": "Deep Learning & LLM",
+    "type": "Artikel",
+    "difficulty": "Lanjutan",
+    "description": "Rujukan resmi Tahap 4 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 4"
+    ],
+    "linkedRoadmapNodeIds": [
+      "audio-speech",
+      "nlp-transformer"
+    ]
+  },
+  {
+    "id": "ioai-link-25",
+    "title": "Deep Learning with Python, edisi ketiga",
+    "url": "https://deeplearningwithpython.io/chapters/",
+    "sourceDomain": "deeplearningwithpython.io",
+    "category": "Python & Data Science",
+    "type": "Artikel",
+    "difficulty": "Pemula",
+    "description": "Rujukan resmi Tahap 1 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 1"
+    ],
+    "linkedRoadmapNodeIds": [
+      "python-core",
+      "data-numpy",
+      "data-fe",
+      "tools-linux-git-ssh"
+    ]
+  },
+  {
+    "id": "ioai-link-26",
+    "title": "Sutton & Barto, Reinforcement Learning: An Introduction",
+    "url": "http://incompleteideas.net/book/the-book-2nd.html",
+    "sourceDomain": "incompleteideas.net",
+    "category": "Deep Learning & LLM",
+    "type": "Artikel",
+    "difficulty": "Lanjutan",
+    "description": "Rujukan resmi Tahap 4 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 4"
+    ],
+    "linkedRoadmapNodeIds": [
+      "q-learning"
+    ]
+  },
+  {
+    "id": "ioai-link-27",
+    "title": "Hugging Face Deep RL Course",
+    "url": "https://huggingface.co/learn/deep-rl-course",
+    "sourceDomain": "huggingface.co",
+    "category": "Deep Learning & LLM",
+    "type": "Artikel",
+    "difficulty": "Lanjutan",
+    "description": "Rujukan resmi Tahap 4 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 4"
+    ],
+    "linkedRoadmapNodeIds": [
+      "q-learning"
+    ]
+  },
+  {
+    "id": "ioai-link-28",
+    "title": "Deep Learning Book (Goodfellow dkk.)",
+    "url": "https://www.deeplearningbook.org/",
+    "sourceDomain": "deeplearningbook.org",
+    "category": "Deep Learning & LLM",
+    "type": "Artikel",
+    "difficulty": "Lanjutan",
+    "description": "Rujukan resmi Tahap 3 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 3"
+    ],
+    "linkedRoadmapNodeIds": [
+      "dl-core",
+      "nlp-transformer"
+    ]
+  },
+  {
+    "id": "ioai-link-29",
+    "title": "Machine Learning Yearning",
+    "url": "https://info.deeplearning.ai/machine-learning-yearning-book",
+    "sourceDomain": "info.deeplearning.ai",
+    "category": "Deep Learning & LLM",
+    "type": "Artikel",
+    "difficulty": "Lanjutan",
+    "description": "Rujukan resmi Tahap 3 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 3"
+    ],
+    "linkedRoadmapNodeIds": [
+      "dl-core",
+      "nlp-transformer"
+    ]
+  },
+  {
+    "id": "ioai-link-30",
+    "title": "Google Colab",
+    "url": "https://colab.research.google.com/",
+    "sourceDomain": "colab.research.google.com",
+    "category": "Python & Data Science",
+    "type": "Portal",
+    "difficulty": "Pemula",
+    "description": "Rujukan resmi Tahap 1 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 1"
+    ],
+    "linkedRoadmapNodeIds": [
+      "python-core",
+      "data-numpy",
+      "data-fe",
+      "tools-linux-git-ssh"
+    ]
+  },
+  {
+    "id": "ioai-link-31",
+    "title": "Kaggle Notebooks",
+    "url": "https://www.kaggle.com/code",
+    "sourceDomain": "kaggle.com",
+    "category": "Python & Data Science",
+    "type": "Portal",
+    "difficulty": "Pemula",
+    "description": "Rujukan resmi Tahap 1 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 1"
+    ],
+    "linkedRoadmapNodeIds": [
+      "python-core",
+      "data-numpy",
+      "data-fe",
+      "tools-linux-git-ssh"
+    ]
+  },
+  {
+    "id": "ioai-link-32",
+    "title": "The Missing Semester (MIT)",
+    "url": "https://missing.csail.mit.edu/",
+    "sourceDomain": "missing.csail.mit.edu",
+    "category": "Python & Data Science",
+    "type": "Artikel",
+    "difficulty": "Pemula",
+    "description": "Rujukan resmi Tahap 1 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 1"
+    ],
+    "linkedRoadmapNodeIds": [
+      "python-core",
+      "data-numpy",
+      "data-fe",
+      "tools-linux-git-ssh"
+    ]
+  },
+  {
+    "id": "ioai-link-33",
+    "title": "Kaggle",
+    "url": "https://www.kaggle.com/competitions",
+    "sourceDomain": "kaggle.com",
+    "category": "Peta Belajar & Referensi",
+    "type": "Portal",
+    "difficulty": "Lanjutan",
+    "description": "Rujukan resmi Tahap 4 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 4"
+    ],
+    "linkedRoadmapNodeIds": [
+      "olympiad-ai-patterns"
+    ]
+  },
+  {
+    "id": "ioai-link-34",
+    "title": "UCI Machine Learning Repository",
+    "url": "https://archive.ics.uci.edu/",
+    "sourceDomain": "archive.ics.uci.edu",
+    "category": "Machine Learning",
+    "type": "Artikel",
+    "difficulty": "Menengah",
+    "description": "Rujukan resmi Tahap 2 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 2"
+    ],
+    "linkedRoadmapNodeIds": [
+      "ml-classical",
+      "ml-supervised",
+      "ml-evaluation"
+    ]
+  },
+  {
+    "id": "ioai-link-35",
+    "title": "Kaggle Datasets",
+    "url": "https://www.kaggle.com/datasets",
+    "sourceDomain": "kaggle.com",
+    "category": "Peta Belajar & Referensi",
+    "type": "Portal",
+    "difficulty": "Lanjutan",
+    "description": "Rujukan resmi Tahap 4 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 4"
+    ],
+    "linkedRoadmapNodeIds": [
+      "olympiad-ai-patterns"
+    ]
+  },
+  {
+    "id": "ioai-link-36",
+    "title": "Education Hub IOAI",
+    "url": "https://ioai-official.org/resources/",
+    "sourceDomain": "ioai-official.org",
+    "category": "Peta Belajar & Referensi",
+    "type": "Artikel",
+    "difficulty": "Lanjutan",
+    "description": "Rujukan resmi Tahap 4 dari bahan persiapan IOAI Indonesia (ioai.toki.id).",
+    "tags": [
+      "IOAI Indonesia",
+      "Tahap 4"
+    ],
+    "linkedRoadmapNodeIds": [
+      "olympiad-ai-patterns"
+    ]
   }
 ]

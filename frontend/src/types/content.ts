@@ -1,3 +1,9 @@
+export interface VideoChapter {
+  timestamp: string;
+  seconds: number;
+  title: string;
+}
+
 export interface CurriculumVideo {
   id: string;
   youtubeId: string;
@@ -6,6 +12,8 @@ export interface CurriculumVideo {
   channel: string;
   seriesName: string;
   duration?: string;
+  chapterRef?: string;
+  chapters?: VideoChapter[];
   topicTags: string[];
   embeddable: boolean;
   verifiedAt: string;

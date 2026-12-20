@@ -1,0 +1,902 @@
+[
+  {
+    "id": "np100-001",
+    "number": 1,
+    "difficulty": 1,
+    "prompt": "Import the numpy package under the name `np` (★☆☆)",
+    "hint": "",
+    "solution": "import numpy as np",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-002",
+    "number": 2,
+    "difficulty": 1,
+    "prompt": "Print the numpy version and the configuration (★☆☆)",
+    "hint": "",
+    "solution": "print(np.__version__)\nnp.show_config()",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-003",
+    "number": 3,
+    "difficulty": 1,
+    "prompt": "Create a null vector of size 10 (★☆☆)",
+    "hint": "",
+    "solution": "Z = np.zeros(10)\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-004",
+    "number": 4,
+    "difficulty": 1,
+    "prompt": "How to find the memory size of any array (★☆☆)",
+    "hint": "",
+    "solution": "Z = np.zeros((10,10))\nprint(\"%d bytes\" % (Z.size * Z.itemsize))\n\n# Simpler alternative\nprint(\"%d bytes\" % Z.nbytes)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-005",
+    "number": 5,
+    "difficulty": 1,
+    "prompt": "How to get the documentation of the numpy add function from the command line? (★☆☆)",
+    "hint": "",
+    "solution": "!python -c \"import numpy; numpy.info(numpy.add)\"",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-006",
+    "number": 6,
+    "difficulty": 1,
+    "prompt": "Create a null vector of size 10 but the fifth value which is 1 (★☆☆)",
+    "hint": "",
+    "solution": "Z = np.zeros(10)\nZ[4] = 1\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-007",
+    "number": 7,
+    "difficulty": 1,
+    "prompt": "Create a vector with values ranging from 10 to 49 (★☆☆)",
+    "hint": "",
+    "solution": "Z = np.arange(10,50)\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-008",
+    "number": 8,
+    "difficulty": 1,
+    "prompt": "Reverse a vector (first element becomes last) (★☆☆)",
+    "hint": "",
+    "solution": "Z = np.arange(50)\nZ = Z[::-1]\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-009",
+    "number": 9,
+    "difficulty": 1,
+    "prompt": "Create a 3x3 matrix with values ranging from 0 to 8 (★☆☆)",
+    "hint": "",
+    "solution": "Z = np.arange(9).reshape(3, 3)\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-010",
+    "number": 10,
+    "difficulty": 1,
+    "prompt": "Find indices of non-zero elements from [1,2,0,0,4,0] (★☆☆)",
+    "hint": "",
+    "solution": "nz = np.nonzero([1,2,0,0,4,0])\nprint(nz)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-011",
+    "number": 11,
+    "difficulty": 1,
+    "prompt": "Create a 3x3 identity matrix (★☆☆)",
+    "hint": "",
+    "solution": "Z = np.eye(3)\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-012",
+    "number": 12,
+    "difficulty": 1,
+    "prompt": "Create a 3x3x3 array with random values (★☆☆)",
+    "hint": "",
+    "solution": "Z = np.random.random((3,3,3))\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-013",
+    "number": 13,
+    "difficulty": 1,
+    "prompt": "Create a 10x10 array with random values and find the minimum and maximum values (★☆☆)",
+    "hint": "",
+    "solution": "Z = np.random.random((10,10))\nZmin, Zmax = Z.min(), Z.max()\nprint(Zmin, Zmax)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-014",
+    "number": 14,
+    "difficulty": 1,
+    "prompt": "Create a random vector of size 30 and find the mean value (★☆☆)",
+    "hint": "",
+    "solution": "Z = np.random.random(30)\nm = Z.mean()\nprint(m)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-015",
+    "number": 15,
+    "difficulty": 1,
+    "prompt": "Create a 2d array with 1 on the border and 0 inside (★☆☆)",
+    "hint": "",
+    "solution": "Z = np.ones((10,10))\nZ[1:-1,1:-1] = 0\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-016",
+    "number": 16,
+    "difficulty": 1,
+    "prompt": "How to add a border (filled with 0's) around an existing array? (★☆☆)",
+    "hint": "",
+    "solution": "Z = np.ones((5,5))\nZ = np.pad(Z, pad_width=1, mode='constant', constant_values=0)\nprint(Z)\n\n# Not a solution to this problem but good to know: using fancy indexing for in-place edit\nZ[:, [0, -1]] = 0\nZ[[0, -1], :] = 0\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-017",
+    "number": 17,
+    "difficulty": 1,
+    "prompt": "What is the result of the following expression? (★☆☆)",
+    "hint": "",
+    "solution": "0 * np.nan\nnp.nan == np.nan\nnp.inf > np.nan\nnp.nan - np.nan\nnp.nan in set([np.nan])\n0.3 == 3 * 0.1",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-018",
+    "number": 18,
+    "difficulty": 1,
+    "prompt": "Create a 5x5 matrix with values 1,2,3,4 just below the diagonal (★☆☆)",
+    "hint": "",
+    "solution": "Z = np.diag(1+np.arange(4),k=-1)\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-019",
+    "number": 19,
+    "difficulty": 1,
+    "prompt": "Create a 8x8 matrix and fill it with a checkerboard pattern (★☆☆)",
+    "hint": "",
+    "solution": "Z = np.zeros((8,8),dtype=int)\nZ[1::2,::2] = 1\nZ[::2,1::2] = 1\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-020",
+    "number": 20,
+    "difficulty": 1,
+    "prompt": "Consider a (6,7,8) shape array, what is the index (x,y,z) of the 100th element? (★☆☆)",
+    "hint": "",
+    "solution": "print(np.unravel_index(99,(6,7,8)))",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-021",
+    "number": 21,
+    "difficulty": 1,
+    "prompt": "Create a checkerboard 8x8 matrix using the tile function (★☆☆)",
+    "hint": "",
+    "solution": "Z = np.tile( np.array([[0,1],[1,0]]), (4,4))\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-022",
+    "number": 22,
+    "difficulty": 1,
+    "prompt": "Normalize a 5x5 random matrix (★☆☆)",
+    "hint": "",
+    "solution": "Z = np.random.random((5,5))\nZ = (Z - np.mean (Z)) / (np.std (Z))\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-023",
+    "number": 23,
+    "difficulty": 1,
+    "prompt": "Create a custom dtype that describes a color as four unsigned bytes (RGBA) (★☆☆)",
+    "hint": "",
+    "solution": "color = np.dtype([(\"r\", np.ubyte),\n                  (\"g\", np.ubyte),\n                  (\"b\", np.ubyte),\n                  (\"a\", np.ubyte)])",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-024",
+    "number": 24,
+    "difficulty": 1,
+    "prompt": "Multiply a 5x3 matrix by a 3x2 matrix (real matrix product) (★☆☆)",
+    "hint": "",
+    "solution": "Z = np.matmul(np.ones((5, 3)), np.ones((3, 2)))\nprint(Z)\n\n# Alternative solution, in Python 3.5 and above\nZ = np.ones((5,3)) @ np.ones((3,2))\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-025",
+    "number": 25,
+    "difficulty": 1,
+    "prompt": "Given a 1D array, negate all elements which are between 3 and 8, in place. (★☆☆)",
+    "hint": "",
+    "solution": "# Author: Evgeni Burovski\n\nZ = np.arange(11)\nZ[(3 < Z) & (Z < 8)] *= -1\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-026",
+    "number": 26,
+    "difficulty": 1,
+    "prompt": "What is the output of the following script? (★☆☆)",
+    "hint": "",
+    "solution": "# Author: Jake VanderPlas\n\nprint(sum(range(5),-1))\nfrom numpy import *\nprint(sum(range(5),-1))",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-027",
+    "number": 27,
+    "difficulty": 1,
+    "prompt": "Consider an integer vector Z, which of these expressions are legal? (★☆☆)",
+    "hint": "",
+    "solution": "Z**Z\n2 << Z >> 2\nZ <- Z\n1j*Z\nZ/1/1\nZ<Z>Z",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-028",
+    "number": 28,
+    "difficulty": 1,
+    "prompt": "What are the result of the following expressions? (★☆☆)",
+    "hint": "",
+    "solution": "np.array(0) / np.array(0)\nnp.array(0) // np.array(0)\nnp.array([np.nan]).astype(int).astype(float)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-029",
+    "number": 29,
+    "difficulty": 1,
+    "prompt": "How to round away from zero a float array ? (★☆☆)",
+    "hint": "",
+    "solution": "# Author: Charles R Harris\n\nZ = np.random.uniform(-10,+10,10)\nprint(np.copysign(np.ceil(np.abs(Z)), Z))\n\n# More readable but less efficient\nprint(np.where(Z>0, np.ceil(Z), np.floor(Z)))",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-030",
+    "number": 30,
+    "difficulty": 1,
+    "prompt": "How to find common values between two arrays? (★☆☆)",
+    "hint": "",
+    "solution": "Z1 = np.random.randint(0,10,10)\nZ2 = np.random.randint(0,10,10)\nprint(np.intersect1d(Z1,Z2))",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-031",
+    "number": 31,
+    "difficulty": 1,
+    "prompt": "How to ignore all numpy warnings (not recommended)? (★☆☆)",
+    "hint": "",
+    "solution": "# Suicide mode on\ndefaults = np.seterr(all=\"ignore\")\nZ = np.ones(1) / 0\n\n# Back to sanity\n_ = np.seterr(**defaults)\n\n# Equivalently with a context manager\nwith np.errstate(all=\"ignore\"):\n    np.arange(3) / 0",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-032",
+    "number": 32,
+    "difficulty": 1,
+    "prompt": "Is the following expressions true? (★☆☆)",
+    "hint": "",
+    "solution": "np.sqrt(-1) == np.emath.sqrt(-1)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-033",
+    "number": 33,
+    "difficulty": 1,
+    "prompt": "How to get the dates of yesterday, today and tomorrow? (★☆☆)",
+    "hint": "",
+    "solution": "yesterday = np.datetime64('today') - np.timedelta64(1, 'D')\ntoday     = np.datetime64('today')\ntomorrow  = np.datetime64('today') + np.timedelta64(1, 'D')",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-034",
+    "number": 34,
+    "difficulty": 2,
+    "prompt": "How to get all the dates corresponding to the month of July 2016? (★★☆)",
+    "hint": "",
+    "solution": "Z = np.arange('2016-07', '2016-08', dtype='datetime64[D]')\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-035",
+    "number": 35,
+    "difficulty": 2,
+    "prompt": "How to compute ((A+B)*(-A/2)) in place (without copy)? (★★☆)",
+    "hint": "",
+    "solution": "A = np.ones(3)*1\nB = np.ones(3)*2\nnp.add(A,B,out=B)\nnp.divide(A,2,out=A)\nnp.negative(A,out=A)\nnp.multiply(A,B,out=A)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-036",
+    "number": 36,
+    "difficulty": 2,
+    "prompt": "Extract the integer part of a random array of positive numbers using 4 different methods (★★☆)",
+    "hint": "",
+    "solution": "Z = np.random.uniform(0,10,10)\n\nprint(Z - Z%1)\nprint(Z // 1)\nprint(np.floor(Z))\nprint(Z.astype(int))\nprint(np.trunc(Z))",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-037",
+    "number": 37,
+    "difficulty": 2,
+    "prompt": "Create a 5x5 matrix with row values ranging from 0 to 4 (★★☆)",
+    "hint": "",
+    "solution": "Z = np.zeros((5,5))\nZ += np.arange(5)\nprint(Z)\n\n# without broadcasting\nZ = np.tile(np.arange(0, 5), (5,1))\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-038",
+    "number": 38,
+    "difficulty": 1,
+    "prompt": "Consider a generator function that generates 10 integers and use it to build an array (★☆☆)",
+    "hint": "",
+    "solution": "def generate():\n    for x in range(10):\n        yield x\nZ = np.fromiter(generate(),dtype=float,count=-1)\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-039",
+    "number": 39,
+    "difficulty": 2,
+    "prompt": "Create a vector of size 10 with values ranging from 0 to 1, both excluded (★★☆)",
+    "hint": "",
+    "solution": "Z = np.linspace(0,1,11,endpoint=False)[1:]\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-040",
+    "number": 40,
+    "difficulty": 2,
+    "prompt": "Create a random vector of size 10 and sort it (★★☆)",
+    "hint": "",
+    "solution": "Z = np.random.random(10)\nZ.sort()\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-041",
+    "number": 41,
+    "difficulty": 2,
+    "prompt": "How to sum a small array faster than np.sum? (★★☆)",
+    "hint": "",
+    "solution": "# Author: Evgeni Burovski\n\nZ = np.arange(10)\nnp.add.reduce(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-042",
+    "number": 42,
+    "difficulty": 2,
+    "prompt": "Consider two random arrays A and B, check if they are equal (★★☆)",
+    "hint": "",
+    "solution": "A = np.random.randint(0,2,5)\nB = np.random.randint(0,2,5)\n\n# Assuming identical shape of the arrays and a tolerance for the comparison of values\nequal = np.allclose(A,B)\nprint(equal)\n\n# Checking both the shape and the element values, no tolerance (values have to be exactly equal)\nequal = np.array_equal(A,B)\nprint(equal)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-043",
+    "number": 43,
+    "difficulty": 2,
+    "prompt": "Make an array immutable (read-only) (★★☆)",
+    "hint": "",
+    "solution": "Z = np.zeros(10)\nZ.flags.writeable = False\nZ[0] = 1",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-044",
+    "number": 44,
+    "difficulty": 2,
+    "prompt": "Consider a random 10x2 matrix representing cartesian coordinates, convert them to polar coordinates (★★☆)",
+    "hint": "",
+    "solution": "Z = np.random.random((10,2))\nX,Y = Z[:,0], Z[:,1]\nR = np.sqrt(X**2+Y**2)\nT = np.arctan2(Y,X)\nprint(R)\nprint(T)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-045",
+    "number": 45,
+    "difficulty": 2,
+    "prompt": "Create random vector of size 10 and replace the maximum value by 0 (★★☆)",
+    "hint": "",
+    "solution": "Z = np.random.random(10)\nZ[Z.argmax()] = 0\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-046",
+    "number": 46,
+    "difficulty": 2,
+    "prompt": "Create a structured array with `x` and `y` coordinates covering the [0,1]x[0,1] area (★★☆)",
+    "hint": "",
+    "solution": "Z = np.zeros((5,5), [('x',float),('y',float)])\nZ['x'], Z['y'] = np.meshgrid(np.linspace(0,1,5),\n                             np.linspace(0,1,5))\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-047",
+    "number": 47,
+    "difficulty": 2,
+    "prompt": "Given two arrays, X and Y, construct the Cauchy matrix C (Cij =1/(xi - yj)) (★★☆)",
+    "hint": "",
+    "solution": "# Author: Evgeni Burovski\n\nX = np.arange(8)\nY = X + 0.5\nC = 1.0 / np.subtract.outer(X, Y)\nprint(np.linalg.det(C))",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-048",
+    "number": 48,
+    "difficulty": 2,
+    "prompt": "Print the minimum and maximum representable values for each numpy scalar type (★★☆)",
+    "hint": "",
+    "solution": "for dtype in [np.int8, np.int32, np.int64]:\n   print(np.iinfo(dtype).min)\n   print(np.iinfo(dtype).max)\nfor dtype in [np.float32, np.float64]:\n   print(np.finfo(dtype).min)\n   print(np.finfo(dtype).max)\n   print(np.finfo(dtype).eps)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-049",
+    "number": 49,
+    "difficulty": 2,
+    "prompt": "How to print all the values of an array? (★★☆)",
+    "hint": "",
+    "solution": "np.set_printoptions(threshold=float(\"inf\"))\nZ = np.zeros((40,40))\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-050",
+    "number": 50,
+    "difficulty": 2,
+    "prompt": "How to find the closest value (to a given scalar) in a vector? (★★☆)",
+    "hint": "",
+    "solution": "Z = np.arange(100)\nv = np.random.uniform(0,100)\nindex = (np.abs(Z-v)).argmin()\nprint(Z[index])",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-051",
+    "number": 51,
+    "difficulty": 2,
+    "prompt": "Create a structured array representing a position (x,y) and a color (r,g,b) (★★☆)",
+    "hint": "",
+    "solution": "Z = np.zeros(10, [ ('position', [ ('x', float),\n                                  ('y', float)]),\n                   ('color',    [ ('r', float),\n                                  ('g', float),\n                                  ('b', float)])])\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-052",
+    "number": 52,
+    "difficulty": 2,
+    "prompt": "Consider a random vector with shape (100,2) representing coordinates, find point by point distances (★★☆)",
+    "hint": "",
+    "solution": "Z = np.random.random((100,2))\nX,Y = np.atleast_2d(Z[:,0], Z[:,1])\nD = np.sqrt( (X-X.T)**2 + (Y-Y.T)**2)\nprint(D)\n\n# Much faster with scipy\nimport scipy\n# Thanks Gavin Heverly-Coulson (#issue 1)\nimport scipy.spatial\n\nZ = np.random.random((100,2))\nD = scipy.spatial.distance.cdist(Z,Z)\nprint(D)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-053",
+    "number": 53,
+    "difficulty": 1,
+    "prompt": "How to convert a float (32 bits) array into an integer (32 bits) array in place?",
+    "hint": "",
+    "solution": "# Thanks Vikas (https://stackoverflow.com/a/10622758/5989906)\n# & unutbu (https://stackoverflow.com/a/4396247/5989906)\nZ = (np.random.rand(10)*100).astype(np.float32)\nY = Z.view(np.int32)\nY[:] = Z\nprint(Y)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-054",
+    "number": 54,
+    "difficulty": 2,
+    "prompt": "How to read the following file? (★★☆)",
+    "hint": "",
+    "solution": "from io import StringIO\n\n# Fake file\ns = StringIO('''1, 2, 3, 4, 5\n\n                6,  ,  , 7, 8\n\n                 ,  , 9,10,11\n''')\nZ = np.genfromtxt(s, delimiter=\",\", dtype = int, filling_values = 0)\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-055",
+    "number": 55,
+    "difficulty": 2,
+    "prompt": "What is the equivalent of enumerate for numpy arrays? (★★☆)",
+    "hint": "",
+    "solution": "Z = np.arange(9).reshape(3,3)\nfor index, value in np.ndenumerate(Z):\n    print(index, value)\nfor index in np.ndindex(Z.shape):\n    print(index, Z[index])",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-056",
+    "number": 56,
+    "difficulty": 2,
+    "prompt": "Generate a generic 2D Gaussian-like array (★★☆)",
+    "hint": "",
+    "solution": "X, Y = np.meshgrid(np.linspace(-1, 1, 10), np.linspace(-1, 1, 10))\nsigma, mu = 1.0, 0.0\nG = np.exp(-((X - mu) ** 2 + (Y - mu) ** 2) / (2.0 * sigma**2))\nprint(G)\n\n# Another solution using the fact that a 2D Gaussian is separable\n# Author: Nin17\nx = np.linspace(-1, 1, 10)\ny = np.linspace(-1, 1, 10)\ngx = np.exp(-((x - mu) ** 2 / (2.0 * sigma**2)))\ngy = np.exp(-((y - mu) ** 2 / (2.0 * sigma**2)))\nG = gy[:, None] * gx[None, :]\nprint(G)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-057",
+    "number": 57,
+    "difficulty": 2,
+    "prompt": "How to randomly place p elements in a 2D array? (★★☆)",
+    "hint": "",
+    "solution": "# Author: Divakar\n\nn = 10\np = 3\nZ = np.zeros((n,n))\nnp.put(Z, np.random.choice(range(n*n), p, replace=False),1)\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-058",
+    "number": 58,
+    "difficulty": 2,
+    "prompt": "Subtract the mean of each row of a matrix (★★☆)",
+    "hint": "",
+    "solution": "# Author: Warren Weckesser\n\nX = np.random.rand(5, 10)\n\n# Recent versions of numpy\nY = X - X.mean(axis=1, keepdims=True)\n\n# Older versions of numpy\nY = X - X.mean(axis=1).reshape(-1, 1)\n\nprint(Y)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-059",
+    "number": 59,
+    "difficulty": 2,
+    "prompt": "How to sort an array by the nth column? (★★☆)",
+    "hint": "",
+    "solution": "# Author: Steve Tjoa\n\nZ = np.random.randint(0,10,(3,3))\nprint(Z)\nprint(Z[Z[:,1].argsort()])",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-060",
+    "number": 60,
+    "difficulty": 2,
+    "prompt": "How to tell if a given 2D array has null columns? (★★☆)",
+    "hint": "",
+    "solution": "# Author: Warren Weckesser\n\n# null : 0 \nZ = np.random.randint(0,3,(3,10))\nprint((~Z.any(axis=0)).any())\n\n# null : np.nan\nZ=np.array([\n    [0,1,np.nan],\n    [1,2,np.nan],\n    [4,5,np.nan]\n])\nprint(np.isnan(Z).all(axis=0))",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-061",
+    "number": 61,
+    "difficulty": 2,
+    "prompt": "Find the nearest value from a given value in an array (★★☆)",
+    "hint": "",
+    "solution": "Z = np.random.uniform(0,1,10)\nz = 0.5\nm = Z.flat[np.abs(Z - z).argmin()]\nprint(m)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-062",
+    "number": 62,
+    "difficulty": 2,
+    "prompt": "Considering two arrays with shape (1,3) and (3,1), how to compute their sum using an iterator? (★★☆)",
+    "hint": "",
+    "solution": "A = np.arange(3).reshape(3,1)\nB = np.arange(3).reshape(1,3)\nit = np.nditer([A,B,None])\nfor x,y,z in it: z[...] = x + y\nprint(it.operands[2])",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-063",
+    "number": 63,
+    "difficulty": 2,
+    "prompt": "Create an array class that has a name attribute (★★☆)",
+    "hint": "",
+    "solution": "class NamedArray(np.ndarray):\n    def __new__(cls, array, name=\"no name\"):\n        obj = np.asarray(array).view(cls)\n        obj.name = name\n        return obj\n    def __array_finalize__(self, obj):\n        if obj is None: return\n        self.name = getattr(obj, 'name', \"no name\")\n\nZ = NamedArray(np.arange(10), \"range_10\")\nprint (Z.name)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-064",
+    "number": 64,
+    "difficulty": 3,
+    "prompt": "Consider a given vector, how to add 1 to each element indexed by a second vector (be careful with repeated indices)?",
+    "hint": "",
+    "solution": "# Author: Brett Olsen\n\nZ = np.ones(10)\nI = np.random.randint(0,len(Z),20)\nZ += np.bincount(I, minlength=len(Z))\nprint(Z)\n\n# Another solution\n# Author: Bartosz Telenczuk\nnp.add.at(Z, I, 1)\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-065",
+    "number": 65,
+    "difficulty": 3,
+    "prompt": "How to accumulate elements of a vector (X) to an array (F) based on an index list (I)?",
+    "hint": "",
+    "solution": "# Author: Alan G Isaac\n\nX = [1,2,3,4,5,6]\nI = [1,3,9,3,4,1]\nF = np.bincount(I,X)\nprint(F)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-066",
+    "number": 66,
+    "difficulty": 2,
+    "prompt": "Considering a (w,h,3) image of (dtype=ubyte), compute the number of unique colors (★★☆)",
+    "hint": "",
+    "solution": "# Author: Fisher Wang\n\nw, h = 256, 256\nI = np.random.randint(0, 4, (h, w, 3)).astype(np.ubyte)\ncolors = np.unique(I.reshape(-1, 3), axis=0)\nn = len(colors)\nprint(n)\n\n# Faster version\n# Author: Mark Setchell\n# https://stackoverflow.com/a/59671950/2836621\n\nw, h = 256, 256\nI = np.random.randint(0,4,(h,w,3), dtype=np.uint8)\n\n# View each pixel as a single 24-bit integer, rather than three 8-bit bytes\nI24 = np.dot(I.astype(np.uint32),[1,256,65536])\n\n# Count unique colours\nn = len(np.unique(I24))\nprint(n)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-067",
+    "number": 67,
+    "difficulty": 3,
+    "prompt": "Considering a four dimensions array, how to get sum over the last two axis at once?",
+    "hint": "",
+    "solution": "A = np.random.randint(0,10,(3,4,3,4))\n# solution by passing a tuple of axes (introduced in numpy 1.7.0)\nsum = A.sum(axis=(-2,-1))\nprint(sum)\n# solution by flattening the last two dimensions into one\n# (useful for functions that don't accept tuples for axis argument)\nsum = A.reshape(A.shape[:-2] + (-1,)).sum(axis=-1)\nprint(sum)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-068",
+    "number": 68,
+    "difficulty": 3,
+    "prompt": "Considering a one-dimensional vector D, how to compute means of subsets of D using a vector S of same size describing subset  indices?",
+    "hint": "",
+    "solution": "# Author: Jaime Fernández del Río\n\nD = np.random.uniform(0,1,100)\nS = np.random.randint(0,10,100)\nD_sums = np.bincount(S, weights=D)\nD_counts = np.bincount(S)\nD_means = D_sums / D_counts\nprint(D_means)\n\n# Pandas solution as a reference due to more intuitive code\nimport pandas as pd\nprint(pd.Series(D).groupby(S).mean())",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-069",
+    "number": 69,
+    "difficulty": 3,
+    "prompt": "How to get the diagonal of a dot product?",
+    "hint": "",
+    "solution": "# Author: Mathieu Blondel\n\nA = np.random.uniform(0,1,(5,5))\nB = np.random.uniform(0,1,(5,5))\n\n# Slow version\nnp.diag(np.dot(A, B))\n\n# Fast version\nnp.sum(A * B.T, axis=1)\n\n# Faster version\nnp.einsum(\"ij,ji->i\", A, B)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-070",
+    "number": 70,
+    "difficulty": 3,
+    "prompt": "Consider the vector [1, 2, 3, 4, 5], how to build a new vector with 3 consecutive zeros interleaved between each value?",
+    "hint": "",
+    "solution": "# Author: Warren Weckesser\n\nZ = np.array([1,2,3,4,5])\nnz = 3\nZ0 = np.zeros(len(Z) + (len(Z)-1)*(nz))\nZ0[::nz+1] = Z\nprint(Z0)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-071",
+    "number": 71,
+    "difficulty": 3,
+    "prompt": "Consider an array of dimension (5,5,3), how to multiply it by an array with dimensions (5,5)?",
+    "hint": "",
+    "solution": "A = np.ones((5,5,3))\nB = 2*np.ones((5,5))\nprint(A * B[:,:,None])",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-072",
+    "number": 72,
+    "difficulty": 3,
+    "prompt": "How to swap two rows of an array?",
+    "hint": "",
+    "solution": "# Author: Eelco Hoogendoorn\n\nA = np.arange(25).reshape(5,5)\nA[[0,1]] = A[[1,0]]\nprint(A)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-073",
+    "number": 73,
+    "difficulty": 3,
+    "prompt": "Consider a set of 10 triplets describing 10 triangles (with shared vertices), find the set of unique line segments composing all the  triangles",
+    "hint": "",
+    "solution": "# Author: Nicolas P. Rougier\n\nfaces = np.random.randint(0,100,(10,3))\nF = np.roll(faces.repeat(2,axis=1),-1,axis=1)\nF = F.reshape(len(F)*3,2)\nF = np.sort(F,axis=1)\nG = F.view( dtype=[('p0',F.dtype),('p1',F.dtype)] )\nG = np.unique(G)\nprint(G)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-074",
+    "number": 74,
+    "difficulty": 3,
+    "prompt": "Given a sorted array C that corresponds to a bincount, how to produce an array A such that np.bincount(A) == C?",
+    "hint": "",
+    "solution": "# Author: Jaime Fernández del Río\n\nC = np.bincount([1,1,2,3,4,4,6])\nA = np.repeat(np.arange(len(C)), C)\nprint(A)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-075",
+    "number": 75,
+    "difficulty": 3,
+    "prompt": "How to compute averages using a sliding window over an array?",
+    "hint": "",
+    "solution": "# Author: Jaime Fernández del Río\n\ndef moving_average(a, n=3) :\n    ret = np.cumsum(a, dtype=float)\n    ret[n:] = ret[n:] - ret[:-n]\n    return ret[n - 1:] / n\nZ = np.arange(20)\nprint(moving_average(Z, n=3))\n\n# Author: Jeff Luo (@Jeff1999)\n# make sure your NumPy >= 1.20.0\n\nfrom numpy.lib.stride_tricks import sliding_window_view\n\nZ = np.arange(20)\nprint(sliding_window_view(Z, window_shape=3).mean(axis=-1))",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-076",
+    "number": 76,
+    "difficulty": 3,
+    "prompt": "Consider a one-dimensional array Z, build a two-dimensional array whose first row is (Z[0],Z[1],Z[2]) and each subsequent row is  shifted by 1 (last row should be (Z[-3],Z[-2],Z[-1])",
+    "hint": "",
+    "solution": "# Author: Joe Kington / Erik Rigtorp\nfrom numpy.lib import stride_tricks\n\ndef rolling(a, window):\n    shape = (a.size - window + 1, window)\n    strides = (a.strides[0], a.strides[0])\n    return stride_tricks.as_strided(a, shape=shape, strides=strides)\nZ = rolling(np.arange(10), 3)\nprint(Z)\n\n# Author: Jeff Luo (@Jeff1999)\n\nZ = np.arange(10)\nprint(sliding_window_view(Z, window_shape=3))",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-077",
+    "number": 77,
+    "difficulty": 3,
+    "prompt": "How to negate a boolean, or to change the sign of a float inplace?",
+    "hint": "",
+    "solution": "# Author: Nathaniel J. Smith\n\nZ = np.random.randint(0,2,100)\nnp.logical_not(Z, out=Z)\n\nZ = np.random.uniform(-1.0,1.0,100)\nnp.negative(Z, out=Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-078",
+    "number": 78,
+    "difficulty": 3,
+    "prompt": "Consider 2 sets of points P0,P1 describing lines (2d) and a point p, how to compute distance from p to each line i (P0[i],P1[i])?",
+    "hint": "",
+    "solution": "P0 = np.random.uniform(-10,10,(10,2))\nP1 = np.random.uniform(-10,10,(10,2))\np  = np.random.uniform(-10,10,( 1,2))\n\ndef distance_faster(P0,P1,p):\n    #Author: Hemanth Pasupuleti\n    #Reference: https://mathworld.wolfram.com/Point-LineDistance2-Dimensional.html\n\n    v = P1- P0 \n    v[:,[0,1]] = v[:,[1,0]]\n    v[:,1]*=-1 \n    norm = np.linalg.norm(v,axis=1)   \n    r = P0 - p\n    d = np.abs(np.einsum(\"ij,ij->i\",r,v)) / norm \n\n    return d\n\nprint(distance_faster(P0, P1, p))\n\n##--------------- OR ---------------##\ndef distance_slower(P0, P1, p):\n    T = P1 - P0\n    L = (T**2).sum(axis=1)\n    U = -((P0[:,0]-p[...,0])*T[:,0] + (P0[:,1]-p[...,1])*T[:,1]) / L\n    U = U.reshape(len(U),1)\n    D = P0 + U*T - p\n    return np.sqrt((D**2).sum(axis=1))\n\nprint(distance_slower(P0, P1, p))",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-079",
+    "number": 79,
+    "difficulty": 3,
+    "prompt": "Consider 2 sets of points P0,P1 describing lines (2d) and a set of points P, how to compute distance from each point j (P[j]) to each line i (P0[i],P1[i])?",
+    "hint": "",
+    "solution": "# Author: Italmassov Kuanysh\n\n# based on distance function from previous question\nP0 = np.random.uniform(-10, 10, (10,2))\nP1 = np.random.uniform(-10,10,(10,2))\np = np.random.uniform(-10, 10, (10,2))\nprint(np.array([distance_slower(P0,P1,p_i) for p_i in p]))\n\n# Author: Yang Wu (Broadcasting)\ndef distance_points_to_lines(p: np.ndarray, p_1: np.ndarray, p_2: np.ndarray) -> np.ndarray:\n    x_0, y_0 = p.T  # Shape -> (n points, )\n    x_1, y_1 = p_1.T  # Shape -> (n lines, )\n    x_2, y_2 = p_2.T  # Shape -> (n lines, )\n\n    # Displacement vector coordinates from p_1 -> p_2\n    dx = x_2 - x_1  # Shape -> (n lines, )\n    dy = y_2 - y_1  # Shape -> (n lines, )\n\n    # The 'cross product' term\n    cross_term = x_2 * y_1 - y_2 * x_1  # Shape -> (n lines, )\n\n    # Broadcast x_0, y_0 (n points, 1) and dx, dy, cross_term (1, n lines) -> (n points, n lines)\n    numerator = np.abs(\n        dy[np.newaxis, :] * x_0[:, np.newaxis]\n        - dx[np.newaxis, :] * y_0[:, np.newaxis]\n        + cross_term[np.newaxis, :]\n    )\n    denominator = np.sqrt(dx**2 + dy**2)  # Shape -> (n lines, )\n\n    # Shape (n points, n lines) / (1, n_lines) -> (n points, n lines)\n    return numerator / denominator[np.newaxis, :]\n\ndistance_points_to_lines(p, P0, P1)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-080",
+    "number": 80,
+    "difficulty": 3,
+    "prompt": "Consider an arbitrary array, write a function that extracts a subpart with a fixed shape and centered on a given element (pad with a `fill` value when necessary)",
+    "hint": "",
+    "solution": "# Author: Nicolas Rougier\n\nZ = np.random.randint(0,10,(10,10))\nshape = (5,5)\nfill  = 0\nposition = (1,1)\n\nR = np.ones(shape, dtype=Z.dtype)*fill\nP  = np.array(list(position)).astype(int)\nRs = np.array(list(R.shape)).astype(int)\nZs = np.array(list(Z.shape)).astype(int)\n\nR_start = np.zeros((len(shape),)).astype(int)\nR_stop  = np.array(list(shape)).astype(int)\nZ_start = (P-Rs//2)\nZ_stop  = (P+Rs//2)+Rs%2\n\nR_start = (R_start - np.minimum(Z_start,0)).tolist()\nZ_start = (np.maximum(Z_start,0)).tolist()\nR_stop = np.maximum(R_start, (R_stop - np.maximum(Z_stop-Zs,0))).tolist()\nZ_stop = (np.minimum(Z_stop,Zs)).tolist()\n\nr = tuple([slice(start,stop) for start,stop in zip(R_start,R_stop)])\nz = tuple([slice(start,stop) for start,stop in zip(Z_start,Z_stop)])\nR[r] = Z[z]\nprint(Z)\nprint(R)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-081",
+    "number": 81,
+    "difficulty": 3,
+    "prompt": "Consider an array Z = [1,2,3,4,5,6,7,8,9,10,11,12,13,14], how to generate an array R = [[1,2,3,4], [2,3,4,5], [3,4,5,6], ..., [11,12,13,14]]?",
+    "hint": "",
+    "solution": "# Author: Stefan van der Walt\n\nZ = np.arange(1,15,dtype=np.uint32)\nR = stride_tricks.as_strided(Z,(11,4),(4,4))\nprint(R)\n\n# Author: Jeff Luo (@Jeff1999)\n\nZ = np.arange(1, 15, dtype=np.uint32)\nprint(sliding_window_view(Z, window_shape=4))",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-082",
+    "number": 82,
+    "difficulty": 3,
+    "prompt": "Compute a matrix rank",
+    "hint": "",
+    "solution": "# Author: Stefan van der Walt\n\nZ = np.random.uniform(0,1,(10,10))\nU, S, V = np.linalg.svd(Z) # Singular Value Decomposition\nthreshold = len(S) * S.max() * np.finfo(S.dtype).eps\nrank = np.sum(S > threshold)\nprint(rank)\n\n# alternative solution:\n# Author: Jeff Luo (@Jeff1999)\n\nrank = np.linalg.matrix_rank(Z)\nprint(rank)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-083",
+    "number": 83,
+    "difficulty": 1,
+    "prompt": "How to find the most frequent value in an array?",
+    "hint": "",
+    "solution": "Z = np.random.randint(0,10,50)\nprint(np.bincount(Z).argmax())",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-084",
+    "number": 84,
+    "difficulty": 3,
+    "prompt": "Extract all the contiguous 3x3 blocks from a random 10x10 matrix",
+    "hint": "",
+    "solution": "# Author: Chris Barker\n\nZ = np.random.randint(0,5,(10,10))\nn = 3\ni = 1 + (Z.shape[0]-3)\nj = 1 + (Z.shape[1]-3)\nC = stride_tricks.as_strided(Z, shape=(i, j, n, n), strides=Z.strides + Z.strides)\nprint(C)\n\n# Author: Jeff Luo (@Jeff1999)\n\nZ = np.random.randint(0,5,(10,10))\nprint(sliding_window_view(Z, window_shape=(3, 3)))",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-085",
+    "number": 85,
+    "difficulty": 3,
+    "prompt": "Create a 2D array subclass such that Z[i,j] == Z[j,i]",
+    "hint": "",
+    "solution": "# Author: Eric O. Lebigot\n# Note: only works for 2d array and value setting using indices\n\nclass Symetric(np.ndarray):\n    def __setitem__(self, index, value):\n        i,j = index\n        super(Symetric, self).__setitem__((i,j), value)\n        super(Symetric, self).__setitem__((j,i), value)\n\ndef symetric(Z):\n    return np.asarray(Z + Z.T - np.diag(Z.diagonal())).view(Symetric)\n\nS = symetric(np.random.randint(0,10,(5,5)))\nS[2,3] = 42\nprint(S)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-086",
+    "number": 86,
+    "difficulty": 3,
+    "prompt": "Consider a set of p matrices with shape (n,n) and a set of p vectors with shape (n,1). How to compute the sum of of the p matrix products at once? (result has shape (n,1))",
+    "hint": "",
+    "solution": "# Author: Stefan van der Walt\n\np, n = 10, 20\nM = np.ones((p,n,n))\nV = np.ones((p,n,1))\nS = np.tensordot(M, V, axes=[[0, 2], [0, 1]])\nprint(S)\n\n# It works, because:\n# M is (p,n,n)\n# V is (p,n,1)\n# Thus, summing over the paired axes 0 and 0 (of M and V independently),\n# and 2 and 1, to remain with a (n,1) vector.",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-087",
+    "number": 87,
+    "difficulty": 3,
+    "prompt": "Consider a 16x16 array, how to get the block-sum (block size is 4x4)?",
+    "hint": "",
+    "solution": "# Author: Robert Kern\n\nZ = np.ones((16,16))\nk = 4\nS = np.add.reduceat(np.add.reduceat(Z, np.arange(0, Z.shape[0], k), axis=0),\n                                       np.arange(0, Z.shape[1], k), axis=1)\nprint(S)\n\n# alternative solution:\n# Author: Sebastian Wallkötter (@FirefoxMetzger)\n\nZ = np.ones((16,16))\nk = 4\n\nwindows = np.lib.stride_tricks.sliding_window_view(Z, (k, k))\nS = windows[::k, ::k, ...].sum(axis=(-2, -1))\n\n# alternative solution (by @Gattocrucco)\nS = Z.reshape(4, 4, 4, 4).sum((1, 3))",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-088",
+    "number": 88,
+    "difficulty": 3,
+    "prompt": "How to implement the Game of Life using numpy arrays?",
+    "hint": "",
+    "solution": "# Author: Nicolas Rougier\n\ndef iterate(Z):\n    # Count neighbours\n    N = (Z[0:-2,0:-2] + Z[0:-2,1:-1] + Z[0:-2,2:] +\n         Z[1:-1,0:-2]                + Z[1:-1,2:] +\n         Z[2:  ,0:-2] + Z[2:  ,1:-1] + Z[2:  ,2:])\n\n    # Apply rules\n    birth = (N==3) & (Z[1:-1,1:-1]==0)\n    survive = ((N==2) | (N==3)) & (Z[1:-1,1:-1]==1)\n    Z[...] = 0\n    Z[1:-1,1:-1][birth | survive] = 1\n    return Z\n\nZ = np.random.randint(0,2,(50,50))\nfor i in range(100): Z = iterate(Z)\nprint(Z)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-089",
+    "number": 89,
+    "difficulty": 3,
+    "prompt": "How to get the n largest values of an array",
+    "hint": "",
+    "solution": "Z = np.arange(10000)\nnp.random.shuffle(Z)\nn = 5\n\n# Slow\nprint (Z[np.argsort(Z)[-n:]])\n\n# Fast\nprint (Z[np.argpartition(-Z,n)[:n]])",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-090",
+    "number": 90,
+    "difficulty": 3,
+    "prompt": "Given an arbitrary number of vectors, build the cartesian product (every combination of every item)",
+    "hint": "",
+    "solution": "# Author: Stefan Van der Walt\n\ndef cartesian(arrays):\n    arrays = [np.asarray(a) for a in arrays]\n    shape = (len(x) for x in arrays)\n\n    ix = np.indices(shape, dtype=int)\n    ix = ix.reshape(len(arrays), -1).T\n\n    for n, arr in enumerate(arrays):\n        ix[:, n] = arrays[n][ix[:, n]]\n\n    return ix\n\nprint (cartesian(([1, 2, 3], [4, 5], [6, 7])))",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-091",
+    "number": 91,
+    "difficulty": 3,
+    "prompt": "How to create a record array from a regular array?",
+    "hint": "",
+    "solution": "Z = np.array([(\"Hello\", 2.5, 3),\n              (\"World\", 3.6, 2)])\nR = np.core.records.fromarrays(Z.T,\n                               names='col1, col2, col3',\n                               formats = 'S8, f8, i8')\nprint(R)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-092",
+    "number": 92,
+    "difficulty": 3,
+    "prompt": "Consider a large vector Z, compute Z to the power of 3 using 3 different methods",
+    "hint": "",
+    "solution": "# Author: Ryan G.\n\nx = np.random.rand(int(5e7))\n\n%timeit np.power(x,3)\n%timeit x*x*x\n%timeit np.einsum('i,i,i->i',x,x,x)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-093",
+    "number": 93,
+    "difficulty": 1,
+    "prompt": "Consider two arrays A and B of shape (8,3) and (2,2). How to find rows of A that contain at least one element of each row of B regardless of the order of the elements in B?",
+    "hint": "",
+    "solution": "# Author: Gabe Schwartz\n\nA = np.random.randint(0,5,(8,3))\nB = np.random.randint(0,5,(2,2))\n\nC = (A[..., np.newaxis, np.newaxis] == B)\nrows = np.where(C.any((3,1)).all(1))[0]\nprint(rows)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-094",
+    "number": 94,
+    "difficulty": 3,
+    "prompt": "Considering a 10x3 matrix, extract rows with unequal values (e.g. [2,2,3])",
+    "hint": "",
+    "solution": "# Author: Robert Kern\n\nZ = np.random.randint(0,5,(10,3))\nprint(Z)\n# solution for arrays of all dtypes (including string arrays and record arrays)\nE = np.all(Z[:,1:] == Z[:,:-1], axis=1)\nU = Z[~E]\nprint(U)\n# soluiton for numerical arrays only, will work for any number of columns in Z\nU = Z[Z.max(axis=1) != Z.min(axis=1),:]\nprint(U)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-095",
+    "number": 95,
+    "difficulty": 3,
+    "prompt": "Convert a vector of ints into a matrix binary representation",
+    "hint": "",
+    "solution": "# Author: Warren Weckesser\n\nI = np.array([0, 1, 2, 3, 15, 16, 32, 64, 128])\nB = ((I.reshape(-1,1) & (2**np.arange(8))) != 0).astype(int)\nprint(B[:,::-1])\n\n# Author: Daniel T. McDonald\n\nI = np.array([0, 1, 2, 3, 15, 16, 32, 64, 128], dtype=np.uint8)\nprint(np.unpackbits(I[:, np.newaxis], axis=1))",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-096",
+    "number": 96,
+    "difficulty": 3,
+    "prompt": "Given a two dimensional array, how to extract unique rows?",
+    "hint": "",
+    "solution": "# Author: Jaime Fernández del Río\n\nZ = np.random.randint(0,2,(6,3))\nT = np.ascontiguousarray(Z).view(np.dtype((np.void, Z.dtype.itemsize * Z.shape[1])))\n_, idx = np.unique(T, return_index=True)\nuZ = Z[idx]\nprint(uZ)\n\n# Author: Andreas Kouzelis\n# NumPy >= 1.13\nuZ = np.unique(Z, axis=0)\nprint(uZ)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-097",
+    "number": 97,
+    "difficulty": 3,
+    "prompt": "Considering 2 vectors A & B, write the einsum equivalent of inner, outer, sum, and mul function",
+    "hint": "",
+    "solution": "# Author: Alex Riley\n# Make sure to read: http://ajcr.net/Basic-guide-to-einsum/\n\nA = np.random.uniform(0,1,10)\nB = np.random.uniform(0,1,10)\n\nnp.einsum('i->', A)       # np.sum(A)\nnp.einsum('i,i->i', A, B) # A * B\nnp.einsum('i,i', A, B)    # np.inner(A, B)\nnp.einsum('i,j->ij', A, B)    # np.outer(A, B)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-098",
+    "number": 98,
+    "difficulty": 3,
+    "prompt": "Considering a path described by two vectors (X,Y), how to sample it using equidistant samples?",
+    "hint": "",
+    "solution": "# Author: Bas Swinckels\n\nphi = np.arange(0, 10*np.pi, 0.1)\na = 1\nx = a*phi*np.cos(phi)\ny = a*phi*np.sin(phi)\n\ndr = (np.diff(x)**2 + np.diff(y)**2)**.5 # segment lengths\nr = np.zeros_like(x)\nr[1:] = np.cumsum(dr)                # integrate path\nr_int = np.linspace(0, r.max(), 200) # regular spaced path\nx_int = np.interp(r_int, r, x)       # integrate path\ny_int = np.interp(r_int, r, y)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-099",
+    "number": 99,
+    "difficulty": 3,
+    "prompt": "Given an integer n and a 2D array X, select from X the rows which can be interpreted as draws from a multinomial distribution with n degrees, i.e., the rows which only contain integers and which sum to n.",
+    "hint": "",
+    "solution": "# Author: Evgeni Burovski\n\nX = np.asarray([[1.0, 0.0, 3.0, 8.0],\n                [2.0, 0.0, 1.0, 1.0],\n                [1.5, 2.5, 1.0, 0.0]])\nn = 4\nM = np.logical_and.reduce(np.mod(X, 1) == 0, axis=-1)\nM &= (X.sum(axis=-1) == n)\nprint(X[M])",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  },
+  {
+    "id": "np100-100",
+    "number": 100,
+    "difficulty": 3,
+    "prompt": "Compute bootstrapped 95% confidence intervals for the mean of a 1D array X (i.e., resample the elements of an array with replacement N times, compute the mean of each sample, and then compute percentiles over the means).",
+    "hint": "",
+    "solution": "# Author: Jessica B. Hamrick\n\nX = np.random.randn(100) # random 1D array\nN = 1000 # number of bootstrap samples\nidx = np.random.randint(0, X.size, (N, X.size))\nmeans = X[idx].mean(axis=1)\nconfint = np.percentile(means, [2.5, 97.5])\nprint(confint)",
+    "starterCode": "import numpy as np\n\n# Tulis solusi NumPy Anda di sini\n"
+  }
+]

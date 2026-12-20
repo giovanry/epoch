@@ -13,6 +13,8 @@ import {
   getLinksForNode,
   getNotebooksForNode,
 } from "@/data/ingested";
+import { getInfermlVideosForModule, getIoaiChunksForModule } from "@/data/ioai";
+import { StreamVideoPlayer } from "@/components/video/StreamVideoPlayer";
 import { PROBLEM_BANK } from "@/data/problemBank";
 import type { KernelVariableInfo } from "@/lib/kernelClient";
 import { VideoTheatre } from "@/components/reading/VideoTheatre";
@@ -108,6 +110,11 @@ export const KurikulumWorkspace: React.FC<KurikulumWorkspaceProps> = ({
   const syncedNotebooks = useMemo(() => getNotebooksForNode(nodeKeys).slice(0, 3), [nodeKeys]);
   const syncedLinks = useMemo(() => getLinksForNode(nodeKeys).slice(0, 3), [nodeKeys]);
   const syncedLessons = useMemo(() => getLessonsForNode(nodeKeys).slice(0, 2), [nodeKeys]);
+  const ioaiChunks = useMemo(() => getIoaiChunksForModule(mod.slug, 3), [mod.slug]);
+  const infermlVideos = useMemo(
+    () => getInfermlVideosForModule([mod.slug, ...nodeKeys], 4),
+    [mod.slug, nodeKeys]
+  );
 
   const rightTabs: { id: RightPaneTab; label: string }[] = [
     { id: "coding", label: isId ? "01 · Kodingan" : "01 · Coding" },
@@ -176,6 +183,54 @@ export const KurikulumWorkspace: React.FC<KurikulumWorkspaceProps> = ({
 
         {/* Synced Scraped Context: Why It Matters, Notebooks & Useful Links */}
         <div className="border-t border-subtle pt-5 space-y-4">
+          {ioaiChunks.length > 0 && (
+            <div className="rounded-[12px] border border-accent-border/40 bg-elevated p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="epoch-meta-tag text-accent-ink">
+                  Bacaan Resmi IOAI Indonesia (Bahasa Indonesia)
+                </span>
+                <Link href="/ioai" className="text-[11px] text-accent-ink no-underline hover:underline">
+                  Buka Modul Utuh
+                </Link>
+              </div>
+              {ioaiChunks.slice(0, 2).map((chunk) => (
+                <div key={chunk.id} className="space-y-1 border-t border-subtle pt-2.5 first:border-t-0 first:pt-0">
+                  <p className="font-mono text-[11px] text-forest-ink">{chunk.moduleTitle}</p>
+                  <p className="font-serif text-[16px] text-ink">{chunk.heading}</p>
+                  <EditorialReader markdown={chunk.excerptMarkdown} />
+                </div>
+              ))}
+            </div>
+          )}
+
+          {infermlVideos.length > 0 && (
+            <div className="rounded-[12px] border border-subtle bg-canvas p-3.5 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="epoch-meta-tag text-forest-ink">Video Teori @InferML</span>
+                <span className="font-mono text-[10px] text-ink-muted">{infermlVideos.length} video</span>
+              </div>
+              <div className="overflow-hidden rounded-[10px] border border-subtle">
+                <StreamVideoPlayer video={infermlVideos[0]} />
+              </div>
+              {infermlVideos.length > 1 && (
+                <ul className="space-y-1 text-[12px]">
+                  {infermlVideos.slice(1).map((vid) => (
+                    <li key={vid.youtubeId}>
+                      <a
+                        href={`https://www.youtube.com/watch?v=${vid.youtubeId}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block truncate rounded-[8px] border border-subtle bg-surface px-2.5 py-1.5 text-ink no-underline hover:border-accent-border"
+                      >
+                        {vid.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+
           {syncedLessons.length > 0 && (
             <div className="rounded-[12px] border border-subtle bg-elevated p-4 space-y-2">
               <span className="epoch-meta-tag text-forest-ink">

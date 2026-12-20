@@ -29,6 +29,12 @@ import {
   getVideosForNode,
 } from "@/data/ingested";
 import {
+  IOAI_2027_STAGE_BY_SLUG,
+  IOAI_NEW_2027_SLUGS,
+  getInfermlVideosForModule,
+  getIoaiChunksForModule,
+} from "@/data/ioai";
+import {
   getNodeKeysForEpochSlug,
   resolveRoadmapTargetSlug,
 } from "@/data/roadmapAliases";
@@ -47,6 +53,8 @@ interface GraphNodeData extends Record<string, unknown> {
   status: ModuleStatus;
   isSelected: boolean;
   dimmed: boolean;
+  ioaiStage?: string;
+  isNewIoai2027?: boolean;
   locale: "en" | "id";
   solved: number;
   total: number;
@@ -64,6 +72,8 @@ function EpochGraphNode({ data }: NodeProps<Node<GraphNodeData>>) {
     status,
     isSelected,
     dimmed,
+    ioaiStage,
+    isNewIoai2027,
     locale,
     solved,
     total,
@@ -97,7 +107,7 @@ function EpochGraphNode({ data }: NodeProps<Node<GraphNodeData>>) {
       style={{
         width: NODE_WIDTH,
         minHeight: NODE_HEIGHT,
-        opacity: dimmed ? 0.22 : 1,
+        opacity: dimmed ? 0.25 : 1,
         transition: "opacity 160ms ease, border-color 160ms ease",
       }}
       className={`relative cursor-pointer rounded-[16px] border p-3.5 text-left ${
@@ -139,9 +149,16 @@ function EpochGraphNode({ data }: NodeProps<Node<GraphNodeData>>) {
       </h3>
 
       <div className="mt-2 flex items-center justify-between gap-2">
-        <p className="font-mono text-[10px] uppercase tracking-wider text-forest-ink">
-          {mod.track}
-        </p>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <p className="font-mono text-[10px] uppercase tracking-wider text-forest-ink">
+            {ioaiStage ? ioaiStage : mod.track}
+          </p>
+          {isNewIoai2027 && (
+            <span className="rounded-[4px] border border-accent-border px-1 py-0.5 font-mono text-[9px] font-semibold text-accent-ink">
+              IOAI 2027
+            </span>
+          )}
+        </div>
 
         {hasChildren && (
           <button
@@ -280,6 +297,7 @@ const GraphCanvasInner: React.FC<{
 
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const [collapsedRoots, setCollapsedRoots] = useState<Set<string>>(() => new Set());
+  const [ioaiOnly, setIoaiOnly] = useState(false);
 
   const trackScopedModules = useMemo(
     () =>
@@ -336,7 +354,11 @@ const GraphCanvasInner: React.FC<{
     () =>
       visibleModules.map((mod) => {
         const stats = problemStatsByModule[mod.slug] ?? { solved: 0, total: 0 };
-        const dimmed = highlightedSet ? !highlightedSet.has(mod.slug) : false;
+        const ioaiStage = IOAI_2027_STAGE_BY_SLUG[mod.slug];
+        const isNewIoai2027 = IOAI_NEW_2027_SLUGS.has(mod.slug);
+        const dimmedByHover = highlightedSet ? !highlightedSet.has(mod.slug) : false;
+        const dimmedByIoai = ioaiOnly && !ioaiStage;
+        const dimmed = dimmedByHover || dimmedByIoai;
         const kids = childrenMap[mod.slug] ?? [];
         const isCollapsed = collapsedRoots.has(mod.slug);
         return {
@@ -348,6 +370,8 @@ const GraphCanvasInner: React.FC<{
             status: getStatus(mod),
             isSelected: mod.slug === selectedSlug,
             dimmed,
+            ioaiStage: ioaiOnly ? ioaiStage : undefined,
+            isNewIoai2027,
             locale,
             solved: stats.solved,
             total: stats.total,
@@ -369,6 +393,7 @@ const GraphCanvasInner: React.FC<{
       problemStatsByModule,
       setSelectedSlug,
       highlightedSet,
+      ioaiOnly,
       childrenMap,
       collapsedRoots,
       hiddenByCollapse.counts,
@@ -476,7 +501,27 @@ const GraphCanvasInner: React.FC<{
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex rounded-[8px] border border-subtle bg-surface p-0.5">
+            <button
+              type="button"
+              onClick={() => setIoaiOnly(false)}
+              className={`rounded-[6px] px-2.5 py-1 text-[11px] font-medium ${
+                !ioaiOnly ? "bg-elevated text-ink" : "text-ink-muted hover:text-ink"
+              }`}
+            >
+              Semua Jalur AI
+            </button>
+            <button
+              type="button"
+              onClick={() => setIoaiOnly(true)}
+              className={`rounded-[6px] px-2.5 py-1 text-[11px] font-medium ${
+                ioaiOnly ? "bg-forest text-white" : "text-ink-muted hover:text-ink"
+              }`}
+            >
+              Jalur IOAI / EKKA 2027
+            </button>
+          </div>
           {collapsedRoots.size > 0 && (
             <button
               type="button"
@@ -597,15 +642,21 @@ export const BranchingRoadmap: React.FC<BranchingRoadmapProps> = ({
   const drawerVideos = useMemo(() => {
     const modVids = getVideosForModule(selectedModule.slug);
     const seriesVids = getVideosForNode(nodeAliases);
+    const infermlVids = getInfermlVideosForModule([selectedModule.slug, ...nodeAliases], 4);
     const seen = new Set<string>();
     const combined = [];
-    for (const v of [...modVids, ...seriesVids]) {
+    for (const v of [...modVids, ...infermlVids, ...seriesVids]) {
       if (seen.has(v.youtubeId)) continue;
       seen.add(v.youtubeId);
       combined.push(v);
     }
-    return combined.slice(0, 5);
+    return combined.slice(0, 6);
   }, [selectedModule.slug, nodeAliases]);
+
+  const drawerIoaiChunks = useMemo(
+    () => getIoaiChunksForModule(selectedModule.slug, 2),
+    [selectedModule.slug]
+  );
 
   const drawerNotebooks = useMemo(
     () => getNotebooksForNode(nodeAliases).slice(0, 3),
@@ -696,6 +747,22 @@ export const BranchingRoadmap: React.FC<BranchingRoadmapProps> = ({
                 <p className="rounded-[10px] border border-subtle bg-canvas px-3 py-2 text-[12px] text-ink-secondary">
                   {drawerLessons[0].whyItMatters.outcome}
                 </p>
+              )}
+
+              {drawerIoaiChunks.length > 0 && (
+                <div className="rounded-[10px] border border-accent-border/40 bg-canvas px-3 py-2 space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] text-accent-ink uppercase">
+                      Modul Resmi IOAI Indonesia
+                    </span>
+                    <Link href="/ioai" className="font-mono text-[10px] text-ink-secondary hover:text-ink">
+                      Baca
+                    </Link>
+                  </div>
+                  <p className="text-[12px] font-medium text-ink">
+                    {drawerIoaiChunks[0].heading}
+                  </p>
+                </div>
               )}
 
               <dl className="space-y-2 pt-1 text-[12px]">

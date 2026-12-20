@@ -13,6 +13,7 @@ import {
   CloseMark,
   DatabaseMark,
   HomeMark,
+  IoaiMark,
   LabMark,
   LinkMark,
   NotebookMark,
@@ -34,6 +35,7 @@ interface SidebarNavItem {
     | "usefulLinks"
     | "datasets"
     | "roadmap"
+    | "ioai"
     | "labs"
     | "arena"
     | "toolbox"
@@ -55,6 +57,7 @@ const SIDEBAR_ITEMS: SidebarNavItem[] = [
   { id: "useful-links", href: "/useful-links", labelKey: "usefulLinks", aliases: [], Icon: LinkMark },
   { id: "datasets", href: "/datasets", labelKey: "datasets", aliases: [], Icon: DatabaseMark },
   { id: "roadmap", href: "/roadmap", labelKey: "roadmap", aliases: [], Icon: RoadmapMark },
+  { id: "ioai", href: "/ioai", labelKey: "ioai", aliases: ["/ioai/", "/arena/ioai"], Icon: IoaiMark },
   { id: "labs", href: "/labs", labelKey: "labs", aliases: ["/lab"], Icon: LabMark },
   {
     id: "arena",

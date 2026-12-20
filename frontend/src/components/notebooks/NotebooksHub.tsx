@@ -15,6 +15,7 @@ import {
   type CompanionHealth,
 } from "@/lib/companionClient";
 import { triggerGoogleDriveConnect } from "@/lib/auth-client";
+import { consumePendingNotebook } from "@/lib/ioaiProgress";
 import type { KernelVariableInfo } from "@/lib/kernelClient";
 import { CheckMark } from "@/lib/icons";
 import { SPRING_CRISP } from "@/lib/motion";
@@ -64,15 +65,17 @@ const TEMPLATES = [
 
 interface NotebooksHubProps {
   initialOpenNotebookId?: string | null;
+  initialTab?: "collection" | "mine";
 }
 
 export const NotebooksHub: React.FC<NotebooksHubProps> = ({
   initialOpenNotebookId,
+  initialTab = "collection",
 }) => {
   const completedNotebooks = useEpochStore((s) => s.completedNotebooks);
   const driveConnected = useEpochStore((s) => s.driveConnected);
 
-  const [activeTab, setActiveTab] = useState<"collection" | "mine">("collection");
+  const [activeTab, setActiveTab] = useState<"collection" | "mine">(initialTab);
   const [selectedNotebookId, setSelectedNotebookId] = useState<string | null>(
     initialOpenNotebookId ?? null
   );
@@ -106,28 +109,54 @@ export const NotebooksHub: React.FC<NotebooksHubProps> = ({
   }, [initialOpenNotebookId]);
 
   useEffect(() => {
+    let baseList: UserNotebookRecord[] = [];
     try {
       const raw = localStorage.getItem(USER_NOTEBOOKS_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as UserNotebookRecord[];
         if (Array.isArray(parsed) && parsed.length > 0) {
-          setUserNotebooks(parsed);
-          setActiveUserNbId(parsed[0].id);
-          return;
+          baseList = parsed;
         }
       }
     } catch {
       // ignore storage errors
     }
-    const seed: UserNotebookRecord = {
-      id: "default-user-nb",
-      title: "Eksperimen Python Pertamaku",
-      template: "EDA Pandas",
-      createdAt: new Date().toISOString(),
-      code: TEMPLATES[1].code,
-    };
-    setUserNotebooks([seed]);
-    setActiveUserNbId(seed.id);
+
+    if (baseList.length === 0) {
+      baseList = [
+        {
+          id: "default-user-nb",
+          title: "Eksperimen Python Pertamaku",
+          template: "EDA Pandas",
+          createdAt: new Date().toISOString(),
+          code: TEMPLATES[1].code,
+        },
+      ];
+    }
+
+    const pending = consumePendingNotebook();
+    if (pending) {
+      const created: UserNotebookRecord = {
+        id: `ioai-nb-${Date.now()}`,
+        title: pending.title,
+        template: "IOAI Starter",
+        createdAt: new Date().toISOString(),
+        code: pending.code,
+      };
+      const merged = [created, ...baseList];
+      try {
+        localStorage.setItem(USER_NOTEBOOKS_KEY, JSON.stringify(merged));
+      } catch {
+        // ignore quota
+      }
+      setUserNotebooks(merged);
+      setActiveUserNbId(created.id);
+      setActiveTab("mine");
+      return;
+    }
+
+    setUserNotebooks(baseList);
+    setActiveUserNbId(baseList[0].id);
   }, []);
 
   const persistUserNotebooks = (nextList: UserNotebookRecord[]) => {
