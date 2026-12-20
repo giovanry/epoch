@@ -6,6 +6,7 @@ import {
   type AttachedDatasetRecord,
   type CurriculumDatasetPreset,
 } from "@/lib/notebooksStore";
+import { MS_DSFB_DATASETS, type MsDsfbDatasetEntry } from "@/data/ms-dsfb";
 import {
   getSavedCompanionToken,
   kaggleFetchCompanionDataset,
@@ -265,6 +266,62 @@ export const AddInputModal: React.FC<AddInputModalProps> = ({
     );
   });
 
+  const filteredMsDsfb = MS_DSFB_DATASETS.filter((d) => {
+    const q = currQuery.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      d.title.toLowerCase().includes(q) ||
+      d.filename.toLowerCase().includes(q) ||
+      d.category.toLowerCase().includes(q)
+    );
+  });
+
+  const handleMountMsDsfb = async (ds: MsDsfbDatasetEntry) => {
+    setBusy(true);
+    setFeedback(null);
+    try {
+      let files = [
+        {
+          name: ds.filename,
+          mountPath: ds.mountPath,
+          sizeBytes: ds.sizeBytes,
+        },
+      ];
+      if (companionOnline) {
+        const res = await mountCompanionDataset(getSavedCompanionToken(), {
+          slug: "ms-dsfb",
+          filename: ds.filename,
+          sourceUrl: ds.sourceUrl,
+        });
+        if (res.files.length > 0) {
+          files = res.files.map((f) => ({
+            name: f.name,
+            mountPath: f.mountPath,
+            sizeBytes: f.sizeBytes,
+          }));
+        }
+      }
+      onAttachDataset(
+        {
+          id: ds.id,
+          slug: ds.slug,
+          title: ds.title,
+          mountPath: "/epoch/input/ms-dsfb",
+          sourceType: "url",
+          sourceUrl: ds.sourceUrl,
+          format: ds.format,
+          files,
+        },
+        insertStarterCell
+      );
+      onClose();
+    } catch (err) {
+      setFeedback(err instanceof Error ? err.message : "Gagal mount dataset MS-DSFB.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
@@ -397,6 +454,45 @@ export const AddInputModal: React.FC<AddInputModalProps> = ({
                     </button>
                   </div>
                 ))}
+
+                {filteredMsDsfb.length > 0 && (
+                  <div className="pt-3 space-y-2.5">
+                    <p className="font-mono text-[10px] uppercase tracking-wider" style={{ color: "var(--nb-forest)" }}>
+                      Microsoft DS for Beginners ({filteredMsDsfb.length})
+                    </p>
+                    {filteredMsDsfb.map((ds) => (
+                      <div
+                        key={ds.id}
+                        className="flex flex-col gap-3 rounded-[12px] border p-4 sm:flex-row sm:items-center sm:justify-between"
+                        style={{ borderColor: "var(--nb-border)", backgroundColor: "var(--nb-cell)" }}
+                      >
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-mono text-[10px] uppercase" style={{ color: "var(--nb-forest)" }}>
+                              {ds.category}
+                            </span>
+                            <span className="font-mono text-[10px]" style={{ color: "var(--nb-muted)" }}>
+                              {ds.mountPath}
+                            </span>
+                          </div>
+                          <h3 className="mt-1 text-[14px] font-semibold">{ds.filename}</h3>
+                          <p className="mt-1 font-mono text-[11px]" style={{ color: "var(--nb-muted)" }}>
+                            {(ds.sizeBytes / 1024).toFixed(1)} KB · GitHub Raw CDN
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          disabled={busy}
+                          onClick={() => void handleMountMsDsfb(ds)}
+                          className="min-h-[36px] shrink-0 rounded-[8px] px-4 text-[12px] font-semibold text-white disabled:opacity-50"
+                          style={{ backgroundColor: "var(--nb-forest)" }}
+                        >
+                          {busy ? "Memasang..." : "+ Mount CSV"}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           )}

@@ -73,7 +73,11 @@ export const CloudSyncManager: React.FC = () => {
       }, 1200);
     };
     window.addEventListener("epoch-ioai-progress-updated", onIoaiChange);
-    return () => window.removeEventListener("epoch-ioai-progress-updated", onIoaiChange);
+    window.addEventListener("epoch-ms-dsfb-progress-updated", onIoaiChange);
+    return () => {
+      window.removeEventListener("epoch-ioai-progress-updated", onIoaiChange);
+      window.removeEventListener("epoch-ms-dsfb-progress-updated", onIoaiChange);
+    };
   }, [hasHydrated, cloudAuthenticated]);
 
   return null;

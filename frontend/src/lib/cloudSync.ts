@@ -2,6 +2,7 @@
 
 import { useEpochStore, type ExperimentRun } from "@/store/useEpochStore";
 import { applyMergedIoaiState, loadIoaiLocalState } from "@/lib/ioaiProgress";
+import { loadMsDsfbProgress, mergeMsDsfbProgressState } from "@/lib/msDsfbProgress";
 
 export interface SyncCloudResult {
   authenticated: boolean;
@@ -23,6 +24,7 @@ function buildSyncPayload() {
     Object.keys(state.solvedProblems).length;
 
   const ioai = loadIoaiLocalState();
+  const msDsfb = loadMsDsfbProgress();
 
   return {
     completedModules: state.completedModules,
@@ -35,6 +37,7 @@ function buildSyncPayload() {
     syllabus2027Progress: ioai.syllabus2027Progress,
     infermlWatchedIds: ioai.infermlWatchedIds,
     arenaIoaiAttempts: ioai.arenaIoaiAttempts,
+    msDsfbProgress: msDsfb,
   };
 }
 
@@ -86,6 +89,9 @@ export async function pushMergedProgressToCloud(): Promise<SyncCloudResult> {
       infermlWatchedIds: data.infermlWatchedIds,
       arenaIoaiAttempts: data.arenaIoaiAttempts,
     });
+    if (data.msDsfbProgress) {
+      mergeMsDsfbProgressState(data.msDsfbProgress);
+    }
 
     const syncedAt = typeof data.syncedAt === "string" ? data.syncedAt : new Date().toISOString();
     store.setCloudSessionStatus({ syncState: "synced", lastSyncedAt: syncedAt });
@@ -163,6 +169,9 @@ export async function syncCloudBidirectional(): Promise<SyncCloudResult> {
         infermlWatchedIds: data.progress.infermlWatchedIds,
         arenaIoaiAttempts: data.progress.arenaIoaiAttempts,
       });
+      if (data.progress.msDsfbProgress) {
+        mergeMsDsfbProgressState(data.progress.msDsfbProgress);
+      }
     }
 
     return await pushMergedProgressToCloud();

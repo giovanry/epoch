@@ -34,6 +34,9 @@ venv/
 scripts/ingest/_cache/
 /materials/
 /data/
+Data-Science-For-Beginners/
+translations/
+translated_images/
 
 # OS & agent metadata
 .DS_Store

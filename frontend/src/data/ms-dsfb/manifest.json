@@ -1,0 +1,466 @@
+{
+  "sourceRepo": "microsoft/Data-Science-For-Beginners",
+  "generatedAt": "2026-12-20T18:15:15.612Z",
+  "sections": [
+    {
+      "id": "1-Introduction",
+      "title": "Introduction to Data Science",
+      "lessonIds": [
+        "01-defining-data-science",
+        "02-ethics",
+        "03-defining-data",
+        "04-stats-and-probability"
+      ]
+    },
+    {
+      "id": "2-Working-With-Data",
+      "title": "Working with Data",
+      "lessonIds": [
+        "05-relational-databases",
+        "06-non-relational",
+        "07-python",
+        "08-data-preparation"
+      ]
+    },
+    {
+      "id": "3-Data-Visualization",
+      "title": "Data Visualization",
+      "lessonIds": [
+        "09-visualization-quantities",
+        "10-visualization-distributions",
+        "11-visualization-proportions",
+        "12-visualization-relationships",
+        "13-meaningful-visualizations"
+      ]
+    },
+    {
+      "id": "4-Data-Science-Lifecycle",
+      "title": "Data Science Lifecycle",
+      "lessonIds": [
+        "14-introduction",
+        "15-analyzing",
+        "16-communication"
+      ]
+    },
+    {
+      "id": "5-Data-Science-In-Cloud",
+      "title": "Data Science in the Cloud",
+      "lessonIds": [
+        "17-introduction",
+        "18-low-code",
+        "19-azure"
+      ]
+    },
+    {
+      "id": "6-Data-Science-In-Wild",
+      "title": "Data Science in the Wild",
+      "lessonIds": [
+        "20-real-world-examples"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "01-defining-data-science",
+      "lessonNumber": 1,
+      "sectionId": "1-Introduction",
+      "sectionTitle": "Introduction to Data Science",
+      "title": "Defining Data Science",
+      "weekRange": "Minggu 1",
+      "estimatedMinutes": 14,
+      "markdownPath": "content/ms-dsfb/lessons/01-defining-data-science.md",
+      "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/1-Introduction/01-defining-data-science/README.md",
+      "youtubeIds": [
+        "beZ7Mb_oz9I"
+      ],
+      "preQuizId": "ms-dsfb-quiz-0",
+      "postQuizId": "ms-dsfb-quiz-1",
+      "linkedNotebookIds": [
+        "ms-dsfb-1-introduction-01-defining-data-science-notebook",
+        "ms-dsfb-1-introduction-01-defining-data-science-solution-notebook"
+      ],
+      "linkedDatasetSlugs": [],
+      "roadmapNodeId": "01-defining-data-science"
+    },
+    {
+      "id": "02-ethics",
+      "lessonNumber": 2,
+      "sectionId": "1-Introduction",
+      "sectionTitle": "Introduction to Data Science",
+      "title": "Introduction to Data Ethics",
+      "weekRange": "Minggu 1",
+      "estimatedMinutes": 17,
+      "markdownPath": "content/ms-dsfb/lessons/02-ethics.md",
+      "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/1-Introduction/02-ethics/README.md",
+      "youtubeIds": [],
+      "preQuizId": "ms-dsfb-quiz-2",
+      "postQuizId": "ms-dsfb-quiz-3",
+      "linkedNotebookIds": [],
+      "linkedDatasetSlugs": [],
+      "roadmapNodeId": "02-ethics"
+    },
+    {
+      "id": "03-defining-data",
+      "lessonNumber": 3,
+      "sectionId": "1-Introduction",
+      "sectionTitle": "Introduction to Data Science",
+      "title": "Defining Data",
+      "weekRange": "Minggu 2",
+      "estimatedMinutes": 8,
+      "markdownPath": "content/ms-dsfb/lessons/03-defining-data.md",
+      "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/1-Introduction/03-defining-data/README.md",
+      "youtubeIds": [],
+      "preQuizId": "ms-dsfb-quiz-4",
+      "postQuizId": "ms-dsfb-quiz-5",
+      "linkedNotebookIds": [],
+      "linkedDatasetSlugs": [],
+      "roadmapNodeId": "03-defining-data"
+    },
+    {
+      "id": "04-stats-and-probability",
+      "lessonNumber": 4,
+      "sectionId": "1-Introduction",
+      "sectionTitle": "Introduction to Data Science",
+      "title": "A Brief Introduction to Statistics and Probability",
+      "weekRange": "Minggu 2",
+      "estimatedMinutes": 19,
+      "markdownPath": "content/ms-dsfb/lessons/04-stats-and-probability.md",
+      "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/1-Introduction/04-stats-and-probability/README.md",
+      "youtubeIds": [
+        "Z5Zy85g4Yjw"
+      ],
+      "preQuizId": "ms-dsfb-quiz-6",
+      "postQuizId": "ms-dsfb-quiz-7",
+      "linkedNotebookIds": [
+        "ms-dsfb-1-introduction-04-stats-and-probability-assignment",
+        "ms-dsfb-1-introduction-04-stats-and-probability-notebook",
+        "ms-dsfb-1-introduction-04-stats-and-probability-solution-assignment"
+      ],
+      "linkedDatasetSlugs": [
+        "ms-dsfb-diabetes",
+        "ms-dsfb-socr-mlb"
+      ],
+      "roadmapNodeId": "04-stats-and-probability"
+    },
+    {
+      "id": "05-relational-databases",
+      "lessonNumber": 5,
+      "sectionId": "2-Working-With-Data",
+      "sectionTitle": "Working with Data",
+      "title": "Working with Data: Relational Databases",
+      "weekRange": "Minggu 3",
+      "estimatedMinutes": 11,
+      "markdownPath": "content/ms-dsfb/lessons/05-relational-databases.md",
+      "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/2-Working-With-Data/05-relational-databases/README.md",
+      "youtubeIds": [],
+      "preQuizId": "ms-dsfb-quiz-8",
+      "postQuizId": "ms-dsfb-quiz-9",
+      "linkedNotebookIds": [],
+      "linkedDatasetSlugs": [],
+      "roadmapNodeId": "05-relational-databases"
+    },
+    {
+      "id": "06-non-relational",
+      "lessonNumber": 6,
+      "sectionId": "2-Working-With-Data",
+      "sectionTitle": "Working with Data",
+      "title": "Working with Data: Non-Relational Data",
+      "weekRange": "Minggu 3",
+      "estimatedMinutes": 13,
+      "markdownPath": "content/ms-dsfb/lessons/06-non-relational.md",
+      "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/2-Working-With-Data/06-non-relational/README.md",
+      "youtubeIds": [],
+      "preQuizId": "ms-dsfb-quiz-10",
+      "postQuizId": "ms-dsfb-quiz-11",
+      "linkedNotebookIds": [],
+      "linkedDatasetSlugs": [],
+      "roadmapNodeId": "06-non-relational"
+    },
+    {
+      "id": "07-python",
+      "lessonNumber": 7,
+      "sectionId": "2-Working-With-Data",
+      "sectionTitle": "Working with Data",
+      "title": "Working with Data: Python and the Pandas Library",
+      "weekRange": "Minggu 4",
+      "estimatedMinutes": 17,
+      "markdownPath": "content/ms-dsfb/lessons/07-python.md",
+      "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/2-Working-With-Data/07-python/README.md",
+      "youtubeIds": [
+        "dZjWOGbsN4Y"
+      ],
+      "preQuizId": "ms-dsfb-quiz-12",
+      "postQuizId": "ms-dsfb-quiz-13",
+      "linkedNotebookIds": [
+        "ms-dsfb-2-working-with-data-07-python-r-notebook",
+        "ms-dsfb-2-working-with-data-07-python-notebook-covidspread",
+        "ms-dsfb-2-working-with-data-07-python-notebook-papers",
+        "ms-dsfb-2-working-with-data-07-python-notebook"
+      ],
+      "linkedDatasetSlugs": [],
+      "roadmapNodeId": "07-python"
+    },
+    {
+      "id": "08-data-preparation",
+      "lessonNumber": 8,
+      "sectionId": "2-Working-With-Data",
+      "sectionTitle": "Working with Data",
+      "title": "Working with Data: Data Preparation",
+      "weekRange": "Minggu 4",
+      "estimatedMinutes": 13,
+      "markdownPath": "content/ms-dsfb/lessons/08-data-preparation.md",
+      "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/2-Working-With-Data/08-data-preparation/README.md",
+      "youtubeIds": [],
+      "preQuizId": "ms-dsfb-quiz-14",
+      "postQuizId": "ms-dsfb-quiz-15",
+      "linkedNotebookIds": [
+        "ms-dsfb-2-working-with-data-08-data-preparation-assignment",
+        "ms-dsfb-2-working-with-data-08-data-preparation-notebook"
+      ],
+      "linkedDatasetSlugs": [],
+      "roadmapNodeId": "08-data-preparation"
+    },
+    {
+      "id": "09-visualization-quantities",
+      "lessonNumber": 9,
+      "sectionId": "3-Data-Visualization",
+      "sectionTitle": "Data Visualization",
+      "title": "Visualizing Quantities",
+      "weekRange": "Minggu 5",
+      "estimatedMinutes": 8,
+      "markdownPath": "content/ms-dsfb/lessons/09-visualization-quantities.md",
+      "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/3-Data-Visualization/09-visualization-quantities/README.md",
+      "youtubeIds": [],
+      "preQuizId": "ms-dsfb-quiz-16",
+      "postQuizId": "ms-dsfb-quiz-17",
+      "linkedNotebookIds": [
+        "ms-dsfb-3-data-visualization-09-visualization-quantities-notebook",
+        "ms-dsfb-3-data-visualization-09-visualization-quantities-solution-notebook"
+      ],
+      "linkedDatasetSlugs": [
+        "ms-dsfb-birds"
+      ],
+      "roadmapNodeId": "09-visualization-quantities"
+    },
+    {
+      "id": "10-visualization-distributions",
+      "lessonNumber": 10,
+      "sectionId": "3-Data-Visualization",
+      "sectionTitle": "Data Visualization",
+      "title": "Visualizing Distributions",
+      "weekRange": "Minggu 5",
+      "estimatedMinutes": 8,
+      "markdownPath": "content/ms-dsfb/lessons/10-visualization-distributions.md",
+      "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/3-Data-Visualization/10-visualization-distributions/README.md",
+      "youtubeIds": [],
+      "preQuizId": "ms-dsfb-quiz-18",
+      "postQuizId": "ms-dsfb-quiz-19",
+      "linkedNotebookIds": [
+        "ms-dsfb-3-data-visualization-10-visualization-distributions-notebook",
+        "ms-dsfb-3-data-visualization-10-visualization-distributions-solution-notebook"
+      ],
+      "linkedDatasetSlugs": [
+        "ms-dsfb-birds"
+      ],
+      "roadmapNodeId": "10-visualization-distributions"
+    },
+    {
+      "id": "11-visualization-proportions",
+      "lessonNumber": 11,
+      "sectionId": "3-Data-Visualization",
+      "sectionTitle": "Data Visualization",
+      "title": "Visualizing Proportions",
+      "weekRange": "Minggu 6",
+      "estimatedMinutes": 7,
+      "markdownPath": "content/ms-dsfb/lessons/11-visualization-proportions.md",
+      "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/3-Data-Visualization/11-visualization-proportions/README.md",
+      "youtubeIds": [],
+      "preQuizId": "ms-dsfb-quiz-20",
+      "postQuizId": "ms-dsfb-quiz-21",
+      "linkedNotebookIds": [
+        "ms-dsfb-3-data-visualization-11-visualization-proportions-notebook",
+        "ms-dsfb-3-data-visualization-11-visualization-proportions-solution-notebook"
+      ],
+      "linkedDatasetSlugs": [
+        "ms-dsfb-mushrooms"
+      ],
+      "roadmapNodeId": "11-visualization-proportions"
+    },
+    {
+      "id": "12-visualization-relationships",
+      "lessonNumber": 12,
+      "sectionId": "3-Data-Visualization",
+      "sectionTitle": "Data Visualization",
+      "title": "Visualizing Relationships: All About Honey 🍯",
+      "weekRange": "Minggu 6",
+      "estimatedMinutes": 9,
+      "markdownPath": "content/ms-dsfb/lessons/12-visualization-relationships.md",
+      "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/3-Data-Visualization/12-visualization-relationships/README.md",
+      "youtubeIds": [],
+      "preQuizId": "ms-dsfb-quiz-22",
+      "postQuizId": "ms-dsfb-quiz-23",
+      "linkedNotebookIds": [
+        "ms-dsfb-3-data-visualization-12-visualization-relationships-notebook",
+        "ms-dsfb-3-data-visualization-12-visualization-relationships-solution-notebook"
+      ],
+      "linkedDatasetSlugs": [
+        "ms-dsfb-honey"
+      ],
+      "roadmapNodeId": "12-visualization-relationships"
+    },
+    {
+      "id": "13-meaningful-visualizations",
+      "lessonNumber": 13,
+      "sectionId": "3-Data-Visualization",
+      "sectionTitle": "Data Visualization",
+      "title": "Making Meaningful Visualizations",
+      "weekRange": "Minggu 7",
+      "estimatedMinutes": 9,
+      "markdownPath": "content/ms-dsfb/lessons/13-meaningful-visualizations.md",
+      "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/3-Data-Visualization/13-meaningful-visualizations/README.md",
+      "youtubeIds": [
+        "oX74Nge8Wkw"
+      ],
+      "preQuizId": "ms-dsfb-quiz-24",
+      "postQuizId": "ms-dsfb-quiz-25",
+      "linkedNotebookIds": [
+        "ms-dsfb-3-data-visualization-13-meaningful-visualizations-correlation-analysis"
+      ],
+      "linkedDatasetSlugs": [],
+      "roadmapNodeId": "13-meaningful-visualizations"
+    },
+    {
+      "id": "14-introduction",
+      "lessonNumber": 14,
+      "sectionId": "4-Data-Science-Lifecycle",
+      "sectionTitle": "Data Science Lifecycle",
+      "title": "Introduction to the Data Science Lifecycle",
+      "weekRange": "Minggu 7",
+      "estimatedMinutes": 8,
+      "markdownPath": "content/ms-dsfb/lessons/14-introduction.md",
+      "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/4-Data-Science-Lifecycle/14-Introduction/README.md",
+      "youtubeIds": [],
+      "preQuizId": "ms-dsfb-quiz-26",
+      "postQuizId": "ms-dsfb-quiz-27",
+      "linkedNotebookIds": [
+        "ms-dsfb-4-data-science-lifecycle-14-introduction-notebook"
+      ],
+      "linkedDatasetSlugs": [],
+      "roadmapNodeId": "14-introduction"
+    },
+    {
+      "id": "15-analyzing",
+      "lessonNumber": 15,
+      "sectionId": "4-Data-Science-Lifecycle",
+      "sectionTitle": "Data Science Lifecycle",
+      "title": "The Data Science Lifecycle: Analyzing",
+      "weekRange": "Minggu 8",
+      "estimatedMinutes": 6,
+      "markdownPath": "content/ms-dsfb/lessons/15-analyzing.md",
+      "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/4-Data-Science-Lifecycle/15-analyzing/README.md",
+      "youtubeIds": [],
+      "preQuizId": "ms-dsfb-quiz-28",
+      "postQuizId": "ms-dsfb-quiz-29",
+      "linkedNotebookIds": [
+        "ms-dsfb-4-data-science-lifecycle-15-analyzing-assignment",
+        "ms-dsfb-4-data-science-lifecycle-15-analyzing-notebook"
+      ],
+      "linkedDatasetSlugs": [
+        "ms-dsfb-emails"
+      ],
+      "roadmapNodeId": "15-analyzing"
+    },
+    {
+      "id": "16-communication",
+      "lessonNumber": 16,
+      "sectionId": "4-Data-Science-Lifecycle",
+      "sectionTitle": "Data Science Lifecycle",
+      "title": "The Data Science Lifecycle: Communication",
+      "weekRange": "Minggu 8",
+      "estimatedMinutes": 17,
+      "markdownPath": "content/ms-dsfb/lessons/16-communication.md",
+      "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/4-Data-Science-Lifecycle/16-communication/README.md",
+      "youtubeIds": [],
+      "preQuizId": "ms-dsfb-quiz-30",
+      "postQuizId": "ms-dsfb-quiz-31",
+      "linkedNotebookIds": [],
+      "linkedDatasetSlugs": [],
+      "roadmapNodeId": "16-communication"
+    },
+    {
+      "id": "17-introduction",
+      "lessonNumber": 17,
+      "sectionId": "5-Data-Science-In-Cloud",
+      "sectionTitle": "Data Science in the Cloud",
+      "title": "Introduction to Data Science in the Cloud",
+      "weekRange": "Minggu 9",
+      "estimatedMinutes": 7,
+      "markdownPath": "content/ms-dsfb/lessons/17-introduction.md",
+      "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/5-Data-Science-In-Cloud/17-Introduction/README.md",
+      "youtubeIds": [],
+      "preQuizId": "ms-dsfb-quiz-32",
+      "postQuizId": "ms-dsfb-quiz-33",
+      "linkedNotebookIds": [],
+      "linkedDatasetSlugs": [],
+      "roadmapNodeId": "17-introduction"
+    },
+    {
+      "id": "18-low-code",
+      "lessonNumber": 18,
+      "sectionId": "5-Data-Science-In-Cloud",
+      "sectionTitle": "Data Science in the Cloud",
+      "title": "Data Science in the Cloud: the Low-Code/No-Code way",
+      "weekRange": "Minggu 9",
+      "estimatedMinutes": 17,
+      "markdownPath": "content/ms-dsfb/lessons/18-low-code.md",
+      "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/5-Data-Science-In-Cloud/18-Low-Code/README.md",
+      "youtubeIds": [],
+      "preQuizId": "ms-dsfb-quiz-34",
+      "postQuizId": "ms-dsfb-quiz-35",
+      "linkedNotebookIds": [],
+      "linkedDatasetSlugs": [],
+      "roadmapNodeId": "18-low-code"
+    },
+    {
+      "id": "19-azure",
+      "lessonNumber": 19,
+      "sectionId": "5-Data-Science-In-Cloud",
+      "sectionTitle": "Data Science in the Cloud",
+      "title": "Data Science in the Cloud: Azure Machine Learning SDK v2",
+      "weekRange": "Minggu 10",
+      "estimatedMinutes": 16,
+      "markdownPath": "content/ms-dsfb/lessons/19-azure.md",
+      "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/5-Data-Science-In-Cloud/19-Azure/README.md",
+      "youtubeIds": [],
+      "preQuizId": "ms-dsfb-quiz-36",
+      "postQuizId": "ms-dsfb-quiz-37",
+      "linkedNotebookIds": [
+        "ms-dsfb-5-data-science-in-cloud-19-azure-notebook",
+        "ms-dsfb-5-data-science-in-cloud-19-azure-solution-notebook"
+      ],
+      "linkedDatasetSlugs": [],
+      "roadmapNodeId": "19-azure"
+    },
+    {
+      "id": "20-real-world-examples",
+      "lessonNumber": 20,
+      "sectionId": "6-Data-Science-In-Wild",
+      "sectionTitle": "Data Science in the Wild",
+      "title": "Data Science in the Real World",
+      "weekRange": "Minggu 10",
+      "estimatedMinutes": 13,
+      "markdownPath": "content/ms-dsfb/lessons/20-real-world-examples.md",
+      "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/6-Data-Science-In-Wild/20-Real-World-Examples/README.md",
+      "youtubeIds": [],
+      "preQuizId": "ms-dsfb-quiz-38",
+      "postQuizId": "ms-dsfb-quiz-39",
+      "linkedNotebookIds": [],
+      "linkedDatasetSlugs": [],
+      "roadmapNodeId": "20-real-world-examples"
+    }
+  ],
+  "examplesCount": 5,
+  "quizzesCount": 40,
+  "notebooksCount": 25,
+  "datasetsCount": 12
+}

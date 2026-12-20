@@ -1,0 +1,524 @@
+[
+  {
+    "id": "ms-dsfb-1-introduction-01-defining-data-science-notebook",
+    "title": "Challenge: Analyzing Text about Data Science",
+    "repoPath": "1-Introduction/01-defining-data-science/notebook.ipynb",
+    "lessonSlug": "01-defining-data-science",
+    "sectionId": "1-Introduction",
+    "sectionTitle": "Introduction to Data Science",
+    "isSolution": false,
+    "isAssignment": false,
+    "language": "python",
+    "cellCount": 25,
+    "codeCellCount": 11,
+    "detectedLibraries": [
+      "bs4",
+      "matplotlib",
+      "nlp_rake",
+      "requests",
+      "wordcloud"
+    ],
+    "datasets": [],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/1-Introduction/01-defining-data-science/notebook.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-1-introduction-01-defining-data-science-notebook.json"
+  },
+  {
+    "id": "ms-dsfb-1-introduction-01-defining-data-science-solution-notebook",
+    "title": "Challenge: Analyzing Text about Data Science (Solution)",
+    "repoPath": "1-Introduction/01-defining-data-science/solution/notebook.ipynb",
+    "lessonSlug": "01-defining-data-science",
+    "sectionId": "1-Introduction",
+    "sectionTitle": "Introduction to Data Science",
+    "isSolution": true,
+    "isAssignment": false,
+    "language": "python",
+    "cellCount": 23,
+    "codeCellCount": 11,
+    "detectedLibraries": [
+      "bs4",
+      "matplotlib",
+      "nlp_rake",
+      "requests",
+      "wordcloud"
+    ],
+    "datasets": [],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/1-Introduction/01-defining-data-science/solution/notebook.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-1-introduction-01-defining-data-science-solution-notebook.json"
+  },
+  {
+    "id": "ms-dsfb-1-introduction-04-stats-and-probability-assignment",
+    "title": "Introduction to Probability and Statistics",
+    "repoPath": "1-Introduction/04-stats-and-probability/assignment.ipynb",
+    "lessonSlug": "04-stats-and-probability",
+    "sectionId": "1-Introduction",
+    "sectionTitle": "Introduction to Data Science",
+    "isSolution": false,
+    "isAssignment": true,
+    "language": "python",
+    "cellCount": 12,
+    "codeCellCount": 4,
+    "detectedLibraries": [
+      "numpy",
+      "pandas"
+    ],
+    "datasets": [
+      "ms-dsfb-diabetes"
+    ],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/1-Introduction/04-stats-and-probability/assignment.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-1-introduction-04-stats-and-probability-assignment.json"
+  },
+  {
+    "id": "ms-dsfb-1-introduction-04-stats-and-probability-notebook",
+    "title": "Introduction to Probability and Statistics",
+    "repoPath": "1-Introduction/04-stats-and-probability/notebook.ipynb",
+    "lessonSlug": "04-stats-and-probability",
+    "sectionId": "1-Introduction",
+    "sectionTitle": "Introduction to Data Science",
+    "isSolution": false,
+    "isAssignment": false,
+    "language": "python",
+    "cellCount": 54,
+    "codeCellCount": 28,
+    "detectedLibraries": [
+      "matplotlib",
+      "numpy",
+      "pandas",
+      "scipy"
+    ],
+    "datasets": [
+      "ms-dsfb-socr-mlb"
+    ],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/1-Introduction/04-stats-and-probability/notebook.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-1-introduction-04-stats-and-probability-notebook.json"
+  },
+  {
+    "id": "ms-dsfb-1-introduction-04-stats-and-probability-solution-assignment",
+    "title": "Introduction to Probability and Statistics (Solution)",
+    "repoPath": "1-Introduction/04-stats-and-probability/solution/assignment.ipynb",
+    "lessonSlug": "04-stats-and-probability",
+    "sectionId": "1-Introduction",
+    "sectionTitle": "Introduction to Data Science",
+    "isSolution": true,
+    "isAssignment": true,
+    "language": "python",
+    "cellCount": 19,
+    "codeCellCount": 9,
+    "detectedLibraries": [
+      "matplotlib",
+      "numpy",
+      "pandas",
+      "scipy"
+    ],
+    "datasets": [
+      "ms-dsfb-diabetes"
+    ],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/1-Introduction/04-stats-and-probability/solution/assignment.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-1-introduction-04-stats-and-probability-solution-assignment.json"
+  },
+  {
+    "id": "ms-dsfb-2-working-with-data-07-python-r-notebook",
+    "title": "Pandas Usecase in R [R]",
+    "repoPath": "2-Working-With-Data/07-python/R/notebook.ipynb",
+    "lessonSlug": "07-python",
+    "sectionId": "2-Working-With-Data",
+    "sectionTitle": "Working with Data",
+    "isSolution": false,
+    "isAssignment": false,
+    "language": "r",
+    "cellCount": 49,
+    "codeCellCount": 33,
+    "detectedLibraries": [
+      "R"
+    ],
+    "datasets": [],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/2-Working-With-Data/07-python/R/notebook.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-2-working-with-data-07-python-r-notebook.json"
+  },
+  {
+    "id": "ms-dsfb-2-working-with-data-07-python-notebook-covidspread",
+    "title": "Exploring Historical COVID-19 Reports",
+    "repoPath": "2-Working-With-Data/07-python/notebook-covidspread.ipynb",
+    "lessonSlug": "07-python",
+    "sectionId": "2-Working-With-Data",
+    "sectionTitle": "Working with Data",
+    "isSolution": false,
+    "isAssignment": false,
+    "language": "python",
+    "cellCount": 43,
+    "codeCellCount": 22,
+    "detectedLibraries": [
+      "matplotlib",
+      "numpy",
+      "pandas"
+    ],
+    "datasets": [],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/2-Working-With-Data/07-python/notebook-covidspread.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-2-working-with-data-07-python-notebook-covidspread.json"
+  },
+  {
+    "id": "ms-dsfb-2-working-with-data-07-python-notebook-papers",
+    "title": "Analyzing Paper Abstracts",
+    "repoPath": "2-Working-With-Data/07-python/notebook-papers.ipynb",
+    "lessonSlug": "07-python",
+    "sectionId": "2-Working-With-Data",
+    "sectionTitle": "Working with Data",
+    "isSolution": false,
+    "isAssignment": false,
+    "language": "python",
+    "cellCount": 32,
+    "codeCellCount": 15,
+    "detectedLibraries": [
+      "matplotlib",
+      "numpy",
+      "pandas",
+      "plotly"
+    ],
+    "datasets": [],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/2-Working-With-Data/07-python/notebook-papers.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-2-working-with-data-07-python-notebook-papers.json"
+  },
+  {
+    "id": "ms-dsfb-2-working-with-data-07-python-notebook",
+    "title": "Basic Pandas Examples",
+    "repoPath": "2-Working-With-Data/07-python/notebook.ipynb",
+    "lessonSlug": "07-python",
+    "sectionId": "2-Working-With-Data",
+    "sectionTitle": "Working with Data",
+    "isSolution": false,
+    "isAssignment": false,
+    "language": "python",
+    "cellCount": 40,
+    "codeCellCount": 21,
+    "detectedLibraries": [
+      "matplotlib",
+      "numpy",
+      "pandas"
+    ],
+    "datasets": [],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/2-Working-With-Data/07-python/notebook.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-2-working-with-data-07-python-notebook.json"
+  },
+  {
+    "id": "ms-dsfb-2-working-with-data-08-data-preparation-assignment",
+    "title": "Assignment: Evaluating Data from a Form",
+    "repoPath": "2-Working-With-Data/08-data-preparation/assignment.ipynb",
+    "lessonSlug": "08-data-preparation",
+    "sectionId": "2-Working-With-Data",
+    "sectionTitle": "Working with Data",
+    "isSolution": false,
+    "isAssignment": true,
+    "language": "python",
+    "cellCount": 7,
+    "codeCellCount": 4,
+    "detectedLibraries": [
+      "matplotlib",
+      "pandas"
+    ],
+    "datasets": [],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/2-Working-With-Data/08-data-preparation/assignment.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-2-working-with-data-08-data-preparation-assignment.json"
+  },
+  {
+    "id": "ms-dsfb-2-working-with-data-08-data-preparation-notebook",
+    "title": "Data Preparation",
+    "repoPath": "2-Working-With-Data/08-data-preparation/notebook.ipynb",
+    "lessonSlug": "08-data-preparation",
+    "sectionId": "2-Working-With-Data",
+    "sectionTitle": "Working with Data",
+    "isSolution": false,
+    "isAssignment": false,
+    "language": "python",
+    "cellCount": 159,
+    "codeCellCount": 68,
+    "detectedLibraries": [
+      "numpy",
+      "pandas",
+      "rapidfuzz",
+      "scipy",
+      "sklearn"
+    ],
+    "datasets": [],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/2-Working-With-Data/08-data-preparation/notebook.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-2-working-with-data-08-data-preparation-notebook.json"
+  },
+  {
+    "id": "ms-dsfb-3-data-visualization-09-visualization-quantities-notebook",
+    "title": "Let's learn about birds",
+    "repoPath": "3-Data-Visualization/09-visualization-quantities/notebook.ipynb",
+    "lessonSlug": "09-visualization-quantities",
+    "sectionId": "3-Data-Visualization",
+    "sectionTitle": "Data Visualization",
+    "isSolution": false,
+    "isAssignment": false,
+    "language": "python",
+    "cellCount": 1,
+    "codeCellCount": 0,
+    "detectedLibraries": [],
+    "datasets": [],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/3-Data-Visualization/09-visualization-quantities/notebook.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-3-data-visualization-09-visualization-quantities-notebook.json"
+  },
+  {
+    "id": "ms-dsfb-3-data-visualization-09-visualization-quantities-solution-notebook",
+    "title": "Let's learn about birds (Solution)",
+    "repoPath": "3-Data-Visualization/09-visualization-quantities/solution/notebook.ipynb",
+    "lessonSlug": "09-visualization-quantities",
+    "sectionId": "3-Data-Visualization",
+    "sectionTitle": "Data Visualization",
+    "isSolution": true,
+    "isAssignment": false,
+    "language": "python",
+    "cellCount": 21,
+    "codeCellCount": 10,
+    "detectedLibraries": [
+      "matplotlib",
+      "pandas"
+    ],
+    "datasets": [
+      "ms-dsfb-birds"
+    ],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/3-Data-Visualization/09-visualization-quantities/solution/notebook.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-3-data-visualization-09-visualization-quantities-solution-notebook.json"
+  },
+  {
+    "id": "ms-dsfb-3-data-visualization-10-visualization-distributions-notebook",
+    "title": "Bird distributions",
+    "repoPath": "3-Data-Visualization/10-visualization-distributions/notebook.ipynb",
+    "lessonSlug": "10-visualization-distributions",
+    "sectionId": "3-Data-Visualization",
+    "sectionTitle": "Data Visualization",
+    "isSolution": false,
+    "isAssignment": false,
+    "language": "python",
+    "cellCount": 1,
+    "codeCellCount": 0,
+    "detectedLibraries": [],
+    "datasets": [],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/3-Data-Visualization/10-visualization-distributions/notebook.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-3-data-visualization-10-visualization-distributions-notebook.json"
+  },
+  {
+    "id": "ms-dsfb-3-data-visualization-10-visualization-distributions-solution-notebook",
+    "title": "Bird distributions (Solution)",
+    "repoPath": "3-Data-Visualization/10-visualization-distributions/solution/notebook.ipynb",
+    "lessonSlug": "10-visualization-distributions",
+    "sectionId": "3-Data-Visualization",
+    "sectionTitle": "Data Visualization",
+    "isSolution": true,
+    "isAssignment": false,
+    "language": "python",
+    "cellCount": 21,
+    "codeCellCount": 10,
+    "detectedLibraries": [
+      "matplotlib",
+      "numpy",
+      "pandas",
+      "seaborn"
+    ],
+    "datasets": [
+      "ms-dsfb-birds"
+    ],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/3-Data-Visualization/10-visualization-distributions/solution/notebook.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-3-data-visualization-10-visualization-distributions-solution-notebook.json"
+  },
+  {
+    "id": "ms-dsfb-3-data-visualization-11-visualization-proportions-notebook",
+    "title": "🍄 Mushroom Proportions",
+    "repoPath": "3-Data-Visualization/11-visualization-proportions/notebook.ipynb",
+    "lessonSlug": "11-visualization-proportions",
+    "sectionId": "3-Data-Visualization",
+    "sectionTitle": "Data Visualization",
+    "isSolution": false,
+    "isAssignment": false,
+    "language": "python",
+    "cellCount": 1,
+    "codeCellCount": 0,
+    "detectedLibraries": [],
+    "datasets": [],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/3-Data-Visualization/11-visualization-proportions/notebook.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-3-data-visualization-11-visualization-proportions-notebook.json"
+  },
+  {
+    "id": "ms-dsfb-3-data-visualization-11-visualization-proportions-solution-notebook",
+    "title": "🍄 Mushroom Proportions (Solution)",
+    "repoPath": "3-Data-Visualization/11-visualization-proportions/solution/notebook.ipynb",
+    "lessonSlug": "11-visualization-proportions",
+    "sectionId": "3-Data-Visualization",
+    "sectionTitle": "Data Visualization",
+    "isSolution": true,
+    "isAssignment": false,
+    "language": "python",
+    "cellCount": 15,
+    "codeCellCount": 10,
+    "detectedLibraries": [
+      "matplotlib",
+      "numpy",
+      "pandas",
+      "pywaffle"
+    ],
+    "datasets": [
+      "ms-dsfb-mushrooms"
+    ],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/3-Data-Visualization/11-visualization-proportions/solution/notebook.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-3-data-visualization-11-visualization-proportions-solution-notebook.json"
+  },
+  {
+    "id": "ms-dsfb-3-data-visualization-12-visualization-relationships-notebook",
+    "title": "Visualizing Honey Production 🍯 🐝",
+    "repoPath": "3-Data-Visualization/12-visualization-relationships/notebook.ipynb",
+    "lessonSlug": "12-visualization-relationships",
+    "sectionId": "3-Data-Visualization",
+    "sectionTitle": "Data Visualization",
+    "isSolution": false,
+    "isAssignment": false,
+    "language": "python",
+    "cellCount": 1,
+    "codeCellCount": 0,
+    "detectedLibraries": [],
+    "datasets": [],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/3-Data-Visualization/12-visualization-relationships/notebook.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-3-data-visualization-12-visualization-relationships-notebook.json"
+  },
+  {
+    "id": "ms-dsfb-3-data-visualization-12-visualization-relationships-solution-notebook",
+    "title": "Visualizing Honey Production 🍯 🐝 (Solution)",
+    "repoPath": "3-Data-Visualization/12-visualization-relationships/solution/notebook.ipynb",
+    "lessonSlug": "12-visualization-relationships",
+    "sectionId": "3-Data-Visualization",
+    "sectionTitle": "Data Visualization",
+    "isSolution": true,
+    "isAssignment": false,
+    "language": "python",
+    "cellCount": 15,
+    "codeCellCount": 8,
+    "detectedLibraries": [
+      "matplotlib",
+      "pandas",
+      "seaborn"
+    ],
+    "datasets": [
+      "ms-dsfb-honey"
+    ],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/3-Data-Visualization/12-visualization-relationships/solution/notebook.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-3-data-visualization-12-visualization-relationships-solution-notebook.json"
+  },
+  {
+    "id": "ms-dsfb-3-data-visualization-13-meaningful-visualizations-correlation-analysis",
+    "title": "🔍 Pearson Correlation Analysis",
+    "repoPath": "3-Data-Visualization/13-meaningful-visualizations/correlation-analysis.ipynb",
+    "lessonSlug": "13-meaningful-visualizations",
+    "sectionId": "3-Data-Visualization",
+    "sectionTitle": "Data Visualization",
+    "isSolution": false,
+    "isAssignment": false,
+    "language": "python",
+    "cellCount": 2,
+    "codeCellCount": 1,
+    "detectedLibraries": [
+      "matplotlib",
+      "pandas",
+      "seaborn"
+    ],
+    "datasets": [],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/3-Data-Visualization/13-meaningful-visualizations/correlation-analysis.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-3-data-visualization-13-meaningful-visualizations-correlation-analysis.json"
+  },
+  {
+    "id": "ms-dsfb-4-data-science-lifecycle-14-introduction-notebook",
+    "title": "NYC Taxi data in Winter and Summer",
+    "repoPath": "4-Data-Science-Lifecycle/14-Introduction/notebook.ipynb",
+    "lessonSlug": "14-introduction",
+    "sectionId": "4-Data-Science-Lifecycle",
+    "sectionTitle": "Data Science Lifecycle",
+    "isSolution": false,
+    "isAssignment": false,
+    "language": "python",
+    "cellCount": 3,
+    "codeCellCount": 2,
+    "detectedLibraries": [
+      "pandas"
+    ],
+    "datasets": [],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/4-Data-Science-Lifecycle/14-Introduction/notebook.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-4-data-science-lifecycle-14-introduction-notebook.json"
+  },
+  {
+    "id": "ms-dsfb-4-data-science-lifecycle-15-analyzing-assignment",
+    "title": "NYC Taxi data in Winter and Summer",
+    "repoPath": "4-Data-Science-Lifecycle/15-analyzing/assignment.ipynb",
+    "lessonSlug": "15-analyzing",
+    "sectionId": "4-Data-Science-Lifecycle",
+    "sectionTitle": "Data Science Lifecycle",
+    "isSolution": false,
+    "isAssignment": true,
+    "language": "python",
+    "cellCount": 5,
+    "codeCellCount": 3,
+    "detectedLibraries": [
+      "pandas"
+    ],
+    "datasets": [],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/4-Data-Science-Lifecycle/15-analyzing/assignment.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-4-data-science-lifecycle-15-analyzing-assignment.json"
+  },
+  {
+    "id": "ms-dsfb-4-data-science-lifecycle-15-analyzing-notebook",
+    "title": "Analyzing Data",
+    "repoPath": "4-Data-Science-Lifecycle/15-analyzing/notebook.ipynb",
+    "lessonSlug": "15-analyzing",
+    "sectionId": "4-Data-Science-Lifecycle",
+    "sectionTitle": "Data Science Lifecycle",
+    "isSolution": false,
+    "isAssignment": false,
+    "language": "python",
+    "cellCount": 5,
+    "codeCellCount": 4,
+    "detectedLibraries": [
+      "pandas"
+    ],
+    "datasets": [
+      "ms-dsfb-emails"
+    ],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/4-Data-Science-Lifecycle/15-analyzing/notebook.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-4-data-science-lifecycle-15-analyzing-notebook.json"
+  },
+  {
+    "id": "ms-dsfb-5-data-science-in-cloud-19-azure-notebook",
+    "title": "Azure Machine Learning SDK v2: start safely offline",
+    "repoPath": "5-Data-Science-In-Cloud/19-Azure/notebook.ipynb",
+    "lessonSlug": "19-azure",
+    "sectionId": "5-Data-Science-In-Cloud",
+    "sectionTitle": "Data Science in the Cloud",
+    "isSolution": false,
+    "isAssignment": false,
+    "language": "python",
+    "cellCount": 9,
+    "codeCellCount": 4,
+    "detectedLibraries": [
+      "cloud_workflow"
+    ],
+    "datasets": [],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/5-Data-Science-In-Cloud/19-Azure/notebook.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-5-data-science-in-cloud-19-azure-notebook.json"
+  },
+  {
+    "id": "ms-dsfb-5-data-science-in-cloud-19-azure-solution-notebook",
+    "title": "Reference: a bounded Azure ML SDK v2 AutoML experiment (Solution)",
+    "repoPath": "5-Data-Science-In-Cloud/19-Azure/solution/notebook.ipynb",
+    "lessonSlug": "19-azure",
+    "sectionId": "5-Data-Science-In-Cloud",
+    "sectionTitle": "Data Science in the Cloud",
+    "isSolution": true,
+    "isAssignment": false,
+    "language": "python",
+    "cellCount": 15,
+    "codeCellCount": 7,
+    "detectedLibraries": [
+      "cloud_workflow",
+      "reference_workflow"
+    ],
+    "datasets": [],
+    "githubUrl": "https://github.com/microsoft/Data-Science-For-Beginners/blob/main/5-Data-Science-In-Cloud/19-Azure/solution/notebook.ipynb",
+    "jsonPath": "content/ms-dsfb/notebooks/ms-dsfb-5-data-science-in-cloud-19-azure-solution-notebook.json"
+  }
+]

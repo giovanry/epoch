@@ -127,6 +127,17 @@ export const userProgress = pgTable("user_progress", {
       >
     >()
     .default({}),
+  msDsfbProgress: jsonb("ms_dsfb_progress")
+    .$type<{
+      completedLessons: string[];
+      quizScores: Record<string, { score: number; total: number; completedAt: string }>;
+      roadmapStates: Record<string, "todo" | "in_progress" | "done">;
+    }>()
+    .default({
+      completedLessons: [],
+      quizScores: {},
+      roadmapStates: {},
+    }),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 

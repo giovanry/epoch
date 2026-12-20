@@ -76,6 +76,14 @@ export async function POST(request: Request) {
     body.arenaIoaiAttempts && typeof body.arenaIoaiAttempts === "object"
       ? (body.arenaIoaiAttempts as ArenaAttemptsMap)
       : {};
+  const incomingMsDsfb =
+    body.msDsfbProgress && typeof body.msDsfbProgress === "object"
+      ? (body.msDsfbProgress as {
+          completedLessons?: string[];
+          quizScores?: Record<string, { score: number; total: number; completedAt: string }>;
+          roadmapStates?: Record<string, RoadmapStatus>;
+        })
+      : {};
 
   const existingRows = await db
     .select()
@@ -166,6 +174,41 @@ export async function POST(request: Request) {
     }
   }
 
+  const curMsDsfb = current?.msDsfbProgress ?? {
+    completedLessons: [],
+    quizScores: {},
+    roadmapStates: {},
+  };
+  const mergedMsCompletedLessons = Array.from(
+    new Set([
+      ...(curMsDsfb.completedLessons ?? []),
+      ...(Array.isArray(incomingMsDsfb.completedLessons) ? incomingMsDsfb.completedLessons : []),
+    ])
+  );
+  const mergedMsQuizScores: Record<string, { score: number; total: number; completedAt: string }> = {
+    ...(curMsDsfb.quizScores ?? {}),
+  };
+  for (const [qid, qval] of Object.entries(incomingMsDsfb.quizScores ?? {})) {
+    const prev = mergedMsQuizScores[qid];
+    if (!prev || qval.score >= prev.score) {
+      mergedMsQuizScores[qid] = qval;
+    }
+  }
+  const mergedMsRoadmapStates: Record<string, RoadmapStatus> = {
+    ...(curMsDsfb.roadmapStates ?? {}),
+  };
+  for (const [nodeId, st] of Object.entries(incomingMsDsfb.roadmapStates ?? {})) {
+    mergedMsRoadmapStates[nodeId] = mergeStatus(mergedMsRoadmapStates[nodeId], st);
+  }
+  for (const slug of mergedMsCompletedLessons) {
+    mergedMsRoadmapStates[slug] = "done";
+  }
+  const mergedMsDsfb = {
+    completedLessons: mergedMsCompletedLessons,
+    quizScores: mergedMsQuizScores,
+    roadmapStates: mergedMsRoadmapStates,
+  };
+
   const outCompletedModules: string[] = [];
   const outInProgressModules: string[] = [];
   const outCompletedNotebooks: string[] = [];
@@ -198,7 +241,9 @@ export async function POST(request: Request) {
     outCompletedNotebooks.length * 25 +
     syllabusChecks * 15 +
     ioaiSolvedCount * 60 +
-    mergedWatched.length * 10;
+    mergedWatched.length * 10 +
+    mergedMsDsfb.completedLessons.length * 35 +
+    Object.keys(mergedMsDsfb.quizScores).length * 15;
   const mergedXp = Math.max(current?.totalXp ?? 0, computedXp);
   const nextLevel = Math.max(1, Math.floor(mergedXp / 250) + 1);
   const todayStr = new Date().toISOString().slice(0, 10);
@@ -218,6 +263,7 @@ export async function POST(request: Request) {
       syllabus2027Progress: mergedSyllabus,
       infermlWatchedIds: mergedWatched,
       arenaIoaiAttempts: mergedAttempts,
+      msDsfbProgress: mergedMsDsfb,
       lastActiveDate: todayStr,
     });
   } else {
@@ -235,6 +281,7 @@ export async function POST(request: Request) {
         syllabus2027Progress: mergedSyllabus,
         infermlWatchedIds: mergedWatched,
         arenaIoaiAttempts: mergedAttempts,
+        msDsfbProgress: mergedMsDsfb,
         lastActiveDate: todayStr,
         updatedAt: new Date(),
       })
@@ -255,6 +302,7 @@ export async function POST(request: Request) {
     syllabus2027Progress: mergedSyllabus,
     infermlWatchedIds: mergedWatched,
     arenaIoaiAttempts: mergedAttempts,
+    msDsfbProgress: mergedMsDsfb,
     syncedAt: new Date().toISOString(),
   });
 }

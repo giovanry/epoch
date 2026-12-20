@@ -1,6 +1,7 @@
 "use client";
 
 import React, { Suspense } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useTranslation } from "@/lib/i18n";
 import { useEpochStore } from "@/store/useEpochStore";
@@ -25,11 +26,28 @@ function RoadmapInner() {
           <p className="text-[15px] text-ink-secondary">{dict.roadmap.lead}</p>
         </div>
 
-        <div>
-          <p className="epoch-meta-tag text-ink-muted">{dict.roadmap.epochProgress}</p>
-          <p className="font-serif-num text-[32px] text-ink">
-            {completedCount} / {EPOCH_MODULES.length}
-          </p>
+        <div className="flex flex-col items-start gap-3 sm:items-end">
+          <nav aria-label="Pilih Track Roadmap" className="flex flex-wrap gap-1.5 rounded-[12px] border border-subtle bg-surface p-1">
+            <Link
+              href="/roadmap"
+              className="rounded-[8px] px-3 py-1.5 text-[12px] font-medium no-underline"
+              style={{ backgroundColor: "rgba(192, 81, 47, 0.08)", color: "#C0512F" }}
+            >
+              Epoch Core
+            </Link>
+            <Link href="/ioai/silabus" className="rounded-[8px] px-3 py-1.5 text-[12px] text-ink-secondary no-underline hover:text-ink">
+              IOAI 2027
+            </Link>
+            <Link href="/ms-dsfb/roadmap" className="rounded-[8px] px-3 py-1.5 text-[12px] text-ink-secondary no-underline hover:text-ink">
+              Microsoft DS for Beginners
+            </Link>
+          </nav>
+          <div className="sm:text-right">
+            <p className="epoch-meta-tag text-ink-muted">{dict.roadmap.epochProgress}</p>
+            <p className="font-serif-num text-[32px] text-ink">
+              {completedCount} / {EPOCH_MODULES.length}
+            </p>
+          </div>
         </div>
       </header>
 

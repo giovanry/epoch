@@ -1,0 +1,11 @@
+Data-Science-For-Beginners/
+translations/
+translated_images/
+materials/
+scripts/ingest/_cache/
+.git/
+__pycache__/
+venv/
+.venv/
+*.pdf
+*.mp4
