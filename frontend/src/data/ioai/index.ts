@@ -1,13 +1,24 @@
-import rawModules from "./modules-data.json";
+import rawModules from "./chapters-data.json";
 import rawChunks from "./module-chunks.json";
 import rawNumpy100 from "./numpy-100.json";
 import rawInferml from "./inferml-videos.json";
 import rawResources from "./resources-summary.json";
 import type { CurriculumVideo } from "@/types/content";
 
-export interface IoaiModuleSection {
+export interface IoaiChapterHeading {
+  level: 2 | 3;
   slug: string;
   title: string;
+}
+
+export interface IoaiChapter {
+  slug: string;
+  chapterNumber: number;
+  title: string;
+  estimatedMinutes: number;
+  headings: IoaiChapterHeading[];
+  file: string;
+  contentMarkdown: string;
 }
 
 export interface IoaiOfficialModule {
@@ -16,18 +27,16 @@ export interface IoaiOfficialModule {
   title: string;
   stage: string;
   authors: string;
-  language: string;
-  estimatedMinutes: number;
-  pageCount: number;
+  edition: string;
+  description: string;
   sourcePdfUrl: string;
-  sections: IoaiModuleSection[];
-  targetCurriculumSlugs: string[];
-  contentMarkdown: string;
+  chapters: IoaiChapter[];
 }
 
 export interface IoaiModuleChunk {
   id: string;
   moduleId: string;
+  chapterSlug: string;
   moduleTitle: string;
   sectionSlug: string;
   heading: string;
@@ -69,6 +78,16 @@ export function getIoaiChunksForModule(slug: string, limit = 4): IoaiModuleChunk
 export function getInfermlVideosForModule(nodeKeys: string[], limit = 6): CurriculumVideo[] {
   const keys = new Set(nodeKeys);
   return INFERML_VIDEOS.filter((v) => v.topicTags.some((t) => keys.has(t))).slice(0, limit);
+}
+
+export function getAllIoaiChapterParams(): { moduleId: string; chapterSlug: string }[] {
+  const params: { moduleId: string; chapterSlug: string }[] = [];
+  for (const mod of IOAI_MODULES) {
+    for (const ch of mod.chapters) {
+      params.push({ moduleId: mod.moduleId, chapterSlug: ch.slug });
+    }
+  }
+  return params;
 }
 
 /** Module slugs that belong to the official IOAI 2027 syllabus for Roadmap track filtering. */

@@ -195,8 +195,10 @@ export default function SettingsPage() {
             }}
             className="mt-2 w-full rounded-[12px] border border-subtle bg-surface px-4 py-3 font-mono text-[14px] text-ink"
           >
-            <option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile</option>
-            <option value="llama-3.1-8b-instant">llama-3.1-8b-instant</option>
+            <option value="llama-3.3-70b-versatile">Llama 3.3 70B (llama-3.3-70b-versatile)</option>
+            <option value="llama-3.1-8b-instant">Llama 3.1 8B (llama-3.1-8b-instant)</option>
+            <option value="openai/gpt-oss-120b">GPT OSS 120B (openai/gpt-oss-120b)</option>
+            <option value="openai/gpt-oss-20b">GPT OSS 20B (openai/gpt-oss-20b)</option>
             <option value="local-fallback">{dict.settings.localFallbackOption}</option>
           </select>
         </div>

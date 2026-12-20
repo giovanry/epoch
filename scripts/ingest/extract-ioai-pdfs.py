@@ -1,5 +1,4 @@
 import json
-import os
 import re
 import shutil
 import tempfile
@@ -11,48 +10,39 @@ import requests
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT_DIR = ROOT / "frontend" / "src" / "data" / "ioai"
-MODULES_DIR = OUT_DIR / "modules"
+CONTENT_DIR = ROOT / "content" / "ioai"
+DATA_OUT_DIR = ROOT / "frontend" / "src" / "data" / "ioai"
 MATERI_URL = "https://ioai.toki.id/materi.html"
 
-MODULE_TARGETS = {
+MODULE_CONFIG = {
     1: {
         "stage": "Tahap 1",
-        "title": "Modul 1: Materi Dasar (Matematika, Statistika & Python/NumPy)",
+        "title": "Modul 1: Materi Dasar Artificial Intelligence",
+        "description": "Pengenalan Machine Learning, fondasi matematika (aljabar linear dan kalkulus), statistika & peluang, serta pengantar Python dan NumPy.",
         "targets": [
-            "linear-algebra-matrices",
-            "multivariate-calculus-gradients",
-            "probability-bayes-theorem",
             "python-memory-vectors",
+            "linear-algebra-matrices",
+            "probability-bayes-theorem",
             "numpy-broadcasting",
         ],
-        "roadmapNodes": [
-            "math-linalg",
-            "math-calculus",
-            "math-prob",
-            "python-core",
-            "data-numpy",
-        ],
+        "roadmapNodes": ["python-core", "math-linalg", "math-prob", "data-numpy"],
     },
     2: {
         "stage": "Tahap 2",
-        "title": "Modul 2: Pengenalan Machine Learning (ML)",
+        "title": "Modul 2: Pengenalan Machine Learning",
+        "description": "Alur data science, praproses data, klasifikasi, regresi, clustering, metode pelatihan, dan studi kasus pemodelan klasik.",
         "targets": [
             "pandas-data-cleaning",
             "classical-ml-linear-logistic",
             "trees-ensembles-clustering",
             "classification-metrics-precision",
         ],
-        "roadmapNodes": [
-            "data-fe",
-            "ml-classical",
-            "ml-supervised",
-            "ml-evaluation",
-        ],
+        "roadmapNodes": ["data-fe", "ml-classical", "ml-supervised", "ml-evaluation"],
     },
     3: {
         "stage": "Tahap 3",
         "title": "Modul 3: Pengenalan Deep Learning",
+        "description": "Perceptron, fungsi aktivasi, MLP dan backpropagation, perkembangan deep learning modern, arsitektur dasar, dan studi kasus.",
         "targets": [
             "perceptron-non-linear-activations",
             "neural-networks-backprop",
@@ -63,7 +53,8 @@ MODULE_TARGETS = {
     },
     4: {
         "stage": "Tahap 3",
-        "title": "Modul 4: Pengenalan Computer Vision (CV)",
+        "title": "Modul 4: Pengenalan Computer Vision",
+        "description": "Pengolahan citra digital, klasifikasi citra, deteksi objek, segmentasi citra, dan topik lanjut computer vision.",
         "targets": [
             "digital-image-conv2d",
             "cnn-resnet-architectures",
@@ -74,6 +65,7 @@ MODULE_TARGETS = {
     5: {
         "stage": "Tahap 3-4",
         "title": "Modul 5: Pengenalan Pengolahan Bahasa Alami (NLP)",
+        "description": "Representasi teks dan prapemrosesan, klasifikasi teks, word embedding, RNN/LSTM, hingga arsitektur Transformer modern.",
         "targets": [
             "text-tfidf-word-embeddings",
             "rnn-lstm-sequences",
@@ -83,278 +75,391 @@ MODULE_TARGETS = {
     },
 }
 
-MATH_REPLACEMENTS = [
-    ("\u2211", r"\sum "),
-    ("\u220f", r"\prod "),
-    ("\u222b", r"\int "),
-    ("\u2207", r"\nabla "),
-    ("\u2202", r"\partial "),
-    ("\u221e", r"\infty"),
-    ("\u2264", r"\le "),
-    ("\u2265", r"\ge "),
-    ("\u2260", r"\ne "),
-    ("\u2248", r"\approx "),
-    ("\u2208", r"\in "),
-    ("\u2209", r"\notin "),
-    ("\u211d", r"\mathbb{R}"),
-    ("\u2115", r"\mathbb{N}"),
-    ("\u03b1", r"\alpha"),
-    ("\u03b2", r"\beta"),
-    ("\u03b3", r"\gamma"),
-    ("\u03b4", r"\delta"),
-    ("\u03b5", r"\epsilon"),
-    ("\u03b7", r"\eta"),
-    ("\u03b8", r"\theta"),
-    ("\u03bb", r"\lambda"),
-    ("\u03bc", r"\mu"),
-    ("\u03c3", r"\sigma"),
-    ("\u03c0", r"\pi"),
-    ("\u03c4", r"\tau"),
-    ("\u2192", r"\to "),
-    ("\u21d2", r"\Rightarrow "),
-    ("\u00d7", r"\times "),
-    ("\u00b7", r"\cdot "),
-    ("\u221a", r"\sqrt{}"),
-    ("\u2032", "'"),
-    ("\u00b5", r"\mu "),
-    ("\u00af", ""),
-]
+UNICODE_TO_ASCII_MATH = {
+    "\u2211": r"\sum ",
+    "\u220f": r"\prod ",
+    "\u222b": r"\int ",
+    "\u2207": r"\nabla ",
+    "\u2202": r"\partial ",
+    "\u221e": r"\infty",
+    "\u2264": r"\le ",
+    "\u2265": r"\ge ",
+    "\u2260": r"\ne ",
+    "\u2248": r"\approx ",
+    "\u2208": r"\in ",
+    "\u2209": r"\notin ",
+    "\u211d": r"\mathbb{R}",
+    "\u2115": r"\mathbb{N}",
+    "\u2124": r"\mathbb{Z}",
+    "\u03b1": r"\alpha",
+    "\u03b2": r"\beta",
+    "\u03b3": r"\gamma",
+    "\u03b4": r"\delta",
+    "\u03b5": r"\epsilon",
+    "\u03b7": r"\eta",
+    "\u03b8": r"\theta",
+    "\u03bb": r"\lambda",
+    "\u03bc": r"\mu",
+    "\u03c3": r"\sigma",
+    "\u03c0": r"\pi",
+    "\u03c4": r"\tau",
+    "\u03c6": r"\phi",
+    "\u03c9": r"\omega",
+    "\u2192": r"\to ",
+    "\u21d2": r"\Rightarrow ",
+    "\u00d7": r"\times ",
+    "\u00b7": r"\cdot ",
+    "\u221a": r"\sqrt{}",
+    "\u2032": "'",
+    "\u00b5": r"\mu",
+    "\u00af": "",
+    "\u2212": "-",
+    "\u2013": "-",
+    "\u2014": ", ",
+    "\u2018": "'",
+    "\u2019": "'",
+    "\u201c": '"',
+    "\u201d": '"',
+    "\u00a0": " ",
+    "\ufb01": "fi",
+    "\ufb02": "fl",
+    "\ufb00": "ff",
+    "\ufb03": "ffi",
+    "\ufb04": "ffl",
+    "\ufffd": "",
+}
 
-CODE_START_RE = re.compile(
+CODE_HINT_RE = re.compile(
     r"^\s*(import |from \w+ import |def |class |for .+ in |while |if |elif |else:|"
     r"return |print\(|assert |np\.|pd\.|torch\.|sklearn\.|plt\.|nn\.|model\.|"
-    r"x_train|y_train|#|@[a-z_]+)"
+    r"sns\.|tf\.|@[a-z_]+|>>> )"
 )
+
+CALLOUT_RE = re.compile(
+    r"^(Definisi|Contoh|Catatan|Latihan|Teorema|Rumus|Ringkasan|Tips|Peringatan)(\s+[\w\s\d\.]{0,36})?:\s*(.+)$",
+    re.I,
+)
+
+ROMAN_ONLY_RE = re.compile(r"^(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII)$")
+PAGE_NUM_ONLY_RE = re.compile(r"^\d{1,3}$")
+DOT_LEADER_RE = re.compile(r"(\.\s*){4,}")
+MULTI_SUB_RE = re.compile(r"^(\d+\.\d+(?:\.\d+)?)\s+(.*?)\s+(\d+\.\d+(?:\.\d+)?)\s+(.+)$")
 
 
 def slugify(text: str) -> str:
     clean = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-    return clean[:64] or "bagian"
+    return clean[:52] or "bab"
 
 
-def normalize_math_line(line: str) -> str:
-    has_math_sym = any(sym in line for sym, _ in MATH_REPLACEMENTS)
-    if not has_math_sym:
+def normalize_unicode(text: str) -> str:
+    for src, dst in UNICODE_TO_ASCII_MATH.items():
+        text = text.replace(src, dst)
+    # Remove any stray control chars except newline and tab.
+    return re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", text)
+
+
+def escape_markdown_cell(val) -> str:
+    if val is None:
+        return ""
+    s = normalize_unicode(str(val))
+    s = re.sub(r"\s+", " ", s).strip()
+    return s.replace("|", "\\|").replace("$", "")
+
+
+def table_to_markdown(rows: list[list]) -> str:
+    if not rows or len(rows) < 2:
+        return ""
+    col_count = max(len(r) for r in rows)
+    if col_count < 2:
+        return ""
+    norm_rows = [
+        [escape_markdown_cell(r[c] if c < len(r) else "") for c in range(col_count)]
+        for r in rows
+    ]
+    header = norm_rows[0]
+    if not any(header):
+        return ""
+    lines = [
+        "| " + " | ".join(c or "Kolom" for c in header) + " |",
+        "| " + " | ".join("---" for _ in range(col_count)) + " |",
+    ]
+    for r in norm_rows[1:]:
+        if not any(r):
+            continue
+        lines.append("| " + " | ".join(r) + " |")
+    return "\n".join(lines) if len(lines) >= 3 else ""
+
+
+def is_noise_line(text: str, chapter_title: str) -> bool:
+    s = text.strip()
+    if not s:
+        return False
+    if DOT_LEADER_RE.search(s):
+        return True
+    if re.search(r"\bdaftar isi\b", s, re.I):
+        return True
+    if ROMAN_ONLY_RE.match(s) or PAGE_NUM_ONLY_RE.match(s):
+        return True
+    if re.match(r"^(bab\s+\d+\.?|modul\s+pelatnas\s+ioai\s+indonesia)$", s, re.I):
+        return True
+    if re.match(r"^(modul\s+\d+\s*:.*ioai|sc\.ioai\.id@gmail\.com|tim pembina ioai indonesia|juli 2025|penyusun)$", s, re.I):
+        return True
+    if re.match(r"^(halaman|page)\s+\d+", s, re.I):
+        return True
+    if chapter_title and s.lower() == chapter_title.lower():
+        return True
+    if re.match(r"^bab\s+\d+\.\s+.+", s, re.I) and len(s) < 75:
+        return True
+    if re.match(r"^\d+\.\d+\.\s+[A-Z][\w\s:\-\(\)]{2,60}$", s):
+        return True
+    return False
+
+
+def build_chapters_from_toc(doc: pymupdf.Document) -> list[dict]:
+    toc = doc.get_toc()
+    total_pages = len(doc)
+    bib_page = total_pages + 1
+    for lvl, title, page in toc:
+        if lvl == 1 and re.search(r"(bibliografi|analytic index|daftar pustaka|indeks)", title, re.I):
+            bib_page = min(bib_page, page)
+
+    raw_chapters = []
+    for lvl, title, page in toc:
+        if page >= bib_page:
+            continue
+        if lvl == 1 and re.match(r"pengantar", title, re.I):
+            raw_chapters.append({"title": title.strip(), "start": page, "subheadings": [], "is_intro": True})
+        elif lvl == 2:
+            raw_chapters.append({"title": title.strip(), "start": page, "subheadings": [], "is_intro": False})
+        elif lvl in (3, 4) and raw_chapters:
+            raw_chapters[-1]["subheadings"].append({"level": lvl, "title": title.strip(), "page": page})
+
+    chapters = []
+    for idx, ch in enumerate(raw_chapters):
+        end_page = raw_chapters[idx + 1]["start"] - 1 if idx + 1 < len(raw_chapters) else bib_page - 1
+        # Keep at least the chapter start page even when two short chapters share a boundary.
+        if end_page < ch["start"]:
+            end_page = ch["start"]
+        chapters.append(
+            {
+                "order": idx,
+                "number": 0 if ch["is_intro"] else idx,
+                "slug": f"{idx:02d}-{slugify(ch['title'])}",
+                "title": ch["title"],
+                "startPage": ch["start"],
+                "endPage": min(end_page, bib_page - 1),
+                "subheadings": ch["subheadings"],
+                "isIntro": ch["is_intro"],
+            }
+        )
+    return chapters
+
+
+def normalize_heading_title(raw: str) -> str:
+    s = normalize_unicode(raw)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s.rstrip(".")
+
+
+def sanitize_math_tokens(line: str) -> str:
+    # Ensure inline/display `$` never breaks markdown lint outside code blocks.
+    raw_count = line.count("$")
+    if raw_count == 0:
         return line
-    if "$" in line:
+    if line.strip().startswith("$$"):
         return line
-    converted = line
-    for sym, latex in MATH_REPLACEMENTS:
-        converted = converted.replace(sym, latex)
-    # Wrap short standalone formula lines in display math, leaving prose with inline tokens.
-    stripped = converted.strip()
-    if len(stripped) < 90 and len(re.findall(r"[a-zA-Z]{4,}", stripped)) <= 2:
-        escaped = re.sub(r"(?<!\\)%", r"\\%", stripped)
-        return f"$$\n{escaped}\n$$"
-    return converted
+    if raw_count % 2 != 0:
+        return line.replace("$", "")
+    return line
 
 
-def extract_pdf_to_markdown(pdf_path: Path, module_num: int) -> tuple[str, list[dict]]:
-    doc = pymupdf.open(str(pdf_path))
-    raw_lines: list[str] = []
+def extract_chapter_markdown(doc: pymupdf.Document, chapter: dict, module_num: int) -> str:
+    toc_headings = {}
+    for sh in chapter["subheadings"]:
+        clean = normalize_heading_title(sh["title"])
+        norm_key = re.sub(r"[^a-z0-9]", "", clean.lower())
+        if len(norm_key) >= 4:
+            toc_headings[norm_key] = ("##" if sh["level"] == 3 else "###", clean)
 
-    for page in doc:
+    heading_title = (
+        chapter["title"]
+        if chapter["isIntro"]
+        else f"Bab {chapter['number']}: {chapter['title']}"
+    )
+
+    body_items: list[tuple[str, str]] = []
+    # Collect items as ("heading", md) | ("table", md) | ("code", line) | ("text", line) | ("blank", "")
+
+    for pnum in range(chapter["startPage"] - 1, chapter["endPage"]):
+        if pnum < 0 or pnum >= len(doc):
+            continue
+        page = doc[pnum]
+        page_h = page.rect.height
+
+        # Extract genuine tables first and skip overlapping raw text spans.
+        table_rects = []
+        try:
+            tabs = page.find_tables()
+            for tbl in tabs.tables:
+                md_tbl = table_to_markdown(tbl.extract())
+                if md_tbl:
+                    table_rects.append(pymupdf.Rect(tbl.bbox))
+                    body_items.append(("table", md_tbl))
+        except Exception:
+            pass
+
         blocks = page.get_text("dict").get("blocks", [])
-        body_sizes: list[float] = []
         for blk in blocks:
             if blk.get("type") != 0:
                 continue
-            for ln in blk.get("lines", []):
-                for sp in ln.get("spans", []):
-                    t = sp.get("text", "").strip()
-                    if t:
-                        body_sizes.append(round(sp.get("size", 10.0), 1))
-        median_size = sorted(body_sizes)[len(body_sizes) // 2] if body_sizes else 10.5
+            bx0, by0, bx1, by1 = blk.get("bbox", (0, 0, 0, 0))
+            if by0 < 46 or by1 > page_h - 42:
+                continue
+            blk_rect = pymupdf.Rect(bx0, by0, bx1, by1)
+            if any(blk_rect.intersects(tr) for tr in table_rects):
+                continue
 
-        for blk in blocks:
-            if blk.get("type") != 0:
-                continue
             for ln in blk.get("lines", []):
                 spans = ln.get("spans", [])
-                line_text = "".join(sp.get("text", "") for sp in spans).rstrip()
-                stripped = line_text.strip()
+                raw_line = "".join(sp.get("text", "") for sp in spans)
+                clean_line = normalize_unicode(raw_line).rstrip()
+                stripped = clean_line.strip()
                 if not stripped:
-                    raw_lines.append("")
-                    continue
-                if re.fullmatch(r"\d{1,3}", stripped):
-                    continue
-                if re.match(r"^(Halaman|Page)\s+\d+", stripped, re.I):
-                    continue
-                if re.match(r"^Modul\s+\d+\s*(IOAI|Pelatnas|TOKI)?\s*$", stripped, re.I):
+                    body_items.append(("blank", ""))
                     continue
 
-                max_size = max((sp.get("size", median_size) for sp in spans if sp.get("text", "").strip()), default=median_size)
-                is_bold = any(bool(sp.get("flags", 0) & 16) for sp in spans if sp.get("text", "").strip())
+                if is_noise_line(stripped, chapter["title"]):
+                    continue
+
                 is_mono = any(
-                    re.search(r"(mono|courier|consolas|menlo|dejavusansmono)", sp.get("font", ""), re.I)
+                    re.search(r"(mono|courier|cmtt|consolas|menlo|inconsolata)", sp.get("font", ""), re.I)
                     for sp in spans
                     if sp.get("text", "").strip()
                 )
+                is_bold = any(bool(sp.get("flags", 0) & 16) for sp in spans if sp.get("text", "").strip())
 
-                # Detect headings by font scale and numbered chapter prefixes.
-                if (
-                    len(stripped) <= 90
-                    and not is_mono
-                    and (
-                        max_size >= median_size + 4.0
-                        or (max_size >= median_size + 1.8 and (is_bold or re.match(r"^\d+(\.\d+)?\s+[A-Z]", stripped)))
-                        or (is_bold and re.match(r"^(Bab\s+\d+|\d+\.\d*\s+[A-Z])", stripped))
-                    )
-                ):
-                    level = "##" if max_size >= median_size + 3.0 or re.match(r"^(Bab\s+\d+|\d+\s+[A-Z])", stripped) else "###"
-                    raw_lines.append("")
-                    raw_lines.append(f"{level} {stripped}")
-                    raw_lines.append("")
-                elif is_mono:
-                    raw_lines.append(f"__CODE__::{line_text}")
+                # Match numbered subheadings against TOC bookmarks or bold numbered patterns.
+                norm_key = re.sub(r"[^a-z0-9]", "", stripped.lower())
+                if norm_key in toc_headings and len(stripped) <= 95:
+                    lvl_md, title_md = toc_headings[norm_key]
+                    body_items.append(("heading", f"{lvl_md} {title_md}"))
+                    continue
+
+                # Split accidental two-subheading lines before emitting headings.
+                multi_m = MULTI_SUB_RE.match(stripped)
+                if multi_m and is_bold and len(stripped) < 110:
+                    body_items.append(("heading", f"## {multi_m.group(1)} {multi_m.group(2).strip()}"))
+                    body_items.append(("heading", f"### {multi_m.group(3)} {multi_m.group(4).strip()}"))
+                    continue
+
+                if is_bold and re.match(r"^\d+\.\d+\s+[A-Z]", stripped) and len(stripped) <= 90:
+                    body_items.append(("heading", f"## {stripped}"))
+                    continue
+                if is_bold and re.match(r"^\d+\.\d+\.\d+\s+[A-Z]", stripped) and len(stripped) <= 90:
+                    body_items.append(("heading", f"### {stripped}"))
+                    continue
+
+                if is_mono or (CODE_HINT_RE.match(stripped) and not stripped.endswith(".")):
+                    body_items.append(("code", clean_line))
+                elif re.match(r"^#\s+", stripped):
+                    body_items.append(("code", clean_line))
                 else:
-                    raw_lines.append(line_text)
-        raw_lines.append("")
+                    body_items.append(("text", stripped))
+        body_items.append(("blank", ""))
 
-    total_pages = len(doc)
-    doc.close()
-
-    # Join hyphenated line wraps and merge consecutive code lines into fenced blocks.
-    out_lines: list[str] = []
+    # Flow paragraphs smoothly, isolate code fences, tables, headings, and callouts.
+    out: list[str] = [f"# {heading_title}", ""]
+    para_buf: list[str] = []
     code_buf: list[str] = []
+
+    def flush_para():
+        nonlocal para_buf
+        if not para_buf:
+            return
+        merged = ""
+        for piece in para_buf:
+            if not merged:
+                merged = piece
+            elif merged.endswith("-") and piece and piece[0].islower():
+                merged = merged[:-1] + piece
+            else:
+                merged += " " + piece
+        merged = re.sub(r"\s+", " ", merged).strip()
+        if not merged or is_noise_line(merged, chapter["title"]):
+            para_buf = []
+            return
+        merged = sanitize_math_tokens(merged)
+        cm = CALLOUT_RE.match(merged)
+        if cm:
+            label = f"{cm.group(1)}{cm.group(2) or ''}".strip()
+            out.append(f"> **{label}:** {cm.group(3).strip()}")
+        elif re.match(r"^([-•*]|\d+\.)\s+", merged):
+            cleaned_bullet = re.sub(r"^•\s*", "- ", merged)
+            out.append(cleaned_bullet)
+        else:
+            out.append(merged)
+        out.append("")
+        para_buf = []
 
     def flush_code():
         nonlocal code_buf
         if not code_buf:
             return
-        cleaned_code = [c.replace("__CODE__::", "") for c in code_buf]
-        if any(CODE_START_RE.match(c) or "=" in c or "(" in c for c in cleaned_code):
-            out_lines.append("```python")
-            out_lines.extend(cleaned_code)
-            out_lines.append("```")
-            out_lines.append("")
-        else:
-            out_lines.extend(cleaned_code)
+        # Trim leading/trailing empty lines inside fenced code.
+        while code_buf and not code_buf[0].strip():
+            code_buf.pop(0)
+        while code_buf and not code_buf[-1].strip():
+            code_buf.pop()
+        if code_buf:
+            # Normalize minimum indent to zero.
+            non_empty = [c for c in code_buf if c.strip()]
+            min_indent = min((len(c) - len(c.lstrip(" ")) for c in non_empty), default=0)
+            out.append("```python")
+            for c in code_buf:
+                out.append(c[min_indent:] if len(c) >= min_indent else c)
+            out.append("```")
+            out.append("")
         code_buf = []
 
-    for line in raw_lines:
-        is_marked_code = line.startswith("__CODE__::")
-        plain = line.replace("__CODE__::", "") if is_marked_code else line
-
-        if is_marked_code or (code_buf and (plain.strip() == "" or CODE_START_RE.match(plain) or plain.startswith("    "))):
-            code_buf.append(line)
+    for kind, content in body_items:
+        if kind == "code":
+            flush_para()
+            code_buf.append(content)
             continue
-        if CODE_START_RE.match(plain) and len(plain.strip()) <= 110 and not plain.strip().startswith("#"):
-            code_buf.append(line)
+        if kind == "blank":
+            if code_buf:
+                code_buf.append("")
+            else:
+                flush_para()
             continue
 
         flush_code()
-
-        if plain.startswith("## ") or plain.startswith("### "):
-            out_lines.append(plain)
-            continue
-
-        if out_lines and out_lines[-1] and not out_lines[-1].startswith(("#", "```", "$$")):
-            if out_lines[-1].endswith("-") and plain and plain[0].islower():
-                out_lines[-1] = out_lines[-1][:-1] + plain.strip()
+        if kind == "heading":
+            flush_para()
+            # Ensure standalone heading never starts with raw "Daftar Isi" or two sub numbers.
+            if re.search(r"\bdaftar isi\b", content, re.I):
                 continue
-
-        if plain.strip():
-            # Replace stray em dashes with commas or colons in extracted display prose.
-            safe = plain.replace("\u2014", ", ")
-            out_lines.append(normalize_math_line(safe))
-        else:
-            if out_lines and out_lines[-1] != "":
-                out_lines.append("")
+            out.append(content)
+            out.append("")
+        elif kind == "table":
+            flush_para()
+            out.append(content)
+            out.append("")
+        elif kind == "text":
+            if re.match(r"^(•|-|\*|\d+\.)\s+", content):
+                flush_para()
+                para_buf.append(re.sub(r"^•\s*", "- ", content))
+            else:
+                para_buf.append(content)
 
     flush_code()
+    flush_para()
 
-    markdown = "\n".join(out_lines)
-    markdown = re.sub(r"\n{3,}", "\n\n", markdown).strip()
-
-    # Build deduplicated section TOC from H2 headings.
-    sections: list[dict] = []
-    seen_slugs: set[str] = set()
-    for ln in markdown.splitlines():
-        m = re.match(r"^##\s+(.+)$", ln.strip())
-        if not m:
-            continue
-        heading = re.sub(r"\s+", " ", m.group(1)).strip()
-        if len(heading) < 3:
-            continue
-        s = slugify(heading)
-        if s in seen_slugs:
-            s = f"{s}-{len(seen_slugs) + 1}"
-        seen_slugs.add(s)
-        sections.append({"slug": s, "title": heading})
-
-    if not sections:
-        sections.append({"slug": f"modul-{module_num}-ringkasan", "title": MODULE_TARGETS[module_num]["title"]})
-
-    # Attach page count metadata indirectly through estimate (~3 min per page).
-    return markdown, sections, total_pages
-
-
-def split_chunks(module_num: int, markdown: str, source_url: str) -> list[dict]:
-    meta = MODULE_TARGETS[module_num]
-    parts = re.split(r"(?m)^##\s+", markdown)
-    chunks: list[dict] = []
-
-    for idx, part in enumerate(parts[1:], start=1):
-        lines = part.splitlines()
-        heading = lines[0].strip() if lines else f"Bagian {idx}"
-        body = "\n".join(lines[1:]).strip()
-        if len(body) < 80:
-            continue
-        target_slug = meta["targets"][min(idx - 1, len(meta["targets"]) - 1)]
-        # Heuristic keyword override for cleaner mapping to Epoch curriculum slugs.
-        low = (heading + " " + body[:300]).lower()
-        if any(k in low for k in ["aljabar linear", "matriks", "vektor", "eigen"]):
-            target_slug = "linear-algebra-matrices"
-        elif any(k in low for k in ["kalkulus", "turunan", "gradien", "optimasi"]):
-            target_slug = "multivariate-calculus-gradients"
-        elif any(k in low for k in ["probabilitas", "peluang", "statistika", "bayes", "distribusi"]):
-            target_slug = "probability-bayes-theorem"
-        elif any(k in low for k in ["numpy", "array", "broadcasting"]):
-            target_slug = "numpy-broadcasting"
-        elif any(k in low for k in ["python", "fungsi", "list", "dict"]):
-            target_slug = "python-memory-vectors"
-        elif any(k in low for k in ["pra-proses", "imputasi", "pandas", "data"]):
-            target_slug = "pandas-data-cleaning"
-        elif any(k in low for k in ["evaluasi", "metrik", "akurasi", "precision", "recall", "roc", "validasi"]):
-            target_slug = "classification-metrics-precision"
-        elif any(k in low for k in ["klaster", "clustering", "k-means", "pohon", "forest", "boosting"]):
-            target_slug = "trees-ensembles-clustering"
-        elif any(k in low for k in ["regresi", "klasifikasi", "knn", "svm"]):
-            target_slug = "classical-ml-linear-logistic"
-        elif any(k in low for k in ["backprop", "mlp", "aktivasi", "loss", "perceptron"]):
-            target_slug = "neural-networks-backprop"
-        elif any(k in low for k in ["deteksi", "yolo", "segmentasi", "unet", "u-net"]):
-            target_slug = "object-detection-yolo-unet"
-        elif any(k in low for k in ["konvolusi", "cnn", "resnet", "pooling"]):
-            target_slug = "cnn-resnet-architectures"
-        elif any(k in low for k in ["citra", "gambar", "pixel", "filter"]):
-            target_slug = "digital-image-conv2d"
-        elif any(k in low for k in ["attention", "transformer", "bert", "gpt"]):
-            target_slug = "transformers-self-attention"
-        elif any(k in low for k in ["rnn", "lstm", "gru", "sekuens"]):
-            target_slug = "rnn-lstm-sequences"
-        elif any(k in low for k in ["token", "tf-idf", "tfidf", "bow", "embedding", "word2vec"]):
-            target_slug = "text-tfidf-word-embeddings"
-
-        excerpt = body[:2200].strip()
-        if len(body) > 2200:
-            excerpt += "\n\n*(Baca selengkapnya di Modul Resmi IOAI.)*"
-
-        chunks.append(
-            {
-                "id": f"ioai-m{module_num}-c{idx}",
-                "moduleId": f"modul-{module_num}",
-                "moduleTitle": meta["title"],
-                "sectionSlug": slugify(heading),
-                "heading": heading,
-                "excerptMarkdown": excerpt,
-                "targetCurriculumModuleId": target_slug,
-                "targetRoadmapNodeId": meta["roadmapNodes"][min(idx - 1, len(meta["roadmapNodes"]) - 1)],
-                "sourcePdfUrl": source_url,
-            }
-        )
-    return chunks
+    md = "\n".join(out)
+    md = re.sub(r"\n{3,}", "\n\n", md).strip() + "\n"
+    # Final guard against stray lone replacement characters or empty trailing fences.
+    md = md.replace("\uFFFD", "")
+    return md
 
 
 def fetch_pdf_urls() -> list[tuple[int, str]]:
@@ -376,77 +481,168 @@ def fetch_pdf_urls() -> list[tuple[int, str]]:
 
 
 def main() -> None:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    MODULES_DIR.mkdir(parents=True, exist_ok=True)
-    tmp_dir = Path(tempfile.mkdtemp(prefix="epoch-ioai-pdfs-"))
+    if CONTENT_DIR.exists():
+        shutil.rmtree(CONTENT_DIR)
+    CONTENT_DIR.mkdir(parents=True, exist_ok=True)
+    DATA_OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    modules_data: list[dict] = []
-    all_chunks: list[dict] = []
+    # Remove old monolithic raw dumps inside frontend/src/data/ioai/.
+    old_modules_dir = DATA_OUT_DIR / "modules"
+    if old_modules_dir.exists():
+        shutil.rmtree(old_modules_dir)
+    old_monolith = DATA_OUT_DIR / "modules-data.json"
+    if old_monolith.exists():
+        old_monolith.unlink()
+
+    tmp_dir = Path(tempfile.mkdtemp(prefix="epoch-ioai-refactor-"))
+    bundle_modules = []
+    all_chunks = []
 
     try:
         pdf_links = fetch_pdf_urls()
         print(f"Found {len(pdf_links)} official IA TOKI PDF modules.")
+
         for mod_num, pdf_url in pdf_links:
             pdf_file = tmp_dir / f"modul-{mod_num}.pdf"
-            print(f"Downloading Modul {mod_num}: {pdf_url}")
+            print(f"Extracting Modul {mod_num} from {pdf_url}...")
             r = requests.get(pdf_url, timeout=60)
             r.raise_for_status()
             pdf_file.write_bytes(r.content)
 
-            markdown, sections, page_count = extract_pdf_to_markdown(pdf_file, mod_num)
-            meta = MODULE_TARGETS[mod_num]
-            est_minutes = max(15, round(len(markdown.split()) / 190))
+            doc = pymupdf.open(str(pdf_file))
+            chapters_meta = build_chapters_from_toc(doc)
+            mod_dir = CONTENT_DIR / f"modul-{mod_num}"
+            mod_dir.mkdir(parents=True, exist_ok=True)
 
-            frontmatter_sections = "\n".join(
-                f'  - slug: "{s["slug"]}"\n    title: "{s["title"].replace(chr(34), chr(39))}"'
-                for s in sections[:40]
-            )
-            frontmatter = (
-                "---\n"
-                f'moduleId: "modul-{mod_num}"\n'
-                f'title: "{meta["title"]}"\n'
-                f'stage: "{meta["stage"]}"\n'
-                'authors: "Tim Pembina IOAI Indonesia"\n'
-                'language: "id"\n'
-                f"estimatedMinutes: {est_minutes}\n"
-                f"pageCount: {page_count}\n"
-                f'sourcePdfUrl: "{pdf_url}"\n'
-                "sections:\n"
-                f"{frontmatter_sections}\n"
-                "---\n\n"
-            )
-            md_path = MODULES_DIR / f"modul-{mod_num}.md"
-            md_path.write_text(frontmatter + markdown + "\n", encoding="utf-8")
+            cfg = MODULE_CONFIG[mod_num]
+            chapter_entries = []
 
-            modules_data.append(
-                {
-                    "moduleId": f"modul-{mod_num}",
-                    "moduleNumber": mod_num,
-                    "title": meta["title"],
-                    "stage": meta["stage"],
-                    "authors": "Tim Pembina IOAI Indonesia",
-                    "language": "id",
-                    "estimatedMinutes": est_minutes,
-                    "pageCount": page_count,
-                    "sourcePdfUrl": pdf_url,
-                    "sections": sections[:40],
-                    "targetCurriculumSlugs": meta["targets"],
-                    "contentMarkdown": markdown,
-                }
-            )
-            chunks = split_chunks(mod_num, markdown, pdf_url)
-            all_chunks.extend(chunks)
-            print(f"  -> Extracted {page_count} pages, {len(markdown)} chars, {len(sections)} headings, {len(chunks)} chunks")
+            for ch in chapters_meta:
+                md = extract_chapter_markdown(doc, ch, mod_num)
+                est_min = max(4, round(len(md.split()) / 190))
 
-        (OUT_DIR / "modules-data.json").write_text(
-            json.dumps(modules_data, ensure_ascii=False, indent=2), encoding="utf-8"
+                frontmatter = (
+                    "---\n"
+                    f'moduleId: "modul-{mod_num}"\n'
+                    f'chapterSlug: "{ch["slug"]}"\n'
+                    f'chapterNumber: {ch["number"]}\n'
+                    f'title: "{ch["title"].replace(chr(34), chr(39))}"\n'
+                    'authors: "Tim Pembina IOAI Indonesia"\n'
+                    'edition: "Juli 2025"\n'
+                    'language: "id"\n'
+                    f"estimatedMinutes: {est_min}\n"
+                    f'sourcePdfUrl: "{pdf_url}"\n'
+                    "---\n\n"
+                )
+                file_path = mod_dir / f"{ch['slug']}.md"
+                file_path.write_text(frontmatter + md, encoding="utf-8")
+
+                # Collect H2/H3 headings for TOC metadata and curriculum chunks.
+                headings = []
+                for ln in md.splitlines():
+                    hm = re.match(r"^(#{2,3})\s+(.+)$", ln)
+                    if hm:
+                        headings.append(
+                            {
+                                "level": len(hm.group(1)),
+                                "slug": slugify(hm.group(2)),
+                                "title": hm.group(2).strip(),
+                            }
+                        )
+
+                chapter_entries.append(
+                    {
+                        "slug": ch["slug"],
+                        "chapterNumber": ch["number"],
+                        "title": ch["title"],
+                        "estimatedMinutes": est_min,
+                        "headings": headings[:40],
+                        "file": f"{ch['slug']}.md",
+                        "contentMarkdown": md,
+                    }
+                )
+
+                if not ch["isIntro"]:
+                    body_excerpt = re.sub(r"^#\s+.+\n+", "", md).strip()
+                    target_slug = cfg["targets"][min(max(0, ch["number"] - 1), len(cfg["targets"]) - 1)]
+                    low = (ch["title"] + " " + body_excerpt[:300]).lower()
+                    if "matematika" in low or "aljabar" in low:
+                        target_slug = "linear-algebra-matrices"
+                    elif "statistika" in low or "peluang" in low:
+                        target_slug = "probability-bayes-theorem"
+                    elif "python" in low or "numpy" in low:
+                        target_slug = "python-memory-vectors"
+                    elif "praproses" in low:
+                        target_slug = "pandas-data-cleaning"
+                    elif "klasifikasi" in low and mod_num == 2:
+                        target_slug = "classical-ml-linear-logistic"
+                    elif "regresi" in low:
+                        target_slug = "loss-functions-regularization"
+                    elif "clustering" in low:
+                        target_slug = "kmeans-silhouette-clustering"
+                    elif "aktivasi" in low or "neural network" in low:
+                        target_slug = "perceptron-non-linear-activations"
+                    elif "backpropagation" in low or "mlp" in low:
+                        target_slug = "neural-networks-backprop"
+                    elif "citra digital" in low:
+                        target_slug = "digital-image-conv2d"
+                    elif "klasifikasi citra" in low:
+                        target_slug = "cnn-resnet-architectures"
+                    elif "deteksi" in low or "segmentasi" in low:
+                        target_slug = "object-detection-yolo-unet"
+                    elif "word embedding" in low or "representasi teks" in low:
+                        target_slug = "text-tfidf-word-embeddings"
+                    elif "rnn" in low or "lstm" in low:
+                        target_slug = "rnn-lstm-sequences"
+                    elif "transformer" in low:
+                        target_slug = "transformers-self-attention"
+
+                    all_chunks.append(
+                        {
+                            "id": f"ioai-m{mod_num}-{ch['slug']}",
+                            "moduleId": f"modul-{mod_num}",
+                            "chapterSlug": ch["slug"],
+                            "moduleTitle": cfg["title"],
+                            "sectionSlug": ch["slug"],
+                            "heading": ch["title"],
+                            "excerptMarkdown": body_excerpt[:1600].strip(),
+                            "targetCurriculumModuleId": target_slug,
+                            "targetRoadmapNodeId": cfg["roadmapNodes"][0],
+                            "sourcePdfUrl": pdf_url,
+                        }
+                    )
+
+            doc.close()
+
+            meta_json = {
+                "moduleId": f"modul-{mod_num}",
+                "moduleNumber": mod_num,
+                "title": cfg["title"],
+                "stage": cfg["stage"],
+                "authors": "Tim Pembina IOAI Indonesia",
+                "edition": "Juli 2025",
+                "description": cfg["description"],
+                "sourcePdfUrl": pdf_url,
+                "chapters": [
+                    {k: v for k, v in e.items() if k != "contentMarkdown"}
+                    for e in chapter_entries
+                ],
+            }
+            (mod_dir / "meta.json").write_text(
+                json.dumps(meta_json, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+
+            bundle_modules.append({**meta_json, "chapters": chapter_entries})
+            print(f"  -> Wrote {len(chapter_entries)} chapters into content/ioai/modul-{mod_num}/")
+
+        (DATA_OUT_DIR / "chapters-data.json").write_text(
+            json.dumps(bundle_modules, ensure_ascii=False, indent=2), encoding="utf-8"
         )
-        (OUT_DIR / "module-chunks.json").write_text(
+        (DATA_OUT_DIR / "module-chunks.json").write_text(
             json.dumps(all_chunks, ensure_ascii=False, indent=2), encoding="utf-8"
         )
-        print(f"Saved {len(modules_data)} modules and {len(all_chunks)} chunks to {OUT_DIR}")
+        print(f"Done. Generated {len(bundle_modules)} modules and {len(all_chunks)} chunks.")
     finally:
-        # Remove raw temporary PDFs so nothing heavy remains on disk.
         shutil.rmtree(tmp_dir, ignore_errors=True)
         print(f"Cleaned temporary directory: {tmp_dir}")
 

@@ -189,7 +189,14 @@ export const KurikulumWorkspace: React.FC<KurikulumWorkspaceProps> = ({
                 <span className="epoch-meta-tag text-accent-ink">
                   Bacaan Resmi IOAI Indonesia (Bahasa Indonesia)
                 </span>
-                <Link href="/ioai" className="text-[11px] text-accent-ink no-underline hover:underline">
+                <Link
+                  href={
+                    ioaiChunks[0]
+                      ? `/ioai/modul/${ioaiChunks[0].moduleId}/${ioaiChunks[0].chapterSlug}`
+                      : "/ioai"
+                  }
+                  className="text-[11px] text-accent-ink no-underline hover:underline"
+                >
                   Buka Modul Utuh
                 </Link>
               </div>

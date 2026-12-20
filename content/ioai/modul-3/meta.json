@@ -1,0 +1,299 @@
+{
+  "moduleId": "modul-3",
+  "moduleNumber": 3,
+  "title": "Modul 3: Pengenalan Deep Learning",
+  "stage": "Tahap 3",
+  "authors": "Tim Pembina IOAI Indonesia",
+  "edition": "Juli 2025",
+  "description": "Perceptron, fungsi aktivasi, MLP dan backpropagation, perkembangan deep learning modern, arsitektur dasar, dan studi kasus.",
+  "sourcePdfUrl": "https://ioai.toki.id/assets/modul/Modul_3_IOAI__Pengenalan_Deep_Learning.pdf",
+  "chapters": [
+    {
+      "slug": "00-pengantar",
+      "chapterNumber": 0,
+      "title": "Pengantar",
+      "estimatedMinutes": 4,
+      "headings": [],
+      "file": "00-pengantar.md"
+    },
+    {
+      "slug": "01-pengenalan-neural-network",
+      "chapterNumber": 1,
+      "title": "Pengenalan Neural Network",
+      "estimatedMinutes": 4,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "1-1-konsep-jaringan-saraf-buatan",
+          "title": "1.1 Konsep Jaringan Saraf Buatan"
+        },
+        {
+          "level": 2,
+          "slug": "1-2-perceptron-unit-dasar-neural-network",
+          "title": "1.2 Perceptron: Unit Dasar Neural Network"
+        },
+        {
+          "level": 3,
+          "slug": "1-2-1-struktur-perceptron",
+          "title": "1.2.1 Struktur Perceptron"
+        },
+        {
+          "level": 2,
+          "slug": "1-3-melatih-perceptron",
+          "title": "1.3 Melatih Perceptron"
+        },
+        {
+          "level": 3,
+          "slug": "1-3-1-keterbatasan-perceptron-masalah-linear-separab",
+          "title": "1.3.1 Keterbatasan Perceptron: Masalah Linear Separability"
+        }
+      ],
+      "file": "01-pengenalan-neural-network.md"
+    },
+    {
+      "slug": "02-fungsi-aktivasi-dan-non-linearitas",
+      "chapterNumber": 2,
+      "title": "Fungsi Aktivasi dan Non-Linearitas",
+      "estimatedMinutes": 4,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "2-1-fungsi-aktivasi-populer",
+          "title": "2.1 Fungsi Aktivasi Populer"
+        },
+        {
+          "level": 3,
+          "slug": "2-1-1-fungsi-step",
+          "title": "2.1.1 Fungsi Step"
+        },
+        {
+          "level": 3,
+          "slug": "2-1-2-fungsi-sigmoid",
+          "title": "2.1.2 Fungsi Sigmoid"
+        },
+        {
+          "level": 3,
+          "slug": "2-1-3-fungsi-tanh",
+          "title": "2.1.3 Fungsi Tanh"
+        },
+        {
+          "level": 3,
+          "slug": "2-1-4-fungsi-relu-rectified-linear-unit",
+          "title": "2.1.4 Fungsi ReLU (Rectified Linear Unit)"
+        },
+        {
+          "level": 2,
+          "slug": "2-2-perbandingan-fungsi-aktivasi",
+          "title": "2.2 Perbandingan Fungsi Aktivasi"
+        },
+        {
+          "level": 2,
+          "slug": "2-3-visualisasi-fungsi-aktivasi-opsional",
+          "title": "2.3 Visualisasi Fungsi Aktivasi (Opsional)"
+        }
+      ],
+      "file": "02-fungsi-aktivasi-dan-non-linearitas.md"
+    },
+    {
+      "slug": "03-multilayer-perceptron-dan-backpropagation",
+      "chapterNumber": 3,
+      "title": "Multilayer Perceptron dan Backpropagation",
+      "estimatedMinutes": 9,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "3-1-pendahuluan-konsep-multilayer-perceptron-mlp",
+          "title": "3.1 Pendahuluan: Konsep Multilayer Perceptron (MLP)"
+        },
+        {
+          "level": 2,
+          "slug": "3-2-arsitektur-dan-proses-feedforward",
+          "title": "3.2 Arsitektur dan Proses Feedforward"
+        },
+        {
+          "level": 2,
+          "slug": "3-3-struktur-dan-alur-mlp",
+          "title": "3.3 Struktur dan Alur MLP"
+        },
+        {
+          "level": 2,
+          "slug": "3-4-backpropagation-dan-gradient-descent",
+          "title": "3.4 Backpropagation dan Gradient Descent"
+        },
+        {
+          "level": 2,
+          "slug": "3-5-implementasi-mlp-untuk-xor",
+          "title": "3.5 Implementasi MLP untuk XOR"
+        },
+        {
+          "level": 2,
+          "slug": "3-6-implementasi-mlp-dengan-scikit-learn",
+          "title": "3.6 Implementasi MLP dengan scikit-learn"
+        }
+      ],
+      "file": "03-multilayer-perceptron-dan-backpropagation.md"
+    },
+    {
+      "slug": "04-perkembangan-deep-learning-modern",
+      "chapterNumber": 4,
+      "title": "Perkembangan Deep Learning Modern",
+      "estimatedMinutes": 4,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "4-1-keterbatasan-mlp-klasik",
+          "title": "4.1 Keterbatasan MLP Klasik"
+        },
+        {
+          "level": 2,
+          "slug": "4-2-deep-learning-sebagai-solusi",
+          "title": "4.2 Deep Learning sebagai Solusi"
+        },
+        {
+          "level": 2,
+          "slug": "4-3-ciri-ciri-jaringan-deep-learning",
+          "title": "4.3 Ciri-ciri Jaringan Deep Learning"
+        },
+        {
+          "level": 2,
+          "slug": "4-4-jenis-data-dalam-deep-learning",
+          "title": "4.4 Jenis Data dalam Deep Learning"
+        },
+        {
+          "level": 2,
+          "slug": "4-5-perbandingan-arsitektur-deep-learning",
+          "title": "4.5 Perbandingan Arsitektur Deep Learning"
+        },
+        {
+          "level": 2,
+          "slug": "4-6-masalah-vanishing-gradient-dan-solusinya",
+          "title": "4.6 Masalah Vanishing Gradient dan Solusinya"
+        },
+        {
+          "level": 2,
+          "slug": "4-7-transfer-learning-dan-pretraining",
+          "title": "4.7 Transfer Learning dan Pretraining"
+        },
+        {
+          "level": 2,
+          "slug": "4-8-aplikasi-deep-learning-modern",
+          "title": "4.8 Aplikasi Deep Learning Modern"
+        },
+        {
+          "level": 2,
+          "slug": "4-9-evolusi-perangkat-keras-dan-perangkat-lunak",
+          "title": "4.9 Evolusi Perangkat Keras dan Perangkat Lunak"
+        },
+        {
+          "level": 2,
+          "slug": "4-10-representasi-bertingkat",
+          "title": "4.10 Representasi Bertingkat"
+        }
+      ],
+      "file": "04-perkembangan-deep-learning-modern.md"
+    },
+    {
+      "slug": "05-arsitektur-dasar-deep-learning",
+      "chapterNumber": 5,
+      "title": "Arsitektur Dasar Deep Learning",
+      "estimatedMinutes": 18,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "5-1-convolutional-neural-networks-cnn",
+          "title": "5.1 Convolutional Neural Networks (CNN)"
+        },
+        {
+          "level": 3,
+          "slug": "5-1-1-motivasi-dan-intuisi",
+          "title": "5.1.1 Motivasi dan Intuisi"
+        },
+        {
+          "level": 3,
+          "slug": "5-1-2-struktur-cnn",
+          "title": "5.1.2 Struktur CNN"
+        },
+        {
+          "level": 3,
+          "slug": "5-1-3-operasi-konvolusi",
+          "title": "5.1.3 Operasi Konvolusi"
+        },
+        {
+          "level": 3,
+          "slug": "5-1-4-pooling",
+          "title": "5.1.4 Pooling"
+        },
+        {
+          "level": 3,
+          "slug": "5-1-5-contoh-arsitektur-cnn-dan-implementasi-dengan-",
+          "title": "5.1.5 Contoh Arsitektur CNN dan Implementasi (dengan PyTorch)"
+        },
+        {
+          "level": 3,
+          "slug": "struktur-cnn",
+          "title": "Struktur CNN"
+        },
+        {
+          "level": 2,
+          "slug": "5-2-recurrent-neural-networks",
+          "title": "5.2 Recurrent Neural Networks"
+        },
+        {
+          "level": 2,
+          "slug": "5-3-contoh-implementasi-rnn-sederhana",
+          "title": "5.3 Contoh Implementasi RNN Sederhana"
+        },
+        {
+          "level": 2,
+          "slug": "5-4-lstm",
+          "title": "5.4 LSTM"
+        },
+        {
+          "level": 2,
+          "slug": "5-5-contoh-implementasi-lstm-dengan-pytorch",
+          "title": "5.5 Contoh Implementasi LSTM dengan PyTorch"
+        },
+        {
+          "level": 2,
+          "slug": "5-6-gated-recurrent-unit-gru",
+          "title": "5.6 Gated Recurrent Unit (GRU)"
+        },
+        {
+          "level": 2,
+          "slug": "5-7-autoencoder",
+          "title": "5.7 Autoencoder"
+        },
+        {
+          "level": 2,
+          "slug": "autoencoder",
+          "title": "Autoencoder"
+        }
+      ],
+      "file": "05-arsitektur-dasar-deep-learning.md"
+    },
+    {
+      "slug": "06-studi-kasus",
+      "chapterNumber": 6,
+      "title": "Studi Kasus",
+      "estimatedMinutes": 13,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "6-1-studi-kasus",
+          "title": "6.1 Studi Kasus:"
+        },
+        {
+          "level": 2,
+          "slug": "6-2-studi-kasus-klasifikasi-citra-bunga-menggunakan",
+          "title": "6.2 Studi Kasus: Klasifikasi Citra Bunga Menggunakan"
+        },
+        {
+          "level": 2,
+          "slug": "6-3-studi-kasus-analisis-sentimen-dengan-lstm",
+          "title": "6.3 Studi Kasus: Analisis Sentimen dengan LSTM"
+        }
+      ],
+      "file": "06-studi-kasus.md"
+    }
+  ]
+}

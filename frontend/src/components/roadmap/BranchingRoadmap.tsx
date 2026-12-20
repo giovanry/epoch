@@ -755,7 +755,10 @@ export const BranchingRoadmap: React.FC<BranchingRoadmapProps> = ({
                     <span className="font-mono text-[10px] text-accent-ink uppercase">
                       Modul Resmi IOAI Indonesia
                     </span>
-                    <Link href="/ioai" className="font-mono text-[10px] text-ink-secondary hover:text-ink">
+                    <Link
+                      href={`/ioai/modul/${drawerIoaiChunks[0].moduleId}/${drawerIoaiChunks[0].chapterSlug}`}
+                      className="font-mono text-[10px] text-ink-secondary hover:text-ink"
+                    >
                       Baca
                     </Link>
                   </div>

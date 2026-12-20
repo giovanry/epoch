@@ -1,0 +1,449 @@
+{
+  "moduleId": "modul-5",
+  "moduleNumber": 5,
+  "title": "Modul 5: Pengenalan Pengolahan Bahasa Alami (NLP)",
+  "stage": "Tahap 3-4",
+  "authors": "Tim Pembina IOAI Indonesia",
+  "edition": "Juli 2025",
+  "description": "Representasi teks dan prapemrosesan, klasifikasi teks, word embedding, RNN/LSTM, hingga arsitektur Transformer modern.",
+  "sourcePdfUrl": "https://ioai.toki.id/assets/modul/Modul_5_IOAI__Pengenalan_Pengolahan_Bahasa_Alami__NLP_.pdf",
+  "chapters": [
+    {
+      "slug": "00-pengantar",
+      "chapterNumber": 0,
+      "title": "Pengantar",
+      "estimatedMinutes": 4,
+      "headings": [],
+      "file": "00-pengantar.md"
+    },
+    {
+      "slug": "01-pengenalan-pengolahan-bahasa-alami-nlp",
+      "chapterNumber": 1,
+      "title": "Pengenalan Pengolahan Bahasa Alami (NLP)",
+      "estimatedMinutes": 5,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "1-1-pendahuluan",
+          "title": "1.1 Pendahuluan"
+        },
+        {
+          "level": 2,
+          "slug": "1-2-tantangan-dalam-pemrosesan-bahasa-alami",
+          "title": "1.2 Tantangan dalam Pemrosesan Bahasa Alami"
+        },
+        {
+          "level": 2,
+          "slug": "1-3-aplikasi-nlp-dalam-kehidupan-nyata",
+          "title": "1.3 Aplikasi NLP dalam Kehidupan Nyata"
+        },
+        {
+          "level": 2,
+          "slug": "1-4-large-language-models-llm",
+          "title": "1.4 Large Language Models (LLM)"
+        },
+        {
+          "level": 2,
+          "slug": "1-5-referensi-dan-bahan-bacaan-lanjutan",
+          "title": "1.5 Referensi dan Bahan Bacaan Lanjutan"
+        }
+      ],
+      "file": "01-pengenalan-pengolahan-bahasa-alami-nlp.md"
+    },
+    {
+      "slug": "02-representasi-teks-dan-pra-pemrosesan",
+      "chapterNumber": 2,
+      "title": "Representasi Teks dan Pra-pemrosesan",
+      "estimatedMinutes": 8,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "2-1-pendahuluan",
+          "title": "2.1 Pendahuluan"
+        },
+        {
+          "level": 2,
+          "slug": "tokenisasi",
+          "title": "Tokenisasi"
+        },
+        {
+          "level": 2,
+          "slug": "2-2-pengolahan-teks-dengan-regular-expressions-regex",
+          "title": "2.2 Pengolahan Teks dengan Regular Expressions (Regex)"
+        },
+        {
+          "level": 2,
+          "slug": "2-3-tokenisasi",
+          "title": "2.3 Tokenisasi"
+        },
+        {
+          "level": 2,
+          "slug": "2-4-normalisasi-teks",
+          "title": "2.4 Normalisasi Teks"
+        },
+        {
+          "level": 2,
+          "slug": "2-5-representasi-teks-bag-of-words-dan-tf-idf",
+          "title": "2.5 Representasi Teks: Bag-of-Words dan TF-IDF"
+        }
+      ],
+      "file": "02-representasi-teks-dan-pra-pemrosesan.md"
+    },
+    {
+      "slug": "03-klasifikasi-teks-sederhana-analisis-sentimen",
+      "chapterNumber": 3,
+      "title": "Klasifikasi Teks Sederhana: Analisis Sentimen",
+      "estimatedMinutes": 5,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "3-1-dataset-dan-representasi",
+          "title": "3.1 Dataset dan Representasi"
+        },
+        {
+          "level": 2,
+          "slug": "3-2-klasifikasi-dengan-naive-bayes",
+          "title": "3.2 Klasifikasi dengan Naive Bayes"
+        },
+        {
+          "level": 2,
+          "slug": "3-3-klasifikasi-dengan-regresi-logistik",
+          "title": "3.3 Klasifikasi dengan Regresi Logistik"
+        },
+        {
+          "level": 2,
+          "slug": "3-4-diskusi-dan-perbandingan",
+          "title": "3.4 Diskusi dan Perbandingan"
+        },
+        {
+          "level": 3,
+          "slug": "3-4-1-studi-kasus-analisis-sentimen-dengan-data-imdb",
+          "title": "3.4.1 Studi Kasus: Analisis Sentimen dengan Data IMDb"
+        }
+      ],
+      "file": "03-klasifikasi-teks-sederhana-analisis-sentimen.md"
+    },
+    {
+      "slug": "04-word-embedding",
+      "chapterNumber": 4,
+      "title": "Word Embedding",
+      "estimatedMinutes": 8,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "4-1-representasi-kata-dengan-word-embedding",
+          "title": "4.1 Representasi Kata dengan Word Embedding"
+        },
+        {
+          "level": 3,
+          "slug": "4-1-1-mengapa-representasi-kata-dalam-bentuk-vektor-",
+          "title": "4.1.1 Mengapa Representasi Kata dalam Bentuk Vektor Dibutuhkan?"
+        },
+        {
+          "level": 3,
+          "slug": "4-1-2-word2vec",
+          "title": "4.1.2 Word2Vec"
+        },
+        {
+          "level": 3,
+          "slug": "4-1-3-glove-global-vectors-for-word-representation",
+          "title": "4.1.3 GloVe (Global Vectors for Word Representation)"
+        },
+        {
+          "level": 3,
+          "slug": "4-1-4-visualisasi-dan-aplikasi-word-embedding",
+          "title": "4.1.4 Visualisasi dan Aplikasi Word Embedding"
+        },
+        {
+          "level": 3,
+          "slug": "4-1-5-pre-trained-embedding-dan-integrasi-dengan-pyt",
+          "title": "4.1.5 Pre-trained Embedding dan Integrasi dengan PyTorch"
+        }
+      ],
+      "file": "04-word-embedding.md"
+    },
+    {
+      "slug": "05-penerapan-rnn-dan-lstm-dalam-nlp",
+      "chapterNumber": 5,
+      "title": "Penerapan RNN dan LSTM dalam NLP",
+      "estimatedMinutes": 11,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "5-1-pendahuluan-dan-kaitan-dengan-nlp",
+          "title": "5.1 Pendahuluan dan Kaitan dengan NLP"
+        },
+        {
+          "level": 2,
+          "slug": "5-2-analisis-sentimen-dengan-lstm",
+          "title": "5.2 Analisis Sentimen dengan LSTM"
+        },
+        {
+          "level": 3,
+          "slug": "5-2-1-langkah-langkah-analisis-sentimen",
+          "title": "5.2.1 Langkah-langkah Analisis Sentimen"
+        },
+        {
+          "level": 3,
+          "slug": "5-2-2-contoh-kode-pytorch",
+          "title": "5.2.2 Contoh Kode PyTorch"
+        },
+        {
+          "level": 3,
+          "slug": "5-2-3-catatan-penting",
+          "title": "5.2.3 Catatan Penting"
+        },
+        {
+          "level": 2,
+          "slug": "5-3-text-generation-menggunakan-rnn",
+          "title": "5.3 Text Generation menggunakan RNN"
+        },
+        {
+          "level": 3,
+          "slug": "5-3-1-prinsip-dasar-text-generation",
+          "title": "5.3.1 Prinsip Dasar Text Generation"
+        },
+        {
+          "level": 3,
+          "slug": "5-3-2-langkah-umum",
+          "title": "5.3.2 Langkah Umum"
+        },
+        {
+          "level": 3,
+          "slug": "5-3-3-contoh-implementasi-pytorch-karakter-level",
+          "title": "5.3.3 Contoh Implementasi PyTorch (Karakter-level)"
+        },
+        {
+          "level": 3,
+          "slug": "many-to-many",
+          "title": "Many-to-Many"
+        },
+        {
+          "level": 3,
+          "slug": "5-3-4-hasil-dan-eksperimen",
+          "title": "5.3.4 Hasil dan Eksperimen"
+        },
+        {
+          "level": 3,
+          "slug": "5-3-5-catatan-tambahan",
+          "title": "5.3.5 Catatan Tambahan"
+        },
+        {
+          "level": 2,
+          "slug": "5-4-model-many-to-one-dan-many-to-many",
+          "title": "5.4 Model Many-to-One dan Many-to-Many"
+        },
+        {
+          "level": 3,
+          "slug": "5-4-1-many-to-one",
+          "title": "5.4.1 Many-to-One"
+        },
+        {
+          "level": 3,
+          "slug": "5-4-2-many-to-many",
+          "title": "5.4.2 Many-to-Many"
+        },
+        {
+          "level": 3,
+          "slug": "5-4-3-variasi-arsitektur-many-to-many",
+          "title": "5.4.3 Variasi Arsitektur Many-to-Many"
+        },
+        {
+          "level": 3,
+          "slug": "5-4-4-contoh-kode-pytorch-many-to-one",
+          "title": "5.4.4 Contoh Kode PyTorch (Many-to-One)"
+        },
+        {
+          "level": 3,
+          "slug": "5-4-5-catatan-tambahan",
+          "title": "5.4.5 Catatan Tambahan"
+        },
+        {
+          "level": 2,
+          "slug": "5-5-fine-tuning-dan-pre-trained-lstm-models",
+          "title": "5.5 Fine-tuning dan Pre-trained LSTM Models"
+        },
+        {
+          "level": 3,
+          "slug": "5-5-1-apa-itu-pre-trained-model",
+          "title": "5.5.1 Apa itu Pre-trained Model?"
+        },
+        {
+          "level": 3,
+          "slug": "5-5-2-fine-tuning",
+          "title": "5.5.2 Fine-tuning"
+        },
+        {
+          "level": 3,
+          "slug": "5-5-3-contoh-implementasi-fine-tuning",
+          "title": "5.5.3 Contoh Implementasi Fine-tuning"
+        },
+        {
+          "level": 3,
+          "slug": "5-5-4-sumber-pre-trained-lstm",
+          "title": "5.5.4 Sumber Pre-trained LSTM"
+        },
+        {
+          "level": 3,
+          "slug": "5-5-5-kapan-fine-tuning-berguna",
+          "title": "5.5.5 Kapan Fine-tuning Berguna?"
+        },
+        {
+          "level": 3,
+          "slug": "5-5-6-catatan-akhir",
+          "title": "5.5.6 Catatan Akhir"
+        }
+      ],
+      "file": "05-penerapan-rnn-dan-lstm-dalam-nlp.md"
+    },
+    {
+      "slug": "06-transformer-dan-arsitektur-modern-dalam-nlp",
+      "chapterNumber": 6,
+      "title": "Transformer dan Arsitektur Modern dalam NLP",
+      "estimatedMinutes": 9,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "6-1-pendahuluan",
+          "title": "6.1 Pendahuluan"
+        },
+        {
+          "level": 2,
+          "slug": "6-2-arsitektur-dasar-transformer",
+          "title": "6.2 Arsitektur Dasar Transformer"
+        },
+        {
+          "level": 3,
+          "slug": "6-2-1-skema-arsitektur",
+          "title": "6.2.1 Skema Arsitektur"
+        },
+        {
+          "level": 3,
+          "slug": "6-2-2-detail-proses",
+          "title": "6.2.2 Detail Proses"
+        },
+        {
+          "level": 3,
+          "slug": "6-2-3-formulasi-self-attention",
+          "title": "6.2.3 Formulasi Self-Attention"
+        },
+        {
+          "level": 2,
+          "slug": "6-3-self-attention-dan-multi-head-attention",
+          "title": "6.3 Self-Attention dan Multi-Head Attention"
+        },
+        {
+          "level": 3,
+          "slug": "6-3-1-self-attention",
+          "title": "6.3.1 Self-Attention"
+        },
+        {
+          "level": 3,
+          "slug": "6-3-2-multi-head-attention",
+          "title": "6.3.2 Multi-Head Attention"
+        },
+        {
+          "level": 3,
+          "slug": "6-3-3-keunggulan-self-attention",
+          "title": "6.3.3 Keunggulan Self-Attention"
+        },
+        {
+          "level": 3,
+          "slug": "6-3-4-contoh-visualisasi-attention",
+          "title": "6.3.4 Contoh Visualisasi Attention"
+        },
+        {
+          "level": 2,
+          "slug": "6-4-positional-encoding",
+          "title": "6.4 Positional Encoding"
+        },
+        {
+          "level": 3,
+          "slug": "6-4-1-mengapa-positional-encoding-dibutuhkan",
+          "title": "6.4.1 Mengapa Positional Encoding Dibutuhkan?"
+        },
+        {
+          "level": 3,
+          "slug": "6-4-2-formulasi-positional-encoding",
+          "title": "6.4.2 Formulasi Positional Encoding"
+        },
+        {
+          "level": 3,
+          "slug": "6-4-3-visualisasi-positional-encoding",
+          "title": "6.4.3 Visualisasi Positional Encoding"
+        },
+        {
+          "level": 3,
+          "slug": "6-4-4-alternatif-positional-encoding",
+          "title": "6.4.4 Alternatif Positional Encoding"
+        },
+        {
+          "level": 2,
+          "slug": "6-5-arsitektur-encoder-decoder-transformer",
+          "title": "6.5 Arsitektur Encoder-Decoder Transformer"
+        },
+        {
+          "level": 3,
+          "slug": "6-5-1-struktur-umum",
+          "title": "6.5.1 Struktur Umum"
+        },
+        {
+          "level": 3,
+          "slug": "6-5-2-komponen-encoder",
+          "title": "6.5.2 Komponen Encoder"
+        },
+        {
+          "level": 3,
+          "slug": "6-5-3-komponen-decoder",
+          "title": "6.5.3 Komponen Decoder"
+        },
+        {
+          "level": 3,
+          "slug": "6-5-4-self-attention-dan-masking",
+          "title": "6.5.4 Self-Attention dan Masking"
+        },
+        {
+          "level": 3,
+          "slug": "6-5-5-output-model",
+          "title": "6.5.5 Output Model"
+        },
+        {
+          "level": 3,
+          "slug": "6-5-6-kelebihan-arsitektur-ini",
+          "title": "6.5.6 Kelebihan Arsitektur Ini"
+        },
+        {
+          "level": 2,
+          "slug": "6-6-pra-pelatihan-dan-fine-tuning-transformer",
+          "title": "6.6 Pra-pelatihan dan Fine-Tuning Transformer"
+        },
+        {
+          "level": 3,
+          "slug": "6-6-1-pra-pelatihan-pretraining",
+          "title": "6.6.1 Pra-pelatihan (Pretraining)"
+        },
+        {
+          "level": 3,
+          "slug": "6-6-2-fine-tuning",
+          "title": "6.6.2 Fine-Tuning"
+        },
+        {
+          "level": 3,
+          "slug": "6-6-3-contoh-model-populer",
+          "title": "6.6.3 Contoh Model Populer"
+        },
+        {
+          "level": 3,
+          "slug": "6-6-4-transfer-learning-dalam-nlp",
+          "title": "6.6.4 Transfer Learning dalam NLP"
+        },
+        {
+          "level": 3,
+          "slug": "6-6-5-contoh-implementasi-fine-tuning-dengan-hugging",
+          "title": "6.6.5 Contoh Implementasi Fine-Tuning dengan HuggingFace (Opsional)"
+        }
+      ],
+      "file": "06-transformer-dan-arsitektur-modern-dalam-nlp.md"
+    }
+  ]
+}

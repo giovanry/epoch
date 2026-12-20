@@ -1,0 +1,347 @@
+{
+  "moduleId": "modul-2",
+  "moduleNumber": 2,
+  "title": "Modul 2: Pengenalan Machine Learning",
+  "stage": "Tahap 2",
+  "authors": "Tim Pembina IOAI Indonesia",
+  "edition": "Juli 2025",
+  "description": "Alur data science, praproses data, klasifikasi, regresi, clustering, metode pelatihan, dan studi kasus pemodelan klasik.",
+  "sourcePdfUrl": "https://ioai.toki.id/assets/modul/Modul_2_IOAI__Pengenalan_Machine_Learning__ML_.pdf",
+  "chapters": [
+    {
+      "slug": "00-pengantar",
+      "chapterNumber": 0,
+      "title": "Pengantar",
+      "estimatedMinutes": 4,
+      "headings": [],
+      "file": "00-pengantar.md"
+    },
+    {
+      "slug": "01-pengenalan-data-science-dan-machine-learning",
+      "chapterNumber": 1,
+      "title": "Pengenalan Data Science dan Machine Learning",
+      "estimatedMinutes": 9,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "1-1-jenis-jenis-machine-learning",
+          "title": "1.1 Jenis-jenis Machine Learning"
+        },
+        {
+          "level": 3,
+          "slug": "1-1-1-supervised-learning",
+          "title": "1.1.1 Supervised Learning"
+        },
+        {
+          "level": 3,
+          "slug": "1-1-2-unsupervised-learning",
+          "title": "1.1.2 Unsupervised Learning"
+        },
+        {
+          "level": 3,
+          "slug": "1-1-3-reinforcement-learning",
+          "title": "1.1.3 Reinforcement Learning"
+        },
+        {
+          "level": 2,
+          "slug": "1-2-tugas-tugas-dalam-machine-learning",
+          "title": "1.2 Tugas-Tugas dalam Machine Learning"
+        },
+        {
+          "level": 3,
+          "slug": "1-2-1-klasifikasi-classification",
+          "title": "1.2.1 Klasifikasi (Classification)"
+        },
+        {
+          "level": 3,
+          "slug": "1-2-2-regresi-regression",
+          "title": "1.2.2 Regresi (Regression)"
+        },
+        {
+          "level": 3,
+          "slug": "1-2-3-clustering",
+          "title": "1.2.3 Clustering"
+        },
+        {
+          "level": 3,
+          "slug": "1-2-4-deteksi-anomali-anomaly-detection",
+          "title": "1.2.4 Deteksi Anomali (Anomaly Detection)"
+        },
+        {
+          "level": 3,
+          "slug": "1-2-5-rekomendasi-recommendation",
+          "title": "1.2.5 Rekomendasi (Recommendation)"
+        },
+        {
+          "level": 3,
+          "slug": "1-2-6-prediksi-urutan-sequence-prediction",
+          "title": "1.2.6 Prediksi Urutan (Sequence Prediction)"
+        },
+        {
+          "level": 3,
+          "slug": "1-2-7-penguatan-reinforcement-learning-tasks",
+          "title": "1.2.7 Penguatan (Reinforcement Learning Tasks)"
+        },
+        {
+          "level": 2,
+          "slug": "1-3-fondasi-teoritis-dalam-pembelajaran-mesin",
+          "title": "1.3 Fondasi Teoritis dalam Pembelajaran Mesin"
+        },
+        {
+          "level": 2,
+          "slug": "1-4-penutup",
+          "title": "1.4 Penutup"
+        }
+      ],
+      "file": "01-pengenalan-data-science-dan-machine-learning.md"
+    },
+    {
+      "slug": "02-praproses-data",
+      "chapterNumber": 2,
+      "title": "Praproses Data",
+      "estimatedMinutes": 11,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "2-1-normalisasi-data",
+          "title": "2.1 Normalisasi Data"
+        },
+        {
+          "level": 2,
+          "slug": "2-2-deteksi-dan-penanganan-outlier",
+          "title": "2.2 Deteksi dan Penanganan Outlier"
+        },
+        {
+          "level": 2,
+          "slug": "2-3-imputasi-dan-penanganan-data-hilang",
+          "title": "2.3 Imputasi dan Penanganan Data Hilang"
+        },
+        {
+          "level": 2,
+          "slug": "2-4-transformasi-data",
+          "title": "2.4 Transformasi Data"
+        },
+        {
+          "level": 2,
+          "slug": "2-5-reduksi-dimensi-dengan-principal-component-ana",
+          "title": "2.5 Reduksi Dimensi dengan Principal Component Ana-"
+        }
+      ],
+      "file": "02-praproses-data.md"
+    },
+    {
+      "slug": "03-klasifikasi",
+      "chapterNumber": 3,
+      "title": "Klasifikasi",
+      "estimatedMinutes": 16,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "3-1-pengantar-klasifikasi",
+          "title": "3.1 Pengantar Klasifikasi"
+        },
+        {
+          "level": 2,
+          "slug": "3-2-metrik-evaluasi-klasifikasi",
+          "title": "3.2 Metrik Evaluasi Klasifikasi"
+        },
+        {
+          "level": 2,
+          "slug": "3-3-regresi-logistik",
+          "title": "3.3 Regresi Logistik"
+        },
+        {
+          "level": 2,
+          "slug": "3-4-k-nearest-neighbors-knn",
+          "title": "3.4 K-Nearest Neighbors (KNN)"
+        },
+        {
+          "level": 2,
+          "slug": "3-5-support-vector-machine-svm",
+          "title": "3.5 Support Vector Machine (SVM)"
+        },
+        {
+          "level": 2,
+          "slug": "3-6-decision-tree-dan-random-forest",
+          "title": "3.6 Decision Tree dan Random Forest"
+        }
+      ],
+      "file": "03-klasifikasi.md"
+    },
+    {
+      "slug": "04-regresi",
+      "chapterNumber": 4,
+      "title": "Regresi",
+      "estimatedMinutes": 14,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "4-1-pengantar-regresi",
+          "title": "4.1 Pengantar Regresi"
+        },
+        {
+          "level": 2,
+          "slug": "4-2-metrik-evaluasi-regresi",
+          "title": "4.2 Metrik Evaluasi Regresi"
+        },
+        {
+          "level": 3,
+          "slug": "4-2-1-mean-absolute-error-mae",
+          "title": "4.2.1 Mean Absolute Error (MAE)"
+        },
+        {
+          "level": 3,
+          "slug": "4-2-2-mean-squared-error-mse",
+          "title": "4.2.2 Mean Squared Error (MSE)"
+        },
+        {
+          "level": 3,
+          "slug": "4-2-3-root-mean-squared-error-rmse",
+          "title": "4.2.3 Root Mean Squared Error (RMSE)"
+        },
+        {
+          "level": 3,
+          "slug": "4-2-4-koefisien-determinasi-r2",
+          "title": "4.2.4 Koefisien Determinasi (R2)"
+        },
+        {
+          "level": 3,
+          "slug": "4-2-5-contoh-implementasi-python",
+          "title": "4.2.5 Contoh Implementasi (Python)"
+        },
+        {
+          "level": 3,
+          "slug": "4-2-6-kapan-menggunakan-metrik-tertentu",
+          "title": "4.2.6 Kapan Menggunakan Metrik Tertentu?"
+        },
+        {
+          "level": 2,
+          "slug": "4-3-regresi-linier-sederhana",
+          "title": "4.3 Regresi Linier Sederhana"
+        },
+        {
+          "level": 3,
+          "slug": "4-3-1-tujuan-regresi-linier",
+          "title": "4.3.1 Tujuan Regresi Linier"
+        },
+        {
+          "level": 3,
+          "slug": "4-3-2-estimasi-parameter-a-dan-b",
+          "title": "4.3.2 Estimasi Parameter a dan b"
+        },
+        {
+          "level": 3,
+          "slug": "4-3-3-implementasi-regresi-linier-manual-python",
+          "title": "4.3.3 Implementasi Regresi Linier Manual (Python)"
+        },
+        {
+          "level": 3,
+          "slug": "4-3-4-interpretasi",
+          "title": "4.3.4 Interpretasi"
+        },
+        {
+          "level": 3,
+          "slug": "4-3-5-catatan-tambahan",
+          "title": "4.3.5 Catatan Tambahan"
+        },
+        {
+          "level": 2,
+          "slug": "4-4-regresi-linier-multivariat",
+          "title": "4.4 Regresi Linier Multivariat"
+        },
+        {
+          "level": 3,
+          "slug": "interpretasi",
+          "title": "Interpretasi"
+        },
+        {
+          "level": 2,
+          "slug": "4-5-regresi-dengan-regularisasi-ridge-lasso-dan-elas",
+          "title": "4.5 Regresi dengan Regularisasi: Ridge, LASSO, dan Elas-"
+        }
+      ],
+      "file": "04-regresi.md"
+    },
+    {
+      "slug": "05-clustering",
+      "chapterNumber": 5,
+      "title": "Clustering",
+      "estimatedMinutes": 9,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "5-1-konsep-clustering",
+          "title": "5.1 Konsep Clustering"
+        },
+        {
+          "level": 2,
+          "slug": "5-2-metrik-evaluasi-clustering",
+          "title": "5.2 Metrik Evaluasi Clustering"
+        },
+        {
+          "level": 2,
+          "slug": "5-3-k-means-clustering",
+          "title": "5.3 K-Means Clustering"
+        },
+        {
+          "level": 2,
+          "slug": "5-4-hierarchical-clustering",
+          "title": "5.4 Hierarchical Clustering"
+        },
+        {
+          "level": 2,
+          "slug": "5-5-contoh-dan-implementasi",
+          "title": "5.5 Contoh dan Implementasi"
+        }
+      ],
+      "file": "05-clustering.md"
+    },
+    {
+      "slug": "06-metode-pelatihan",
+      "chapterNumber": 6,
+      "title": "Metode Pelatihan",
+      "estimatedMinutes": 13,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "6-1-optimasi-dengan-gradient-descent",
+          "title": "6.1 Optimasi dengan Gradient Descent"
+        },
+        {
+          "level": 2,
+          "slug": "6-2-algoritma-optimasi-modern",
+          "title": "6.2 Algoritma Optimasi Modern"
+        },
+        {
+          "level": 2,
+          "slug": "6-3-pembagian-dataset-latih-validasi-dan-uji",
+          "title": "6.3 Pembagian Dataset: Latih, Validasi, dan Uji"
+        },
+        {
+          "level": 2,
+          "slug": "6-4-validasi-silang-cross-validation",
+          "title": "6.4 Validasi Silang (Cross Validation)"
+        },
+        {
+          "level": 2,
+          "slug": "6-5-tuning-hyperparameter",
+          "title": "6.5 Tuning Hyperparameter"
+        },
+        {
+          "level": 2,
+          "slug": "6-6-underfitting-dan-overfitting",
+          "title": "6.6 Underfitting dan Overfitting"
+        }
+      ],
+      "file": "06-metode-pelatihan.md"
+    },
+    {
+      "slug": "07-studi-kasus",
+      "chapterNumber": 7,
+      "title": "Studi Kasus",
+      "estimatedMinutes": 8,
+      "headings": [],
+      "file": "07-studi-kasus.md"
+    }
+  ]
+}

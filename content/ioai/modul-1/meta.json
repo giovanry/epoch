@@ -1,0 +1,466 @@
+{
+  "moduleId": "modul-1",
+  "moduleNumber": 1,
+  "title": "Modul 1: Materi Dasar Artificial Intelligence",
+  "stage": "Tahap 1",
+  "authors": "Tim Pembina IOAI Indonesia",
+  "edition": "Juli 2025",
+  "description": "Pengenalan Machine Learning, fondasi matematika (aljabar linear dan kalkulus), statistika & peluang, serta pengantar Python dan NumPy.",
+  "sourcePdfUrl": "https://ioai.toki.id/assets/modul/Modul_1_IOAI__Materi_Dasar.pdf",
+  "chapters": [
+    {
+      "slug": "00-pengantar",
+      "chapterNumber": 0,
+      "title": "Pengantar",
+      "estimatedMinutes": 4,
+      "headings": [],
+      "file": "00-pengantar.md"
+    },
+    {
+      "slug": "01-pengenalan-machine-learning",
+      "chapterNumber": 1,
+      "title": "Pengenalan Machine Learning",
+      "estimatedMinutes": 4,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "1-1-apa-itu-machine-learning",
+          "title": "1.1 Apa Itu Machine Learning?"
+        },
+        {
+          "level": 2,
+          "slug": "1-2-jenis-jenis-machine-learning",
+          "title": "1.2 Jenis-jenis Machine Learning"
+        },
+        {
+          "level": 3,
+          "slug": "1-2-1-supervised-learning",
+          "title": "1.2.1 Supervised Learning"
+        },
+        {
+          "level": 3,
+          "slug": "1-2-2-unsupervised-learning",
+          "title": "1.2.2 Unsupervised Learning"
+        },
+        {
+          "level": 3,
+          "slug": "1-2-3-reinforcement-learning-sekilas",
+          "title": "1.2.3 Reinforcement Learning (sekilas)"
+        },
+        {
+          "level": 2,
+          "slug": "1-3-tugas-tugas-dalam-machine-learning",
+          "title": "1.3 Tugas-Tugas dalam Machine Learning"
+        },
+        {
+          "level": 3,
+          "slug": "1-3-1-klasifikasi",
+          "title": "1.3.1 Klasifikasi"
+        },
+        {
+          "level": 3,
+          "slug": "1-3-2-regresi",
+          "title": "1.3.2 Regresi"
+        },
+        {
+          "level": 3,
+          "slug": "1-3-3-clustering",
+          "title": "1.3.3 Clustering"
+        },
+        {
+          "level": 3,
+          "slug": "1-3-4-tugas-lainnya-sekilas",
+          "title": "1.3.4 Tugas Lainnya (sekilas)"
+        },
+        {
+          "level": 2,
+          "slug": "1-4-contoh-penerapan-machine-learning-dalam-kehidup",
+          "title": "1.4 Contoh Penerapan Machine Learning dalam Kehidup-"
+        }
+      ],
+      "file": "01-pengenalan-machine-learning.md"
+    },
+    {
+      "slug": "02-dasar-dasar-matematika",
+      "chapterNumber": 2,
+      "title": "Dasar-Dasar Matematika",
+      "estimatedMinutes": 9,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "2-1-pendahuluan",
+          "title": "2.1 Pendahuluan"
+        },
+        {
+          "level": 2,
+          "slug": "2-2-aljabar-linear",
+          "title": "2.2 Aljabar Linear"
+        },
+        {
+          "level": 3,
+          "slug": "2-2-1-skalar-vektor-dan-matriks",
+          "title": "2.2.1 Skalar, Vektor, dan Matriks"
+        },
+        {
+          "level": 3,
+          "slug": "2-2-2-operasi-matriks",
+          "title": "2.2.2 Operasi Matriks"
+        },
+        {
+          "level": 3,
+          "slug": "2-2-3-invers-matriks",
+          "title": "2.2.3 Invers Matriks"
+        },
+        {
+          "level": 3,
+          "slug": "2-2-4-ketergantungan-dan-kebebasan-linear",
+          "title": "2.2.4 Ketergantungan dan Kebebasan Linear"
+        },
+        {
+          "level": 3,
+          "slug": "2-2-5-rank-matriks",
+          "title": "2.2.5 Rank Matriks"
+        },
+        {
+          "level": 3,
+          "slug": "2-2-6-eigenvalue-dan-eigenvektor",
+          "title": "2.2.6 Eigenvalue dan Eigenvektor"
+        },
+        {
+          "level": 3,
+          "slug": "2-2-7-faktorisasi-matriks-lu-dan-svd",
+          "title": "2.2.7 Faktorisasi Matriks: LU dan SVD"
+        },
+        {
+          "level": 2,
+          "slug": "2-3-kalkulus-turunan-dan-aplikasinya",
+          "title": "2.3 Kalkulus: Turunan dan Aplikasinya"
+        },
+        {
+          "level": 3,
+          "slug": "2-3-1-dasar-dan-arti-dari-turunan",
+          "title": "2.3.1 Dasar dan Arti dari Turunan"
+        },
+        {
+          "level": 3,
+          "slug": "2-3-2-turunan-pertama-dan-kedua",
+          "title": "2.3.2 Turunan Pertama dan Kedua"
+        },
+        {
+          "level": 3,
+          "slug": "2-3-3-turunan-untuk-fungsi-banyak-variabel",
+          "title": "2.3.3 Turunan untuk Fungsi Banyak Variabel"
+        },
+        {
+          "level": 3,
+          "slug": "2-3-4-turunan-berarah-dan-gradien",
+          "title": "2.3.4 Turunan Berarah dan Gradien"
+        },
+        {
+          "level": 3,
+          "slug": "2-3-5-titik-kritis-dan-uji-turunan-kedua",
+          "title": "2.3.5 Titik Kritis dan Uji Turunan Kedua"
+        },
+        {
+          "level": 3,
+          "slug": "2-3-6-gradient-descent-satu-variabel-multivariat",
+          "title": "2.3.6 Gradient Descent (Satu Variabel & Multivariat)"
+        },
+        {
+          "level": 3,
+          "slug": "implementasi-ringkas-di-python-numpy",
+          "title": "Implementasi Ringkas di Python (NumPy)"
+        },
+        {
+          "level": 2,
+          "slug": "referensi-lanjutan",
+          "title": "Referensi Lanjutan"
+        }
+      ],
+      "file": "02-dasar-dasar-matematika.md"
+    },
+    {
+      "slug": "03-dasar-dasar-statistika",
+      "chapterNumber": 3,
+      "title": "Dasar-dasar Statistika",
+      "estimatedMinutes": 19,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "3-1-pendahuluan-data-dan-variabel-acak",
+          "title": "3.1 Pendahuluan: Data dan Variabel Acak"
+        },
+        {
+          "level": 3,
+          "slug": "3-1-1-apa-itu-data-dan-datum",
+          "title": "3.1.1 Apa itu Data dan Datum?"
+        },
+        {
+          "level": 3,
+          "slug": "3-1-2-variabel-dan-variabel-acak",
+          "title": "3.1.2 Variabel dan Variabel Acak"
+        },
+        {
+          "level": 3,
+          "slug": "3-1-3-jenis-data-dan-variabel",
+          "title": "3.1.3 Jenis Data dan Variabel"
+        },
+        {
+          "level": 3,
+          "slug": "3-1-4-contoh-ilustratif-dataset-mahasiswa",
+          "title": "3.1.4 Contoh Ilustratif: Dataset Mahasiswa"
+        },
+        {
+          "level": 3,
+          "slug": "3-1-5-representasi-variabel-acak",
+          "title": "3.1.5 Representasi Variabel Acak"
+        },
+        {
+          "level": 2,
+          "slug": "3-2-peluang-dan-kombinatorika",
+          "title": "3.2 Peluang dan Kombinatorika"
+        },
+        {
+          "level": 3,
+          "slug": "3-2-1-apa-itu-peluang",
+          "title": "3.2.1 Apa itu Peluang?"
+        },
+        {
+          "level": 3,
+          "slug": "3-2-2-ruang-sampel-dan-kejadian",
+          "title": "3.2.2 Ruang Sampel dan Kejadian"
+        },
+        {
+          "level": 3,
+          "slug": "3-2-3-aturan-penjumlahan-peluang",
+          "title": "3.2.3 Aturan Penjumlahan Peluang"
+        },
+        {
+          "level": 3,
+          "slug": "3-2-4-aturan-perkalian-peluang",
+          "title": "3.2.4 Aturan Perkalian Peluang"
+        },
+        {
+          "level": 3,
+          "slug": "3-2-5-kombinatorika-dasar",
+          "title": "3.2.5 Kombinatorika Dasar"
+        },
+        {
+          "level": 2,
+          "slug": "3-3-statistika-deskriptif",
+          "title": "3.3 Statistika Deskriptif"
+        },
+        {
+          "level": 3,
+          "slug": "3-3-1-ukuran-pemusatan",
+          "title": "3.3.1 Ukuran Pemusatan"
+        },
+        {
+          "level": 3,
+          "slug": "3-3-2-ukuran-penyebaran",
+          "title": "3.3.2 Ukuran Penyebaran"
+        },
+        {
+          "level": 3,
+          "slug": "3-3-3-ukuran-posisi",
+          "title": "3.3.3 Ukuran Posisi"
+        },
+        {
+          "level": 3,
+          "slug": "3-3-4-kegunaan-dalam-machine-learning",
+          "title": "3.3.4 Kegunaan dalam Machine Learning"
+        },
+        {
+          "level": 2,
+          "slug": "3-4-outlier-pencilan",
+          "title": "3.4 Outlier (Pencilan)"
+        },
+        {
+          "level": 3,
+          "slug": "3-4-1-contoh-sederhana",
+          "title": "3.4.1 Contoh Sederhana"
+        },
+        {
+          "level": 3,
+          "slug": "3-4-2-metode-deteksi-outlier",
+          "title": "3.4.2 Metode Deteksi Outlier"
+        },
+        {
+          "level": 3,
+          "slug": "3-4-3-penanganan-outlier",
+          "title": "3.4.3 Penanganan Outlier"
+        },
+        {
+          "level": 3,
+          "slug": "3-4-4-outlier-pencilan-dalam-machine-learning",
+          "title": "3.4.4 Outlier (pencilan) dalam Machine Learning"
+        },
+        {
+          "level": 2,
+          "slug": "3-5-distribusi-variabel-acak",
+          "title": "3.5 Distribusi Variabel Acak"
+        },
+        {
+          "level": 3,
+          "slug": "3-5-1-distribusi-uniform-seragam",
+          "title": "3.5.1 Distribusi Uniform (Seragam)"
+        },
+        {
+          "level": 3,
+          "slug": "3-5-2-distribusi-normal-gaussian",
+          "title": "3.5.2 Distribusi Normal (Gaussian)"
+        },
+        {
+          "level": 3,
+          "slug": "3-5-3-distribusi-binomial",
+          "title": "3.5.3 Distribusi Binomial"
+        },
+        {
+          "level": 3,
+          "slug": "3-5-4-distribusi-poisson",
+          "title": "3.5.4 Distribusi Poisson"
+        },
+        {
+          "level": 3,
+          "slug": "3-5-5-perbandingan-distribusi-diskret-vs-kontinu",
+          "title": "3.5.5 Perbandingan Distribusi Diskret vs Kontinu"
+        },
+        {
+          "level": 3,
+          "slug": "3-5-6-distribusi-sampling-dan-inferensi-sederhana",
+          "title": "3.5.6 Distribusi Sampling dan Inferensi Sederhana"
+        },
+        {
+          "level": 2,
+          "slug": "3-6-korelasi-dan-hubungan-antar-variabel",
+          "title": "3.6 Korelasi dan Hubungan Antar Variabel"
+        },
+        {
+          "level": 3,
+          "slug": "3-6-1-apa-itu-korelasi",
+          "title": "3.6.1 Apa itu Korelasi?"
+        },
+        {
+          "level": 3,
+          "slug": "3-6-2-koefisien-korelasi-pearson",
+          "title": "3.6.2 Koefisien Korelasi Pearson"
+        },
+        {
+          "level": 3,
+          "slug": "3-6-3-visualisasi-korelasi",
+          "title": "3.6.3 Visualisasi Korelasi"
+        },
+        {
+          "level": 3,
+          "slug": "3-6-4-korelasi-vs-kausalitas",
+          "title": "3.6.4 Korelasi vs Kausalitas"
+        },
+        {
+          "level": 3,
+          "slug": "3-6-5-korelasi-dalam-machine-learning",
+          "title": "3.6.5 Korelasi dalam Machine Learning"
+        },
+        {
+          "level": 2,
+          "slug": "3-7-analisis-data-eksploratif-eda",
+          "title": "3.7 Analisis Data Eksploratif (EDA)"
+        },
+        {
+          "level": 3,
+          "slug": "3-7-1-tahapan-eda-umum",
+          "title": "3.7.1 Tahapan EDA Umum"
+        },
+        {
+          "level": 3,
+          "slug": "3-7-2-contoh-pertanyaan-yang-dijawab-dalam-eda",
+          "title": "3.7.2 Contoh Pertanyaan yang Dijawab dalam EDA"
+        },
+        {
+          "level": 2,
+          "slug": "3-8-visualisasi-data-dalam-eda",
+          "title": "3.8 Visualisasi Data dalam EDA"
+        },
+        {
+          "level": 3,
+          "slug": "3-8-1-scatter-plot",
+          "title": "3.8.1 Scatter Plot"
+        },
+        {
+          "level": 3,
+          "slug": "3-8-2-line-plot",
+          "title": "3.8.2 Line Plot"
+        },
+        {
+          "level": 3,
+          "slug": "3-8-3-box-plot",
+          "title": "3.8.3 Box Plot"
+        },
+        {
+          "level": 3,
+          "slug": "3-8-4-bar-chart",
+          "title": "3.8.4 Bar Chart"
+        },
+        {
+          "level": 3,
+          "slug": "3-8-5-histogram",
+          "title": "3.8.5 Histogram"
+        },
+        {
+          "level": 3,
+          "slug": "3-8-6-heatmap-korelasi",
+          "title": "3.8.6 Heatmap Korelasi"
+        },
+        {
+          "level": 3,
+          "slug": "3-8-7-pairplot-multiplot",
+          "title": "3.8.7 Pairplot (Multiplot)"
+        }
+      ],
+      "file": "03-dasar-dasar-statistika.md"
+    },
+    {
+      "slug": "04-pengantar-pemrograman-python",
+      "chapterNumber": 4,
+      "title": "Pengantar Pemrograman Python",
+      "estimatedMinutes": 8,
+      "headings": [
+        {
+          "level": 2,
+          "slug": "4-1-lingkungan-pengembangan-python",
+          "title": "4.1 Lingkungan Pengembangan Python"
+        },
+        {
+          "level": 2,
+          "slug": "4-2-dasar-sintaks-dan-tipe-data",
+          "title": "4.2 Dasar Sintaks dan Tipe Data"
+        },
+        {
+          "level": 2,
+          "slug": "4-3-struktur-data-list-tuple-dictionary",
+          "title": "4.3 Struktur Data: List, Tuple, Dictionary"
+        },
+        {
+          "level": 2,
+          "slug": "4-4-kontrol-alur-pengkondisian-dan-perulangan",
+          "title": "4.4 Kontrol Alur: Pengkondisian dan Perulangan"
+        },
+        {
+          "level": 2,
+          "slug": "4-5-fungsi-dan-input-ouput-sederhana",
+          "title": "4.5 Fungsi dan Input/Ouput Sederhana"
+        },
+        {
+          "level": 2,
+          "slug": "4-6-fungsi-lanjutan-dan-teknik-python-efisien",
+          "title": "4.6 Fungsi Lanjutan dan Teknik Python Efisien"
+        },
+        {
+          "level": 2,
+          "slug": "4-7-pengenalan-numpy",
+          "title": "4.7 Pengenalan NumPy"
+        }
+      ],
+      "file": "04-pengantar-pemrograman-python.md"
+    }
+  ]
+}

@@ -10,6 +10,8 @@ export type TrackId = "explore-python" | "optimize-code" | "harness-ai";
 export type GroqModelId =
   | "llama-3.3-70b-versatile"
   | "llama-3.1-8b-instant"
+  | "openai/gpt-oss-120b"
+  | "openai/gpt-oss-20b"
   | "local-fallback";
 
 export interface ExperimentRun {
