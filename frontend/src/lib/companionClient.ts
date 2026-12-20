@@ -16,10 +16,51 @@ export interface CompanionTelemetry {
   cpuPercent: number;
   ramUsedGb: number;
   ramTotalGb: number;
+  diskUsedGb?: number;
+  diskTotalGb?: number;
   gpuAvailable: boolean;
   gpuName: string | null;
   vramUsedGb: number;
   vramTotalGb: number;
+}
+
+export interface CompanionDatasetFileEntry {
+  name: string;
+  relativePath: string;
+  mountPath: string;
+  sizeBytes: number;
+  extension: string;
+}
+
+export interface CompanionDatasetTree {
+  inputs: {
+    slug: string;
+    mountPath: string;
+    fileCount: number;
+    totalBytes: number;
+    files: CompanionDatasetFileEntry[];
+  }[];
+  outputs: CompanionDatasetFileEntry[];
+}
+
+export interface CompanionDatasetPreview {
+  format: string;
+  mountPath: string;
+  sizeBytes: number;
+  totalRows?: number;
+  totalCols?: number;
+  columns: {
+    name: string;
+    dtype: string;
+    missingCount: number;
+    missingPercent: number;
+    uniqueCount: number;
+    min?: number | null;
+    max?: number | null;
+    mean?: number | null;
+  }[];
+  rows: Record<string, unknown>[];
+  textPreview?: string;
 }
 
 export function getSavedCompanionToken(): string {
@@ -161,4 +202,134 @@ export async function executeViaCompanionWs(
       reject(new Error("Companion WebSocket connection failed."));
     };
   });
+}
+
+export async function interruptCompanionKernel(sessionId: string, token: string): Promise<boolean> {
+  try {
+    const res = await fetch(`${COMPANION_URL}/kernel/${encodeURIComponent(sessionId)}/interrupt`, {
+      method: "POST",
+      headers: { "X-Epoch-Token": token },
+      signal: AbortSignal.timeout(3000),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+export async function restartCompanionKernel(sessionId: string, token: string): Promise<boolean> {
+  try {
+    const res = await fetch(`${COMPANION_URL}/kernel/${encodeURIComponent(sessionId)}/restart`, {
+      method: "POST",
+      headers: { "X-Epoch-Token": token },
+      signal: AbortSignal.timeout(5000),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+export async function mountCompanionDataset(
+  token: string,
+  payload: { slug: string; sourceUrl?: string; filename?: string; contentText?: string }
+): Promise<{ slug: string; mountPath: string; files: CompanionDatasetFileEntry[] }> {
+  const res = await fetch(`${COMPANION_URL}/datasets/mount`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Epoch-Token": token,
+    },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(120000),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.detail || `Mount dataset gagal (HTTP ${res.status})`);
+  }
+  return res.json();
+}
+
+export async function kaggleFetchCompanionDataset(
+  token: string,
+  slugOrUrl: string
+): Promise<{
+  slug: string;
+  kaggleSlug: string;
+  mountPath: string;
+  files: CompanionDatasetFileEntry[];
+  needsCredentials?: boolean;
+  message?: string;
+}> {
+  const res = await fetch(`${COMPANION_URL}/datasets/kaggle-fetch`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Epoch-Token": token,
+    },
+    body: JSON.stringify({ slugOrUrl }),
+    signal: AbortSignal.timeout(120000),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.detail || `Kaggle fetch gagal (HTTP ${res.status})`);
+  }
+  return res.json();
+}
+
+export async function uploadCompanionDataset(
+  token: string,
+  slug: string,
+  file: File
+): Promise<{ slug: string; mountPath: string; files: CompanionDatasetFileEntry[] }> {
+  const fd = new FormData();
+  fd.append("slug", slug);
+  fd.append("file", file);
+  const res = await fetch(`${COMPANION_URL}/datasets/upload`, {
+    method: "POST",
+    headers: { "X-Epoch-Token": token },
+    body: fd,
+    signal: AbortSignal.timeout(120000),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.detail || `Upload gagal (HTTP ${res.status})`);
+  }
+  return res.json();
+}
+
+export async function fetchCompanionDatasetTree(token: string): Promise<CompanionDatasetTree | null> {
+  try {
+    const res = await fetch(`${COMPANION_URL}/datasets/tree`, {
+      headers: { "X-Epoch-Token": token },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as CompanionDatasetTree;
+  } catch {
+    return null;
+  }
+}
+
+export async function previewCompanionDatasetFile(
+  token: string,
+  mountPath: string,
+  rows = 20
+): Promise<CompanionDatasetPreview> {
+  const res = await fetch(
+    `${COMPANION_URL}/datasets/preview?path=${encodeURIComponent(mountPath)}&rows=${rows}`,
+    {
+      headers: { "X-Epoch-Token": token },
+      signal: AbortSignal.timeout(8000),
+    }
+  );
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.detail || `Gagal mempratinjau berkas (HTTP ${res.status})`);
+  }
+  return res.json();
+}
+
+export function getCompanionTerminalWsUrl(token: string): string {
+  return `ws://127.0.0.1:8765/ws/terminal?token=${encodeURIComponent(token)}`;
 }

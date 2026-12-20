@@ -25,36 +25,20 @@ Transfer learning adalah teknik penting dalam deep learning di mana sebuah model
 Fine-tuning dilakukan dengan memuat model pretrained, kemudian menyesuaikan struktur akhirnya (biasanya layer klasifikasi) dan mengatur parameter yang ingin dilatih ulang. Contoh kode berikut menunjukkan cara fine-tuning model ResNet pada dataset baru:
 
 ```python
-import torchvision . models as models
-import torch . nn as nn
-```
+import torchvision.models as models
+import torch.nn as nn
 
-model = models . resnet18 ( pretrained=True )
+model = models.resnet18(pretrained=True)
+for param in model.parameters():
+    param.requires_grad = False  # freeze semua layer
 
-```python
-for param in model . parameters ( ) :
-```
-
-param . requires_grad = False
-
-```python
-# f r e e z e semua layer
+# Ganti classifier terakhir (misalnya untuk 10 kelas baru)
+num_ftrs = model.fc.in_features
+model.fc = nn.Linear(num_ftrs, 10)
 ```
 
 ```python
-# Ganti
-```
-
-c l a s s i f i e r terakhir num_ftrs = model . fc . in_features model . fc = nn . Linear ( num_ftrs , 10)
-
-```python
-# misalnya untuk 10 kelas
-```
-
-baru
-
-```python
-# Sekarang hanya model . fc
+# Sekarang hanya model.fc
 ```
 
 yang akan d i l a t i h optimizer = torch . optim .Adam( model . fc . parameters () , l r=1e-3) Kita juga bisa memilih untuk melatih kembali sebagian layer awal (unfreeze bertahap) jika dataset cukup besar dan memiliki domain yang berbeda dari ImageNet.
@@ -75,9 +59,8 @@ Meskipun CNN bekerja sangat baik dalam klasifikasi dan deteksi objek, interpreta
 
 Perkembangan Terbaru Topik Lanjut dalam Computer Vision ⋄ Feature map: hasil aktivasi pada layer tertentu, menunjukkan area penting dari input. ⋄ Grad-CAM (Gradient-weighted Class Activation Mapping): menunjukkan area gambar mana yang paling berkontribusi pada prediksi model. Grad-CAM dapat digunakan untuk menjelaskan keputusan model CNN dalam klasifikasi gambar. Contoh visualisasi interaktif CNN dapat dilihat di situs: ⋄
 
-```python
 https://poloclub.github.io/cnn-explainer/
-```
+
 
 ## 5.5 Arsitektur Modern dan Perkembangan Terbaru
 

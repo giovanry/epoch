@@ -41,15 +41,15 @@ Klasifikasi Citra (Image Classification) (CNN)
 ```python
 import torch
 import torchvision
-import torchvision . transforms
+import torchvision.transforms
 ```
 
 as transforms
 
 ```python
-import torch . optim as optim
-import torch . nn as nn
-import torch . nn . functional
+import torch.optim as optim
+import torch.nn as nn
+import torch.nn.functional
 ```
 
 as F
@@ -67,55 +67,59 @@ Transformasi dan Load CIFAR-10 transform = transforms . Compose ( [ transforms .
 Arsitektur CNN Sederhana
 
 ```python
-class SimpleCNN(nn . Module ) :
-def __init__( s e l f ) :
+class SimpleCNN(nn.Module):
+    def __init__(self):
+        super(SimpleCNN, self).__init__()
+        self.conv1 = nn.Conv2d(3, 16, 3, padding=1)
+        self.pool = nn.MaxPool2d(2, 2)
+        self.conv2 = nn.Conv2d(16, 32, 3, padding=1)
+        self.fc1 = nn.Linear(32 * 8 * 8, 64)
+        self.fc2 = nn.Linear(64, 10)
+
+    def forward(self, x):
+        x = self.pool(F.relu(self.conv1(x)))  # 16x16x16
+        x = self.pool(F.relu(self.conv2(x)))  # 32x8x8
+        x = x.view(-1, 32 * 8 * 8)
+        x = F.relu(self.fc1(x))
+        x = self.fc2(x)
+        return x
+
+# 3. Inisialisasi Model, Loss dan Optimizer
+net = SimpleCNN()
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+net.to(device)
+criterion = nn.CrossEntropyLoss()
+optimizer = optim.Adam(net.parameters(), lr=0.001)
+
+# 4. Training Loop
+for epoch in range(5):  # 5 epoch
+    running_loss = 0.0
+    for i, data in enumerate(trainloader, 0):
+        inputs, labels = data[0].to(device), data[1].to(device)
+        optimizer.zero_grad()
+        outputs = net(inputs)
+        loss = criterion(outputs, labels)
+        loss.backward()
+        optimizer.step()
+        running_loss += loss.item()
+        if i % 100 == 99:
+            print(f"[{epoch + 1}, {i + 1}] loss: {running_loss / 100:.3f}")
+            running_loss = 0.0
+
+# 5. Evaluasi Akurasi
+correct = 0
+total = 0
+with torch.no_grad():
+    for data in testloader:
+        images, labels = data[0].to(device), data[1].to(device)
+        outputs = net(images)
+        _, predicted = torch.max(outputs.data, 1)
+        total += labels.size(0)
+        correct += (predicted == labels).sum().item()
+print(f"Akurasi pada data uji: {100 * correct / total:.2f}%")
 ```
 
-super(SimpleCNN , s e l f ) . __init__ () s e l f . conv1 = nn . Conv2d (3 , 16 , 3 , padding=1) s e l f . pool = nn . MaxPool2d (2 , 2) s e l f . conv2 = nn . Conv2d (16 , 32 , 3 , padding=1) s e l f . fc1 = nn . Linear (32 ∗8 ∗8 , 64) s e l f . fc2 = nn . Linear (64 , 10)
-
-```python
-def forward ( s e l f , x ) :
-```
-
-x = s e l f . pool (F. relu ( s e l f . conv1 (x ) ) )
-
-```python
-# 16x16x16
-```
-
-x = s e l f . pool (F. relu ( s e l f . conv2 (x ) ) )
-
-```python
-# 32x8x8
-```
-
-Klasifikasi Citra (Image Classification) (CNN) x = x . view(-1, 32 ∗8 ∗8) x = F. relu ( s e l f . fc1 (x )) x = s e l f . fc2 (x)
-
-```python
-return x
-# 3.
-```
-
-I n i s i a l i s a s i Model , Loss dan Optimizer net = SimpleCNN () device = torch . device ( " cuda " i f torch . cuda . is_available () else " cpu " ) net . to ( device ) c r i t e r i o n = nn . CrossEntropyLoss () optimizer = optim .Adam( net . parameters () , l r =0.001)
-
-```python
-# 4.
-```
-
-Training Loop
-
-```python
-for epoch in range ( 5 ) :
-# 5 epoch
-```
-
-running_loss = 0.0 for i , data in enumerate( trainloader , 0 ) : inputs , l a b e l s = data [ 0 ] . to ( device ) , data [ 1 ] . to ( device ) optimizer . zero_grad () outputs = net ( inputs ) l o s s = c r i t e r i o n ( outputs , l a b e l s ) l o s s . backward () optimizer . step () running_loss += l o s s . item () i f i % 100 == 99: print ( f " [{ epoch+1},␣{ i +1}]␣l o s s : ␣{ running_loss /100:.3 f } " ) running_loss = 0.0
-
-```python
-# 5.
-```
-
-Evaluasi Akurasi correct = 0 t o t a l = 0 with torch . no_grad ( ) : for data in t e s t l o a d e r : images , l a b e l s = data [ 0 ] . to ( device ) , data [ 1 ] . to ( device ) outputs = net ( images ) _, predicted = torch .max( outputs . data , 1) t o t a l += l a b e l s . s i z e (0) correct += ( predicted == l a b e l s ) .sum( ) . item () print ( f " Akurasi␣pada␣data␣u j i : ␣{100␣∗␣correct ␣/␣t o t a l : . 2 f}%" ) , CNN telah merevolusi computer vision karena kemampuannya dalam mengenali pola visual dari citra mentah. Di bagian berikutnya, kita akan membahas arsitektur CNN modern seperti ResNet yang mengatasi beberapa kelemahan CNN tradisional.
+CNN telah merevolusi computer vision karena kemampuannya dalam mengenali pola visual dari citra mentah. Di bagian berikutnya, kita akan membahas arsitektur CNN modern seperti ResNet yang mengatasi beberapa kelemahan CNN tradisional.
 
 dan Lainnya Klasifikasi Citra (Image Classification)
 
@@ -138,8 +142,8 @@ Klasifikasi Citra (Image Classification) dan Lainnya ⋄ ResNet-50: arsitektur s
 4. Implementasi ResNet di PyTorch PyTorch menyediakan implementasi bawaan dari berbagai model ResNet. Berikut contoh penggunaannya: Listing 2.2. Menggunakan ResNet-18 untuk klasifikasi
 
 ```python
-import torchvision . models as models
-import torch . nn as nn
+import torchvision.models as models
+import torch.nn as nn
 ```
 
 model = models . resnet18 ( pretrained=True )
@@ -154,9 +158,8 @@ output agar sesuai dengan CIFAR-10 (10 kelas ) num_ftrs = model . fc . in_featur
 
 6. Perbandingan Arsitektur Tabel 2.1. Perbandingan arsitektur CNN populer Contoh Implementasi ResNet18 pada CIFAR-10
 
-```python
 Berikut contoh penggunaan arsitektur ResNet18 dari pustaka torchvision untuk klasi-
-```
+
 
 fikasi gambar CIFAR-10:
 
@@ -164,16 +167,16 @@ dan Lainnya Klasifikasi Citra (Image Classification) Listing 2.3. Training ResNe
 
 ```python
 import torch
-import torch . nn as nn
+import torch.nn as nn
 import torchvision
-import torchvision . transforms
+import torchvision.transforms
 ```
 
 as transforms
 
 ```python
-import torchvision . models as models
-import torch . optim as optim
+import torchvision.models as models
+import torch.optim as optim
 # 1.
 ```
 
@@ -195,30 +198,40 @@ output-nya model = models . resnet18 ( pretrained=True ) model . fc = nn . Linea
 # CIFAR-10 = 10 kelas
 ```
 
-device = torch . device ( " cuda " i f torch . cuda . is_available () else " cpu " ) model = model . to ( device )
-
 ```python
-# 3.
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+model = model.to(device)
+
+# 3. Optimizer dan Loss
+criterion = nn.CrossEntropyLoss()
+optimizer = optim.Adam(model.parameters(), lr=0.001)
+
+# 4. Training loop (5 epoch)
+for epoch in range(5):
+    model.train()
+    running_loss = 0.0
+    for inputs, labels in trainloader:
+        inputs, labels = inputs.to(device), labels.to(device)
+        optimizer.zero_grad()
+        outputs = model(inputs)
+        loss = criterion(outputs, labels)
+        loss.backward()
+        optimizer.step()
+        running_loss += loss.item()
+    print(f"Epoch {epoch + 1}, Loss: {running_loss / len(trainloader):.4f}")
+
+# 5. Evaluasi akurasi
+model.eval()
+correct = 0
+total = 0
+with torch.no_grad():
+    for inputs, labels in testloader:
+        inputs, labels = inputs.to(device), labels.to(device)
+        outputs = model(inputs)
+        _, predicted = torch.max(outputs, 1)
+        total += labels.size(0)
+        correct += (predicted == labels).sum().item()
+print(f"Akurasi data uji: {100 * correct / total:.2f}%")
 ```
 
-Optimizer dan Loss c r i t e r i o n = nn . CrossEntropyLoss () optimizer = optim .Adam( model . parameters () , l r =0.001)
-
-```python
-# 4.
-```
-
-Training loop (5 epoch )
-
-```python
-for epoch in range ( 5 ) :
-```
-
-model . train () running_loss = 0.0 for inputs , l a b e l s in trainloader : inputs , l a b e l s = inputs . to ( device ) , l a b e l s . to ( device ) optimizer . zero_grad () outputs = model ( inputs ) l o s s = c r i t e r i o n ( outputs , l a b e l s )
-
-Klasifikasi Citra (Image Classification) dan Lainnya l o s s . backward () optimizer . step () running_loss += l o s s . item () print ( f " Epoch␣{epoch+1},␣Loss : ␣{ running_loss / len ( trainloader ) : . 4 f } " )
-
-```python
-# 5.
-```
-
-Evaluasi akurasi model . eval () correct = 0 t o t a l = 0 with torch . no_grad ( ) : for inputs , l a b e l s in t e s t l o a d e r : inputs , l a b e l s = inputs . to ( device ) , l a b e l s . to ( device ) outputs = model ( inputs ) _, predicted = torch .max( outputs , 1) t o t a l += l a b e l s . s i z e (0) correct += ( predicted == l a b e l s ) .sum( ) . item () print ( f " Akurasi␣data␣u j i : ␣{100␣∗␣correct ␣/␣t o t a l : . 2 f}%" ) , Arsitektur modern seperti ResNet telah membuka jalan untuk pelatihan jaringan sangat dalam yang tetap stabil. Di bagian berikutnya, kita akan masuk ke topik yang lebih lanjut, yaitu Object Detection menggunakan model seperti YOLO.
+Arsitektur modern seperti ResNet telah membuka jalan untuk pelatihan jaringan sangat dalam yang tetap stabil. Di bagian berikutnya, kita akan masuk ke topik yang lebih lanjut, yaitu Object Detection menggunakan model seperti YOLO.

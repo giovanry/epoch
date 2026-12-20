@@ -136,8 +136,42 @@ export const notebookRefs = pgTable("notebook_refs", {
     .notNull()
     .references(() => user.id, { onDelete: "cascade" }),
   title: text("title").notNull(),
+  description: text("description"),
+  category: text("category").default("eksplorasi").notNull(),
+  tags: jsonb("tags").$type<string[]>().default([]).notNull(),
+  sourceLabel: text("source_label"),
+  sourceUrl: text("source_url"),
   driveFileId: text("drive_file_id"),
+  linkedCurriculumId: text("linked_curriculum_id"),
   linkedRoadmapNodeId: text("linked_roadmap_node_id"),
+  defaultRuntime: text("default_runtime").default("browser").notNull(),
+  attachedDatasets: jsonb("attached_datasets")
+    .$type<
+      {
+        id: string;
+        slug: string;
+        title: string;
+        mountPath: string;
+        sourceType: string;
+        sourceUrl?: string;
+        format?: string;
+      }[]
+    >()
+    .default([])
+    .notNull(),
+  versions: jsonb("versions")
+    .$type<
+      {
+        version: number;
+        label: string;
+        savedAt: string;
+        snapshotCellCount: number;
+        cells?: unknown[];
+      }[]
+    >()
+    .default([])
+    .notNull(),
+  ipynbJson: jsonb("ipynb_json").$type<Record<string, unknown> | null>(),
   isPublicShare: boolean("is_public_share").default(false).notNull(),
   lastSyncedAt: timestamp("last_synced_at"),
   createdAt: timestamp("created_at").defaultNow().notNull(),

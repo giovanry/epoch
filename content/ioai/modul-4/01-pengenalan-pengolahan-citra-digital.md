@@ -16,26 +16,24 @@ sourcePdfUrl: "https://ioai.toki.id/assets/modul/Modul_4_IOAI__Pengenalan_Comput
 
 Citra digital (digital image) adalah representasi visual dari objek nyata yang disimpan dalam bentuk matriks nilai-nilai numerik. Setiap nilai tersebut disebut piksel (picture element), dan merepresentasikan intensitas cahaya atau warna di suatu titik koordinat pada citra. Citra berwarna biasanya disimpan dalam format RGB, di mana setiap piksel memiliki tiga komponen: R (Red), G (Green), dan B (Blue), masing-masing dengan nilai antara 0 hingga 255. Sebaliknya, citra hitam-putih atau grayscale hanya memiliki satu channel intensitas. Citra digital dapat disimpan dalam berbagai format, antara lain: ⋄ JPEG/JPG: format kompresi lossy, umum digunakan untuk fotografi. ⋄ PNG: format lossless, mendukung transparansi. ⋄ BMP, TIFF: format tidak terkompresi, digunakan dalam aplikasi profesional. Secara teknis, citra digital merupakan sebuah array 2D (untuk grayscale) atau 3D (untuk RGB), dengan dimensi: ⋄
 
-```python
 (tinggi, lebar) untuk grayscale.
-```
+
 
 ⋄
 
-```python
 (tinggi, lebar, 3) untuk RGB.
-```
+
 
 Sebagai contoh, citra berukuran 128x128 piksel dengan 3 channel warna memiliki total 128 \times 128 \times 3 = 49.152 nilai piksel. , Contoh Representasi Piksel:
 
-```python
+```text
 Pixel RGB (45, 120, 200)
 Artinya: Merah = 45, Hijau = 120, Biru = 200
 ```
 
 Contoh representasi grayscale:
 
-```python
+```text
 Pixel intensitas: 180
 Artinya: Piksel agak terang (dalam skala 0-255)
 ```
@@ -44,48 +42,46 @@ Artinya: Piksel agak terang (dalam skala 0-255)
 
 Dalam pengolahan citra digital, langkah pertama yang umum dilakukan adalah membaca (load) citra dari file dan menampilkannya agar dapat divisualisasi dan dianalisis. Kita dapat menggunakan beberapa pustaka Python untuk tujuan ini, seperti: ⋄
 
-```python
 OpenCV - pustaka populer untuk Computer Vision yang efisien dan cepat.
-```
+
 
 ⋄
 
-```python
 Matplotlib - pustaka visualisasi umum, juga dapat digunakan untuk menampilkan
-```
+
 
 gambar. Membaca Citra dengan OpenCV Berikut contoh kode untuk membaca dan menampilkan citra: Listing 1.1. Membaca dan menampilkan citra dengan OpenCV dan Matplotlib
 
 ```python
 import cv2
-import matplotlib . pyplot as
+import matplotlib.pyplot as plt
+
+# Membaca citra (dalam format BGR secara default oleh OpenCV)
+img = cv2.imread("gambar.jpg")
+
+# Konversi ke RGB untuk ditampilkan dengan matplotlib
+img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+# Menampilkan citra
+plt.imshow(img_rgb)
+plt.title("Contoh Citra")
+plt.axis("off")
+plt.show()
 ```
 
-plt
+Catatan: OpenCV secara default membaca gambar dalam format BGR, bukan RGB, sehingga perlu dikonversi sebelum ditampilkan dengan matplotlib.
+
+Membaca Citra dalam Grayscale Jika ingin membaca citra dalam mode hitam-putih (grayscale), kita bisa menggunakan parameter tambahan:
+
+**Listing 1.2. Membaca citra grayscale**
 
 ```python
-# Membaca c i t r a
+gray = cv2.imread("gambar.jpg", cv2.IMREAD_GRAYSCALE)
+plt.imshow(gray, cmap="gray")
+plt.title("Citra Grayscale")
+plt.axis("off")
+plt.show()
 ```
-
-( dalam format BGR secara d e f a u l t oleh OpenCV) img = cv2 . imread ( ' gambar . jpg ' )
-
-```python
-# Konversi ke RGB untuk
-```
-
-ditampilkan dengan m a t p l o t l i b img_rgb = cv2 . cvtColor (img , cv2 .COLOR_BGR2RGB)
-
-```python
-# Menampilkan
-```
-
-c i t r a plt . imshow( img_rgb ) plt . t i t l e ( ' Contoh␣Citra ' ) plt . axis ( ' o f f ' ) plt . show () Catatan: OpenCV secara default membaca gambar dalam format BGR, bukan RGB,
-
-```python
-sehingga perlu dikonversi sebelum ditampilkan dengan matplotlib.
-```
-
-Membaca Citra dalam Grayscale Jika ingin membaca citra dalam mode hitam-putih (grayscale), kita bisa menggunakan parameter tambahan: Listing 1.2. Membaca citra grayscale gray = cv2 . imread ( 'gambar . jpg ' , cv2 .IMREAD_GRAYSCALE) plt . imshow( gray , cmap=' gray ' ) plt . t i t l e ( ' Citra ␣Grayscale ' ) plt . axis ( ' o f f ' ) plt . show ()
 
 Pengenalan Pengolahan Citra Digital Dimensi dan Informasi Dasar Citra Setelah membaca citra, kita bisa melihat bentuk dan tipe datanya: print ( img . shape )
 
@@ -133,21 +129,18 @@ r o t a s i M = cv2 . getRotationMatrix2D ( center , 45 , 1.0) rotated = cv2 . w
 
 4. Flip (Cermin) OpenCV memungkinkan pembalikan citra secara horizontal atau vertikal. ⋄
 
-```python
 flipCode = 0 \to vertical
-```
+
 
 ⋄
 
-```python
 flipCode = 1 \to horizontal
-```
+
 
 ⋄
 
-```python
 flipCode = -1 \to horizontal + vertical
-```
+
 
 Listing 1.6. Flip horizontal f l i p p e d = cv2 . f l i p (img , 1) plt . imshow( cv2 . cvtColor ( flipped , cv2 .COLOR_BGR2RGB)) plt . t i t l e ( ' Citra ␣setelah ␣Flip ␣Horizontal ' ) plt . axis ( ' o f f ' ) plt . show ()
 
@@ -199,26 +192,23 @@ Pengenalan Pengolahan Citra Digital Alternatif lain adalah median blur yang lebi
 
 1. PyImageSearch - Computer Vision and OpenCV Tutorials Situs ini menyediakan banyak tutorial praktis dan penjelasan konsep dasar hingga lanjutan.
 
-```python
 https://pyimagesearch.com/
-```
+
 
 2. OpenCV Documentation Dokumentasi resmi OpenCV mencakup fungsi-fungsi penting dalam pemrosesan citra.
 
-```python
 https://docs.opencv.org/
-```
+
 
 3. Digital Image Processing (3rd Edition) oleh Rafael C. Gonzalez dan Richard E. Woods Buku klasik yang menjelaskan konsep dasar secara teoritis. Cocok untuk pembaca yang ingin pemahaman lebih formal.
 
 4. Practical Python and OpenCV + Case Studies (by Adrian Rosebrock) Buku pemula yang aplikatif untuk memahami pemrosesan citra menggunakan Python.
 
-```python
 https://www.pyimagesearch.com/practical-python-opencv/
-```
+
 
 5. Kaggle: Python Image Processing Notebooks Kaggle menyediakan banyak contoh notebook interaktif yang bisa dijalankan di browser tanpa instalasi.
 
-```python
+```bash
 https://www.kaggle.com/search?q=image+processing+notebook
 ```

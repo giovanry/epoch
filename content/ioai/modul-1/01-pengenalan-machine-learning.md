@@ -58,21 +58,20 @@ dalam Kehidupan Pengenalan Machine Learning
 
 an Machine learning telah digunakan dalam berbagai bidang untuk membantu pekerjaan manusia, meningkatkan efisiensi, dan membuat sistem yang cerdas. Berikut beberapa contoh penerapannya: ⋄ Kesehatan: Diagnosis penyakit dari citra medis (misalnya X-ray). ⋄ Keuangan: Deteksi penipuan kartu kredit. ⋄ Transportasi: Sistem navigasi dan kendaraan otonom. ⋄ Edukasi: Sistem rekomendasi materi belajar. ⋄ Media sosial: Penyaringan konten dan personalisasi feed. Machine learning menjadi fondasi banyak teknologi modern dan terus berkembang pesat, membuka berbagai kemungkinan baru dalam sains dan teknologi. Apa selanjutnya? Memahami jenis pembelajaran dan tugas-tugas dalam machine learning hanyalah langkah awal. Untuk dapat membangun sistem AI yang efektif, kita juga harus mempersiapkan data dengan baik, memahami representasi numerik, serta memahami bagaimana model belajar dari data. Bab-bab selanjutnya akan membimbing Anda secara bertahap melalui aspek-aspek teknis tersebut, dimulai dari dasar/fondasi matematika, statistika dan optimasi, dan juga dasar pemrograman yang diperlukan di machine learning. Referensi dan Bahan Bacaan Lanjutan ⋄
 
-```python
 Google: Machine Learning Crash Course https://developers.google.com/
+
+```python
 machine-learning/crash-course
 ```
 
 ⋄
 
-```python
-Teachable Machine by Google (untuk eksperimen klasifikasi interaktif) https:
-//teachablemachine.withgoogle.com/
-```
+Teachable Machine by Google (untuk eksperimen klasifikasi interaktif) https://teachablemachine.withgoogle.com/
 
 ⋄
 
-```python
 Fast.ai: Introduction to Machine Learning for Coders https://course.
+
+```python
 fast.ai/ml
 ```

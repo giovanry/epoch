@@ -71,18 +71,21 @@ print("Outlier (IQR):", outlier_iqr)
 
 Visualisasi Outlier dengan Boxplot
 
-```python
 Outlier dapat divisualisasikan secara efektif menggunakan boxplot, yang menunjukkan:
-```
+
 
 ⋄ Median dan kuartil data ⋄ Batas atas dan bawah (1.5 IQR dari Q1 dan Q3) ⋄ Titik-titik ekstrem (outlier) sebagai titik terpisah
 
 ```python
 import seaborn as sns
-import matplotlib . pyplot as
+import matplotlib.pyplot as plt
+
+sns.boxplot(x=df["nilai_ujian"])
+plt.title("Boxplot Nilai Ujian")
+plt.show()
 ```
 
-plt sns . boxplot (x=df [ " nilai_ujian " ] ) plt . t i t l e ( " Boxplot␣Nilai ␣Ujian " ) plt . show () Outlier terlihat sebagai titik-titik yang jauh dari box utama. Data ini dapat dianalisis lebih lanjut atau dibersihkan sesuai kebutuhan. Penanganan Outlier Setelah outlier terdeteksi, ada beberapa pendekatan untuk menanganinya: ⋄ Menghapus data outlier (jika dianggap sebagai noise atau kesalahan input). ⋄ Mengganti dengan nilai median atau nilai yang dibatasi (clipping). ⋄ Membiarkan outlier (jika dianggap penting, misalnya dalam deteksi anomali). Contoh penghapusan outlier:
+Outlier terlihat sebagai titik-titik yang jauh dari box utama. Data ini dapat dianalisis lebih lanjut atau dibersihkan sesuai kebutuhan. Penanganan Outlier Setelah outlier terdeteksi, ada beberapa pendekatan untuk menanganinya: ⋄ Menghapus data outlier (jika dianggap sebagai noise atau kesalahan input). ⋄ Mengganti dengan nilai median atau nilai yang dibatasi (clipping). ⋄ Membiarkan outlier (jika dianggap penting, misalnya dalam deteksi anomali). Contoh penghapusan outlier:
 
 ```python
 # Hapus outlier dengan IQR
@@ -121,10 +124,7 @@ print("\nSetelah imputasi:\n", df)
 
 Catatan Penting Imputasi meningkatkan kelengkapan data, namun perlu hati-hati agar tidak menambahkan bias. Misalnya, mengganti semua nilai kosong dengan rata-rata bisa menyamarkan pola sebenarnya jika data awal sangat bervariasi.
 
-```python
-Untuk data kategorikal, strategi umum adalah menggunakan 'strategy='most_frequent''
-pada SimpleImputer.
-```
+Untuk data kategorikal, strategi umum adalah menggunakan `strategy='most_frequent'` pada `SimpleImputer`.
 
 Kesimpulan Penanganan data hilang merupakan langkah penting dalam proses praproses. Pilihan antara menghapus atau mengisi nilai tergantung pada jumlah data hilang dan konteks penggunaannya. Imputasi sederhana seperti rata-rata atau median sering digunakan sebagai solusi cepat dan cukup efektif dalam banyak kasus.
 
@@ -223,27 +223,26 @@ plt.show()
 
 Component Analysis (PCA) Referensi dan Bahan Bacaan Lanjutan ⋄ Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow oleh Aurélien Géron , Bab tentang data preprocessing sangat aplikatif dan mudah diikuti. Cocok bagi pemula yang sudah mulai coding Python. ⋄ Python Data Science Handbook oleh Jake VanderPlas Buku ini menyediakan penjelasan lengkap dan praktis tentang manipulasi data menggunakan NumPy, Pandas, dan visualisasi dengan Matplotlib.
 
-```python
 Tersedia juga versi online: https:
 //jakevdp.github.io/PythonDataScienceHandbook/
-```
+
 
 ⋄ Scikit-learn: Data Preprocessing Guide (resmi) Dokumentasi resmi Scikit-
 
-```python
 learn bagian preprocessing, lengkap dengan contoh dan kode Python. https://
+
+```python
 scikit-learn.org/stable/modules/preprocessing.html
 ```
 
 ⋄ Kaggle: Data Cleaning Course (Free) Kursus interaktif untuk pemula, dengan
 
-```python
 latihan langsung menggunakan Python dan Pandas. https://www.kaggle.com/
+
+```python
 learn/data-cleaning
 ```
 
 ⋄ Towards Data Science (Medium Blog) Artikel populer yang menjelaskan konsep seperti missing values, normalization, encoding, dsb. dengan ilustrasi visual.
 
-```python
 https://towardsdatascience.com/tagged/data-preprocessing
-```

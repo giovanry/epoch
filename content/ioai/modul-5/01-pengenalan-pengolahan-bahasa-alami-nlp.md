@@ -38,24 +38,19 @@ Pengenalan Pengolahan Bahasa Alami (NLP) Lanjutan
 
 ⋄ Jurafsky, D. and Martin, J.H. (2020). Speech and Language Processing (3rd ed.
 
-```python
 draft). https://web.stanford.edu/~jurafsky/slp3/
-```
+
 
 ⋄ Natural Language Processing with Python (O'Reilly Media) , oleh Steven Bird, Ewan Klein, dan Edward Loper.
 
-```python
 Buku gratis tersedia di https://www.nltk.org/book/
-```
+
 
 ⋄ Course: CS224N - Natural Language Processing with Deep Learning (Stanford):
 
-```python
 https://web.stanford.edu/class/cs224n/
-```
+
 
 ⋄ Artikel pengantar NLP oleh Huggingface:
 
-```python
 https://huggingface.co/learn/nlp-course/chapter1
-```

@@ -8,9 +8,9 @@ import { MarkdownMath } from "@/components/reading/MarkdownMath";
 import {
   loadIoaiLocalState,
   saveArenaIoaiAttempts,
-  stagePendingNotebook,
   type ArenaIoaiAttemptsMap,
 } from "@/lib/ioaiProgress";
+import { createStudioNotebook, makeCellId } from "@/lib/notebooksStore";
 
 function formatTimer(sec: number) {
   const h = Math.floor(sec / 3600);
@@ -78,11 +78,10 @@ export const IoaiArenaWorkspace: React.FC = () => {
     setTimerRunning(false);
   };
 
-  const createStarterNotebook = (prob: IoaiArchiveProblem) => {
+  const createStarterNotebook = async (prob: IoaiArchiveProblem) => {
     const code =
       prob.starterCode ||
       `# Starter Notebook: ${prob.title}\nimport numpy as np\nprint("Siap mengerjakan ${prob.title}")\n`;
-    stagePendingNotebook(prob.title, code);
     const next: ArenaIoaiAttemptsMap = {
       ...attempts,
       [prob.id]: {
@@ -93,7 +92,19 @@ export const IoaiArenaWorkspace: React.FC = () => {
     };
     setAttempts(next);
     saveArenaIoaiAttempts(next);
-    router.push("/notebooks?tab=mine");
+    const created = await createStudioNotebook({
+      title: `Starter: ${prob.title}`,
+      description: prob.summary,
+      category: "kompetisi",
+      tags: ["ekka", "ioai", String(prob.year)],
+      sourceLabel: `${prob.event} ${prob.year}`,
+      sourceUrl: prob.officialUrl,
+      cells: [
+        { id: makeCellId(), kind: "markdown", content: `# ${prob.title}\n${prob.promptMarkdown}` },
+        { id: makeCellId(), kind: "code", content: code },
+      ],
+    });
+    router.push(`/notebooks/${encodeURIComponent(created.id)}`);
   };
 
   if (activeProblem) {

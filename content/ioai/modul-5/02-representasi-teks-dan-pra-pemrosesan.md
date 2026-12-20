@@ -24,47 +24,18 @@ Dalam NLP, teks mentah harus diubah menjadi representasi yang dapat diproses ole
 
 Regular expressions atau regex adalah pola string yang digunakan untuk pencocokan (matching), pencarian, dan manipulasi teks. Regex sangat berguna dalam tahap prapemrosesan teks untuk mengekstraksi informasi tertentu atau membersihkan data dari karakter yang tidak diinginkan. Contoh penggunaan regex: ⋄ Menghapus semua karakter non-alfabet ⋄ Menemukan semua angka dalam teks ⋄ Menghapus tag HTML atau format markup
 
-Representasi Teks dan Pra-pemrosesan ⋄ Memisahkan kata dari kalimat dengan aturan tertentu Berikut adalah contoh pola dasar dalam regex: ⋄
-
-```python
-\d : mencocokkan digit (angka 0-9)
-```
-
-⋄
-
-```python
-\w : mencocokkan karakter alfanumerik (huruf dan angka)
-```
-
-⋄
-
-```python
-\s : mencocokkan spasi/whitespace
-```
-
-⋄
-
-```python
-. : mencocokkan sembarang karakter
-```
-
-⋄
-
-```python
-[...] : mencocokkan salah satu karakter dalam daftar
-```
-
-⋄
-
-```python
-^ dan $ : masing-masing untuk awal dan akhir baris
-```
+Representasi Teks dan Pra-pemrosesan ⋄ Memisahkan kata dari kalimat dengan aturan tertentu Berikut adalah contoh pola dasar dalam regex: Berikut adalah contoh pola dasar dalam regex:
+- `\d`: mencocokkan digit (angka 0-9)
+- `\w`: mencocokkan karakter alfanumerik (huruf dan angka)
+- `\s`: mencocokkan spasi/whitespace
+- `.`: mencocokkan sembarang karakter
+- `[...]`: mencocokkan salah satu karakter dalam daftar
+- `^` dan `$`: masing-masing untuk awal dan akhir baris
 
 Contoh Implementasi dengan Python
 
-```python
 Berikut contoh implementasi sederhana menggunakan pustaka re di Python:
-```
+
 
 Listing 2.1. Penggunaan regex untuk prapemrosesan teks
 
@@ -100,10 +71,10 @@ Representasi Teks dan Pra-pemrosesan menjadi unit dasar yang digunakan dalam ana
 
 1. Tokenisasi Sederhana dengan Python Biasa
 
-```python
 Untuk kebutuhan awal, tokenisasi sederhana dapat dilakukan menggunakan metode split()
+
 atau regex.
-```
+
 
 Listing 2.2. Tokenisasi kata menggunakan split() kalimat = " Saya␣suka␣bel aja r ␣NLP! " tokens = kalimat . s p l i t () print ( tokens ) Output:
 
@@ -113,9 +84,8 @@ Listing 2.2. Tokenisasi kata menggunakan split() kalimat = " Saya␣suka␣bel a
 
 Namun, pendekatan ini tidak menghapus tanda baca atau menangani struktur kalimat
 
-```python
-secara kompleks. Untuk itu, kita bisa menggunakan regex:
-```
+secara kompleks.Untuk itu, kita bisa menggunakan regex:
+
 
 Listing 2.3. Tokenisasi kata dengan regex
 
@@ -131,27 +101,24 @@ kalimat = " Halo␣dunia ! ␣Ini ␣tahun␣2025. " tokens = re . f i n d a l l
 
 2. Tokenisasi dengan spaCy
 
-```python
 spaCy merupakan pustaka NLP modern dan efisien yang mendukung tokenisasi serta
-```
+
 
 anotasi linguistik lainnya. Berikut contoh penggunaannya: Listing 2.4. Tokenisasi dengan spaCy (Bahasa Inggris)
 
 ```python
 import spacy
+
+nlp = spacy.load("en_core_web_sm")
+kalimat = "Natural Language Processing is fun!"
+doc = nlp(kalimat)
+tokens = [token.text for token in doc]
+print(tokens)
 ```
 
-nlp = spacy . load ( "en_core_web_sm" )
+Output:
 
-Representasi Teks dan Pra-pemrosesan kalimat = " Natural ␣Language␣Processing ␣i s ␣fun ! " doc = nlp ( kalimat ) tokens = [ token . text
-
-```python
-for token in doc ]
-```
-
-print ( tokens ) Output:
-
-```python
+```text
 ['Natural', 'Language', 'Processing', 'is', 'fun', '!']
 ```
 
@@ -187,15 +154,13 @@ Representasi Teks dan Pra-pemrosesan text = text . lower ()
 
 text = re . sub ( r ' [^a-z\s ] ' , ' ' , text ) print ( text ) Output:
 
-```python
 the students are studying nlp techniques in
-```
+
 
 Menghapus Stopwords dan Lemmatization dengan spaCy
 
-```python
 Pustaka spaCy mendukung pemrosesan bahasa alami tingkat lanjut, termasuk lemmati-
-```
+
 
 zation dan penghapusan stopwords: Listing 2.6. Normalisasi dengan spaCy
 
@@ -211,21 +176,18 @@ nlp = spacy . load ( "en_core_web_sm" ) text = "The␣students ␣are ␣studyin
 
 Penjelasan: ⋄
 
-```python
 token.is_stop mengecek apakah kata termasuk stopword
-```
+
 
 ⋄
 
-```python
 token.is_alpha mengecek apakah token hanya huruf
-```
+
 
 ⋄
 
-```python
 token.lemma_ mengembalikan bentuk dasar dari kata
-```
+
 
 Catatan Praktis ⋄ Lemmatization biasanya lebih akurat dari stemming karena mempertimbangkan konteks gramatikal kata. ⋄ Proses normalisasi meningkatkan konsistensi data dan membantu mengurangi dimensi representasi teks. ⋄ Tidak semua model butuh normalisasi eksplisit , model seperti BERT sudah menangani bentuk kata yang bervariasi secara internal.
 
@@ -235,10 +197,10 @@ Representasi Teks dan Pra-pemrosesan dan TF-IDF
 
 Setelah teks dibersihkan dan dinormalisasi, kita perlu merepresentasikan teks tersebut dalam bentuk yang bisa diproses oleh komputer, khususnya oleh model machine learning. Dua metode representasi yang paling umum dan sederhana adalah Bag-of-Words (BoW) dan TF-IDF. Bag-of-Words (BoW) Bag-of-Words merepresentasikan dokumen sebagai kumpulan kata unik (vocabulary) tanpa mempertimbangkan urutan kata. Setiap dokumen direpresentasikan sebagai vektor frekuensi kata dalam vocabulary. Sebagai contoh, misalkan kita punya dua dokumen: ⋄ Dokumen 1: "I love machine learning" ⋄ Dokumen 2: "I love deep learning" Vocabulary (gabungan semua kata unik): [I, love, machine, learning, deep] Representasi vektor: Dokumen love machine learning deep Implementasi BoW (Python) Listing 2.7. Representasi Bag-of-Words dengan scikit-learn from sklearn . feature_extraction . text import CountVectorizer docs = [ " I ␣love ␣machine␣learning " , " I ␣love ␣deep␣learning " ] v e c t o r i z e r = CountVectorizer () X = v e c t o r i z e r . fit_transform ( docs ) print ( v e c t o r i z e r . get_feature_names_out ( ) ) print (X. toarray ( ) ) Output:
 
-```python
+```text
 ['deep' 'learning' 'love' 'machine']
 [[0 1 1 1]
-[1 1 1 0]]
+ [1 1 1 0]]
 ```
 
 TF-IDF (Term Frequency-Inverse Document Frequency) TF-IDF memperbaiki kekurangan BoW dengan tidak hanya menghitung frekuensi kata, tetapi juga mempertimbangkan seberapa penting suatu kata terhadap seluruh kumpulan dokumen.

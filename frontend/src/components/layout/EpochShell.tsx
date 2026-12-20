@@ -83,11 +83,13 @@ export const EpochShell: React.FC<EpochShellProps> = ({ children }) => {
   ]);
 
   const isLandingPage = pathname === "/";
+  const isNotebookEditorPage = pathname.startsWith("/notebooks/") && pathname !== "/notebooks";
+  const isFullscreenViewport = isLandingPage || isNotebookEditorPage;
 
   return (
     <MotionConfig reducedMotion="user">
       <CloudSyncManager />
-      {isLandingPage ? (
+      {isFullscreenViewport ? (
         <div className="min-h-screen w-full overflow-x-clip bg-canvas text-ink">
           <motion.div
             key={pathname}

@@ -52,7 +52,10 @@ async function getPyodideRuntime(): Promise<PyodideRuntime> {
   return window.__epochPyodidePromise;
 }
 
-export async function executeViaPyodide(code: string): Promise<{
+export async function executeViaPyodide(
+  code: string,
+  virtualFiles?: { path: string; content: string }[]
+): Promise<{
   status: "ok" | "error";
   stdout: string;
   stderr: string;
@@ -64,6 +67,17 @@ export async function executeViaPyodide(code: string): Promise<{
 
   try {
     const pyodide = await getPyodideRuntime();
+    if (virtualFiles && virtualFiles.length > 0) {
+      const setupScript = [
+        "import pathlib, json",
+        `__epoch_files = json.loads(${JSON.stringify(JSON.stringify(virtualFiles))})`,
+        "for __f in __epoch_files:",
+        "    __p = pathlib.Path(__f['path'])",
+        "    __p.parent.mkdir(parents=True, exist_ok=True)",
+        "    __p.write_text(__f['content'], encoding='utf-8')",
+      ].join("\n");
+      await pyodide.runPythonAsync(setupScript);
+    }
     pyodide.setStdout({ batched: (msg) => stdoutLines.push(msg) });
     pyodide.setStderr({ batched: (msg) => stderrLines.push(msg) });
     await pyodide.loadPackagesFromImports(code);

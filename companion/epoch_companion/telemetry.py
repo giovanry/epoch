@@ -64,9 +64,22 @@ def get_telemetry_snapshot() -> dict[str, Any]:
         cpu_percent = float(os.getloadavg()[0] * 10) if hasattr(os, "getloadavg") else 0.0
 
     gpu = detect_gpu()
+    disk_used_gb = 0.0
+    disk_total_gb = 0.0
+    try:
+        from pathlib import Path
+
+        usage = shutil.disk_usage(Path.home())
+        disk_used_gb = round(usage.used / (1024**3), 1)
+        disk_total_gb = round(usage.total / (1024**3), 1)
+    except Exception:
+        pass
+
     return {
         "cpuPercent": round(cpu_percent, 1),
         "ramUsedGb": ram_used_gb,
         "ramTotalGb": ram_total_gb,
+        "diskUsedGb": disk_used_gb,
+        "diskTotalGb": disk_total_gb,
         **gpu,
     }

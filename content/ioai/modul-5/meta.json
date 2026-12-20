@@ -127,7 +127,7 @@
       "slug": "04-word-embedding",
       "chapterNumber": 4,
       "title": "Word Embedding",
-      "estimatedMinutes": 8,
+      "estimatedMinutes": 6,
       "headings": [
         {
           "level": 2,
@@ -166,7 +166,7 @@
       "slug": "05-penerapan-rnn-dan-lstm-dalam-nlp",
       "chapterNumber": 5,
       "title": "Penerapan RNN dan LSTM dalam NLP",
-      "estimatedMinutes": 11,
+      "estimatedMinutes": 8,
       "headings": [
         {
           "level": 2,
@@ -300,7 +300,7 @@
       "slug": "06-transformer-dan-arsitektur-modern-dalam-nlp",
       "chapterNumber": 6,
       "title": "Transformer dan Arsitektur Modern dalam NLP",
-      "estimatedMinutes": 9,
+      "estimatedMinutes": 8,
       "headings": [
         {
           "level": 2,

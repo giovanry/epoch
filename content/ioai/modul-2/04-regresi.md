@@ -41,8 +41,7 @@ Metrik ini mengukur seberapa baik variasi dalam data target dijelaskan oleh mode
 ### 4.2.5 Contoh Implementasi (Python)
 
 ```python
-from sklearn.metrics import mean_absolute_error,
-mean_squared_error, r2_score
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 import numpy as np
 # Nilai aktual dan prediksi
 y_true = [3, -0.5, 2, 7]
@@ -122,9 +121,8 @@ Meskipun sederhana, regresi linier banyak digunakan di berbagai bidang seperti e
 
 Apa Itu Regresi Linier Multivariat? Pada regresi linier sederhana, kita hanya memodelkan hubungan antara satu variabel prediktor (x) dan satu target (y). Dalam banyak kasus nyata, prediksi bergantung pada lebih dari satu faktor. Misalnya: ⋄ Harga rumah dipengaruhi oleh ukuran, lokasi, dan jumlah kamar ⋄ Nilai siswa dipengaruhi oleh jam belajar, kehadiran, dan latar belakang ekonomi Model regresi linier multivariat memiliki bentuk: ˆy = a1x1 + a2x2 + \cdot \cdot \cdot + apxp + b atau dalam bentuk vektor: ˆy = x⊤a + b Mengapa Metode Sebelumnya Tidak Cukup? Pada regresi linier sederhana, kita menggunakan rumus eksplisit untuk menghitung slope (a) dan intersep (b). Namun, untuk lebih dari satu variabel: ⋄ Tidak ada rumus eksplisit sederhana untuk banyak variabel ⋄ Perhitungannya membutuhkan operasi matriks, seperti inverse matriks ⋄ Maka, kita sering menggunakan library atau pendekatan numerik
 
-```python
 Contoh: Regresi Linier Multivariat dengan scikit-learn
-```
+
 
 Kita akan:
 
@@ -132,8 +130,9 @@ Kita akan:
 
 2. Membuat target y dari hubungan linier: y = 3x1 -2x2 + 1.5x3 + ϵ
 
-```python
 3. Melatih model regresi menggunakan LinearRegression dari scikit-learn
+
+```python
 import numpy as np
 from sklearn.linear_model import LinearRegression
 # Set seed untuk reprodusibilitas
@@ -166,9 +165,8 @@ print("R^2:", r2_score(y, y_pred))
 
 ⋄
 
-```python
 model.coef_ menunjukkan seberapa besar pengaruh masing-masing fitur terhadap
-```
+
 
 target. ⋄ Jika data dihasilkan dengan y = 3x1-2x2+1.5x3+ϵ, maka koefisien yang dipelajari
 
@@ -198,8 +196,9 @@ tic Net Mengapa Perlu Regularisasi? Pada model regresi biasa, seperti regresi li
 
 4.5. Regresi dengan Regularisasi: Ridge, LASSO, dan Elastic Net LASSO Regression (L1 Regularization) LASSO (Least Absolute Shrinkage and Selection Operator) adalah metode regresi linier dengan regularisasi L1. Tidak seperti Ridge yang hanya mengecilkan koefisien, LASSO memiliki kemampuan untuk menyusutkan beberapa koefisien menjadi nol, sehingga secara otomatis melakukan seleksi fitur. Fungsi Loss Fungsi objektif yang diminimalkan adalah: Loss = 1 n n i=1 (yi -ˆyi)2 + \lambda p j=1 |wj| Karakteristik LASSO ⋄ Cocok ketika hanya sebagian kecil fitur yang benar-benar relevan ⋄ Menghasilkan model yang lebih sederhana dan dapat diinterpretasikan ⋄ Dapat digunakan untuk seleksi fitur
 
-```python
 Contoh Implementasi dengan scikit-learn
+
+```python
 from sklearn.linear_model import Lasso
 from sklearn.metrics import mean_squared_error
 import numpy as np
@@ -223,8 +222,9 @@ Visualisasi: Efek LASSO terhadap Koefisien Untuk memahami efek LASSO secara visu
 
 4.5. Regresi dengan Regularisasi: Ridge, LASSO, dan Elastic Net Semakin besar nilai \lambda, maka semakin kecil nilai koefisien (lebih "dipaksa" mendekati nol), dan model menjadi lebih sederhana. Karakteristik Ridge Regression ⋄ Tidak menghilangkan fitur (tidak menghasilkan koefisien nol), hanya mengecilkan ⋄ Cocok jika semua fitur dianggap penting ⋄ Lebih stabil ketika fitur saling berkorelasi (multikolinearitas) Perbedaan utama dari LASSO: ⋄ Penalti berupa jumlah nilai kuadrat dari koefisien (bukan nilai absolut) ⋄ Tidak mendorong koefisien menjadi tepat nol
 
-```python
 Contoh Implementasi dengan scikit-learn
+
+```python
 from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_squared_error
 import numpy as np
@@ -249,8 +249,9 @@ Catatan Jika \lambda = 0, maka Ridge Regression sama seperti regresi linier bias
 
 4.5. Regresi dengan Regularisasi: Ridge, LASSO, dan Elastic Net Gambar 4.4. Perbedaan LASSO, Ridge dan Elastic Net ⋄ Seperti Ridge: stabil dalam situasi di mana fitur saling berkorelasi Gambar 4.4 menggambarkan perbedaan antara LASSO, Ridge dan Elastic Net. Fungsi Loss Fungsi loss yang diminimalkan: Loss = 1 n n i=1 (yi -ˆyi)2 + \lambda  \alpha p j=1 |wj| + (1 -\alpha) p j=1 w2 j   di mana: ⋄ \lambda mengatur seberapa kuat penalti diterapkan ⋄ \alpha mengatur rasio antara L1 dan L2: - \alpha = 1: sama seperti LASSO - \alpha = 0: sama seperti Ridge - 0 < \alpha < 1: kombinasi L1 dan L2 Kapan Menggunakan Elastic Net? ⋄ Saat jumlah fitur sangat banyak dan berkorelasi ⋄ Saat LASSO tidak stabil dan Ridge terlalu konservatif
 
-```python
 Contoh Implementasi dengan scikit-learn
+
+```python
 from sklearn.linear_model import ElasticNet
 ```
 
@@ -284,24 +285,19 @@ Perbandingan dan Kapan Menggunakan Ketiga metode regularisasi , Ridge, LASSO, da
 
 4.5. Regresi dengan Regularisasi: Ridge, LASSO, dan Elastic Net ⋄ Gunakan Elastic Net jika fitur sangat banyak dan saling berkorelasi , atau jika ingin menggabungkan kekuatan Ridge dan LASSO. Dalam praktiknya, pemilihan parameter \lambda dan \alpha dapat dilakukan melalui teknik validasi seperti cross-validation untuk mendapatkan hasil terbaik. Referensi dan Bahan Bacaan Lanjutan ⋄ Aurélien Géron. Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow, O'Reilly Media, 2022. [Bab 2 tentang regresi linier]. ⋄ scikit-learn User Guide - Linear and Ridge Regression:
 
-```python
 https://scikit-learn.org/stable/modules/linear_model.html
-```
+
 
 ⋄ Coursera - Machine Learning by Andrew Ng (Stanford):
 
-```python
 https://www.coursera.org/learn/machine-learning (Bagian awal membahas
-```
+
 
 regresi linier dan regresi logistik dengan penjelasan yang sangat visual) ⋄ Google ML Crash Course - Regression:
 
-```python
 https://developers.google.com/machine-learning/crash-course
-```
+
 
 ⋄ Hastie, Tibshirani, Friedman. The Elements of Statistical Learning, 2nd edition, Springer, 2009.
 
-```python
 https://web.stanford.edu/~hastie/ElemStatLearn/
-```

@@ -261,6 +261,23 @@ def normalize_heading_title(raw: str) -> str:
     return s.rstrip(".")
 
 
+def compute_relative_indent(x0: float, base_x0: float, step_pt: float = 14.0) -> int:
+    """Estimate 4-space indentation depth from PDF span x0 coordinate."""
+    delta = max(0.0, x0 - base_x0)
+    levels = int(round(delta / step_pt))
+    return levels * 4
+
+
+def is_likely_prose_or_url(text: str) -> bool:
+    """Reject inline URLs or Indonesian prose fragments mistakenly tagged monospace."""
+    s = text.strip()
+    if re.search(r"https?://|www\.", s):
+        return True
+    if re.match(r"^[a-zA-Z0-9_.()\[\]]+\.$", s):
+        return True
+    return False
+
+
 def sanitize_math_tokens(line: str) -> str:
     # Ensure inline/display `$` never breaks markdown lint outside code blocks.
     raw_count = line.count("$")
@@ -319,6 +336,17 @@ def extract_chapter_markdown(doc: pymupdf.Document, chapter: dict, module_num: i
             if any(blk_rect.intersects(tr) for tr in table_rects):
                 continue
 
+            block_mono_xs = [
+                ln.get("bbox", (bx0, 0, 0, 0))[0]
+                for ln in blk.get("lines", [])
+                if any(
+                    re.search(r"(mono|courier|cmtt|consolas|menlo|inconsolata)", sp.get("font", ""), re.I)
+                    for sp in ln.get("spans", [])
+                    if sp.get("text", "").strip()
+                )
+            ]
+            block_base_x = min(block_mono_xs, default=bx0)
+
             for ln in blk.get("lines", []):
                 spans = ln.get("spans", [])
                 raw_line = "".join(sp.get("text", "") for sp in spans)
@@ -359,8 +387,10 @@ def extract_chapter_markdown(doc: pymupdf.Document, chapter: dict, module_num: i
                     body_items.append(("heading", f"### {stripped}"))
                     continue
 
-                if is_mono or (CODE_HINT_RE.match(stripped) and not stripped.endswith(".")):
-                    body_items.append(("code", clean_line))
+                if (is_mono and not is_likely_prose_or_url(stripped)) or (CODE_HINT_RE.match(stripped) and not stripped.endswith(".")):
+                    ln_x0 = ln.get("bbox", (block_base_x, 0, 0, 0))[0]
+                    indent_spaces = compute_relative_indent(ln_x0, block_base_x) if is_mono else 0
+                    body_items.append(("code", (" " * indent_spaces) + stripped))
                 elif re.match(r"^#\s+", stripped):
                     body_items.append(("code", clean_line))
                 else:

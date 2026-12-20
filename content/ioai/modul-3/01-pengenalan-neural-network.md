@@ -46,24 +46,23 @@ w = np.zeros(2)
 b = 0
 eta = 0.1
 def step(x):
-return 1 if x >= 0 else 0
+    return 1 if x >= 0 else 0
 # Training perceptron
 for epoch in range(10):
-print(f"Epoch {epoch+1}")
-for x, y in zip(X, Y):
-z = np.dot(w, x) + b
-y_hat = step(z)
-error = y - y_hat
-w += eta * error * x
-b += eta * error
-print(f"Input: {x}, Target: {y}, Pred: {y_hat},
-Weights: {w}, Bias: {b}")
-print("-" * 40)
-# Uji akhir
-print("Hasil akhir prediksi:")
-for x in X:
-z = np.dot(w, x) + b
-print(f"{x} => {step(z)}")
+    print(f"Epoch {epoch+1}")
+    for x, y in zip(X, Y):
+        z = np.dot(w, x) + b
+        y_hat = step(z)
+        error = y - y_hat
+        w += eta * error * x
+        b += eta * error
+        print(f"Input: {x}, Target: {y}, Pred: {y_hat}, Weights: {w}, Bias: {b}")
+        print("-" * 40)
+        # Uji akhir
+        print("Hasil akhir prediksi:")
+        for x in X:
+            z = np.dot(w, x) + b
+            print(f"{x} => {step(z)}")
 ```
 
 Gambar 1.2. Masalah XOR

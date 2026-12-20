@@ -38,15 +38,13 @@ F1 Score adalah rata-rata harmonik dari precision dan recall. Berguna ketika ing
 
 Dalam praktik object detection, umumnya digunakan metrik Average Precision (AP), yaitu area di bawah kurva Precision-Recall. Kemudian dirata-ratakan untuk semua kelas (mAP , mean Average Precision). Contoh: YOLOv5 dan model deteksi populer lainnya biasanya dilaporkan dengan mAP@IoU=0.5 atau mAP@[0.5:0.95] sebagai ukuran utama performa. Referensi: ⋄
 
-```python
 https://learnopencv.com/evaluation-metrics-for-object-detection/
-```
+
 
 ⋄
 
-```python
 https://towardsdatascience.com/intersection-over-union-iou-for-object-detection-
-```
+
 
 | Klasifikasi Citra | Deteksi Objek |
 | --- | --- |
@@ -67,9 +65,8 @@ Gambar 3.1. Arsitektur YOLOv5 Gambar 3.1 menunjukkan arsitektur YOLOv5.
 
 4. Implementasi YOLO dengan Ultralytics (YOLOv5/YOLOv8)
 
-```python
 Salah satu implementasi YOLO yang paling mudah digunakan adalah dari ultralytics.
-```
+
 
 Langkah-langkah:
 
@@ -96,17 +93,15 @@ h a s i l r e s u l t s . show ()
 
 6. Contoh Pelatihan Model YOLOv8 pada Dataset Sendiri (Opsional) Ultralytics juga mendukung pelatihan pada dataset sendiri. Contohnya: yolo task=detect mode=train model=yolov8n . pt data=data . yaml epochs=50 imgsz
 
-```python
 File data.yaml harus berisi informasi: - lokasi data gambar dan label (format YOLO),
-```
+
 
 - daftar kelas.
 
 7. Fine-Tuning YOLOv8 pada Dataset Sendiri (Contoh Praktis) Model YOLO dapat dilatih ulang (fine-tuned) pada dataset spesifik, misalnya untuk mendeteksi helm, wajah, kendaraan, dan lain-lain. Kita akan menggunakan dataset publik dari Roboflow yang sudah memiliki format label YOLO. 3.3.0.0.1 Contoh Dataset: Helmet Detection Dataset ini dapat diunduh dari: ⋄ Roboflow: Helmet Detection Dataset https://universe.roboflow.com/jayz-workspace/helmet-detector-9rzmg
 
-```python
 Klik Download this Dataset \to pilih format YOLOv8 dan salin perintah pip + 'yolo
-```
+
 
 train'. 3.3.0.0.2 Langkah-langkah Fine-tuning:
 
@@ -122,15 +117,13 @@ dari Roboflow curl -L " https :// universe . roboflow . com/ds/abcd1234 " > helm
 
 3. Struktur folder dataset: ⋄
 
-```python
 helmet_dataset/images/train/
-```
+
 
 ⋄
 
-```python
 helmet_dataset/labels/train/
-```
+
 
 ⋄
 
@@ -148,23 +141,20 @@ helmet_dataset/data.yaml
 
 pelatihan , gunakan model h a s i l fine -tune yolo task=detect mode=predict model=runs/ detect / train / weights / best . pt s
 
-```python
 Model akan memproses gambar dan menyimpan hasil prediksi di folder runs/detect/predict/.
-```
+
 
 3.3.0.0.3 Tips: ⋄
 
-```python
 Gunakan model=yolov8s.pt atau yolov8m.pt untuk model yang lebih akurat.
-```
+
 
 ⋄ Untuk dataset kecil, gunakan augmentasi otomatis dari YOLO. ⋄ Bisa juga menggunakan dataset lain dari Roboflow Universe. ,
 
 8. Fine-tuning YOLOv8 Menggunakan Python (PyTorch API) Selain menggunakan command line, pelatihan YOLOv8 juga dapat dilakukan secara lang-
 
-```python
 sung di Python menggunakan API dari pustaka ultralytics. Ini memudahkan integrasi
-```
+
 
 dengan notebook seperti Jupyter atau Google Colab. from u l t r a l y t i c s import YOLO
 
@@ -210,9 +200,8 @@ t e r b a i k best_model = YOLO( " runs/ detect / train / weights / best . pt " 
 
 p r e d i k s i best_model ( " helmet_dataset/images/ t e s t /img5 . jpg " ) . show () 3.3.0.0.9 Catatan: ⋄
 
-```python
 File data.yaml berisi informasi tentang path train, val, dan daftar kelas.
-```
+
 
 ⋄ Roboflow menyediakan dataset dengan format ini secara otomatis saat memilih ekspor YOLOv8.
 

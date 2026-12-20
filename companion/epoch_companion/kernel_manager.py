@@ -3,9 +3,12 @@ from __future__ import annotations
 import base64
 import contextlib
 import io
+import os
 import time
 import traceback
 from typing import Any
+
+from .datasets import get_input_root, get_working_root
 
 try:
     from jupyter_client import KernelManager as JupyterKM  # type: ignore
@@ -13,12 +16,25 @@ except ImportError:
     JupyterKM = None
 
 
+def _rewrite_epoch_virtual_paths(code: str) -> str:
+    """Map /epoch/input and /epoch/working to ~/EpochWorkspace/{input,working} on host OS."""
+    in_dir = str(get_input_root()).replace("\\", "/")
+    work_dir = str(get_working_root()).replace("\\", "/")
+    if os.name == "nt" or not os.path.exists("/epoch/input"):
+        code = code.replace("/epoch/input/", f"{in_dir}/").replace("/epoch/input", in_dir)
+        code = code.replace("/epoch/working/", f"{work_dir}/").replace("/epoch/working", work_dir)
+    return code
+
+
 class SessionKernel:
     """Manage either a jupyter_client kernel or a stateful in-process Python namespace."""
 
     def __init__(self, session_id: str) -> None:
         self.session_id = session_id
-        self.namespace: dict[str, Any] = {}
+        self.namespace: dict[str, Any] = {
+            "EPOCH_INPUT_DIR": str(get_input_root()),
+            "EPOCH_WORKING_DIR": str(get_working_root()),
+        }
         self.km: Any = None
         self.kc: Any = None
         self.interrupted = False
@@ -38,9 +54,10 @@ class SessionKernel:
 
     def execute(self, code: str) -> dict[str, Any]:
         t0 = time.perf_counter()
+        resolved_code = _rewrite_epoch_virtual_paths(code)
         if self.kc is not None:
-            return self._execute_jupyter(code, t0)
-        return self._execute_inprocess(code, t0)
+            return self._execute_jupyter(resolved_code, t0)
+        return self._execute_inprocess(resolved_code, t0)
 
     def _execute_jupyter(self, code: str, t0: float) -> dict[str, Any]:
         stdout_parts: list[str] = []

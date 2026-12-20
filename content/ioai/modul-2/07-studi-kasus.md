@@ -24,9 +24,8 @@ Pada bab ini, kita akan mempelajari penerapan nyata dari konsep-konsep machine l
 
 5. Interpretasi hasil dan perbaikan model 7.1 7.1 Studi Kasus Klasifikasi: Prediksi Risiko Diabetes Dalam studi kasus ini, kita akan membangun model klasifikasi untuk memprediksi apakah seseorang menderita diabetes atau tidak, berdasarkan fitur-fitur medis seperti tekanan darah, kadar glukosa, dan indeks massa tubuh. Dataset yang digunakan adalah Pima Indians Diabetes Dataset, tersedia secara publik di banyak web, misalnya:
 
-```python
 https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database
-```
+
 
 1. Membaca Dataset dan Eksplorasi Awal Langkah pertama adalah memuat data dan melihat struktur serta ringkasan statistik:
 
@@ -49,9 +48,8 @@ sns.countplot(data=df, x='Outcome')
 
 Berikut adalah tampilan hasil plot dari perintah di atas: Gambar 7.1. Plot histogram kelas "Outcome"
 
-```python
 Catatan: Variabel Outcome bernilai 0 (tidak diabetes) atau 1 (diabetes).
-```
+
 
 Kita juga bisa melakukan beberapa eksplorasi lain, misalnya melihat distribusi nilai setiap variabel serta melihat korelasi antarvariabel. Berikut adalah kode Python yang dapat digunakan.
 
@@ -77,28 +75,24 @@ plt.tight_layout()
 
 2. Praproses Data: Penanganan Nilai Tidak Valid dan Outlier
 
-```python
 Dataset Pima mengandung nilai nol untuk beberapa fitur seperti Glucose, Insulin, dan
 BMI. Nilai ini tidak realistis secara medis, sehingga perlu diimputasi/diisikan dengan nilai
-```
+
 
 yang lebih realistis. Berikut langkah praproses yang dapat dilakukan: ⋄
 
-```python
 Nilai 0 pada fitur tertentu diganti dengan NaN
-```
+
 
 7.1. 7.1 Studi Kasus Klasifikasi: Prediksi Risiko Diabetes ⋄ Imputasi dilakukan menggunakan nilai median dari masing-masing kolom ⋄
 
-```python
 Outlier pada kolom Insulin dideteksi dengan metode IQR (interquartile range)
-```
+
 
 dan diganti dengan median ⋄
 
-```python
 Semua fitur kemudian dinormalisasi menggunakan StandardScaler
-```
+
 
 Kode Python:
 
@@ -135,7 +129,7 @@ df.loc[outliers, "Insulin"] = median_insulin
 
 7.1. 7.1 Studi Kasus Klasifikasi: Prediksi Risiko Diabetes
 
-```python
+```text
 X = df.drop(columns="Outcome")
 y = df["Outcome"]
 # Normalisasi fitur
@@ -144,24 +138,24 @@ X_scaled = scaler.fit_transform(X)
 # Pelatihan & pengujian dengan Logistic Regression + SVM
 # Split train/test
 X_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.2, random
-# Model Logistic Regression
-logreg = LogisticRegression(max_iter=1000)
-logreg.fit(X_train, y_train)
-y_pred_logreg = logreg.predict(X_test)
-# Model SVM
-svm = SVC(kernel="rbf", C=1.0, gamma="scale")
-svm.fit(X_train, y_train)
-y_pred_svm = svm.predict(X_test)
-# Evaluasi
-print("Logistic Regression Accuracy:", accuracy_score(y_test, y_pred_logreg))
-print(classification_report(y_test, y_pred_logreg))
-print("SVM Accuracy:", accuracy_score(y_test, y_pred_svm))
-print(classification_report(y_test, y_pred_svm))
+    # Model Logistic Regression
+    logreg = LogisticRegression(max_iter=1000)
+    logreg.fit(X_train, y_train)
+    y_pred_logreg = logreg.predict(X_test)
+    # Model SVM
+    svm = SVC(kernel="rbf", C=1.0, gamma="scale")
+    svm.fit(X_train, y_train)
+    y_pred_svm = svm.predict(X_test)
+    # Evaluasi
+    print("Logistic Regression Accuracy:", accuracy_score(y_test, y_pred_logreg))
+    print(classification_report(y_test, y_pred_logreg))
+    print("SVM Accuracy:", accuracy_score(y_test, y_pred_svm))
+    print(classification_report(y_test, y_pred_svm))
 ```
 
 Hasil dari kode di atas mungkin akan menghasilkan keluaran seperti di bawah ini
 
-```python
+```text
 Logistic Regression Accuracy: 0.6948051948051948
 precision
 recall
@@ -198,7 +192,7 @@ support
 
 7.1. 7.1 Studi Kasus Klasifikasi: Prediksi Risiko Diabetes
 
-```python
+```text
 accuracy
 0.73
 macro avg
@@ -234,15 +228,13 @@ print(df_svm_cm)
 
 4. Evaluasi dan Interpretasi Hasil Setelah melakukan pelatihan model, kita mengevaluasi performanya menggunakan metrik berikut: ⋄ Akurasi: proporsi prediksi yang benar terhadap seluruh data uji. ⋄ Precision: proporsi prediksi positif yang benar-benar benar (menghindari false positive). ⋄ Recall: proporsi kasus positif yang berhasil ditangkap oleh model (menghindari false negative). ⋄ F1-score: rata-rata harmonik dari precision dan recall, berguna saat distribusi kelas tidak seimbang. ⋄ Support: jumlah sampel aktual dari masing-masing kelas. Interpretasi: ⋄
 
-```python
 Kelas 0 (negatif diabetes) lebih mudah diprediksi oleh kedua model, dengan recall
-```
+
 
 dan precision yang cukup tinggi. ⋄
 
-```python
 Kelas 1 (positif diabetes) lebih sulit diprediksi, terutama oleh Logistic Regression
-```
+
 
 (recall hanya 0.48).
 
@@ -252,29 +244,25 @@ Kelas 1 (positif diabetes) lebih sulit diprediksi, terutama oleh Logistic Regres
 
 7.2. 7.2 Studi Kasus Regresi: Prediksi Harga Rumah California Tabel 7.1. Perbandingan Performansi Model ⋄
 
-```python
 Model SVM sedikit lebih baik dalam mengenali kelas 1, serta memiliki akurasi dan
-```
+
 
 F1-score rata-rata yang lebih tinggi. ⋄
 
-```python
 Nilai macro average menggambarkan performa rata-rata antar kelas, tanpa mem-
-```
+
 
 perhatikan distribusi. ⋄
 
-```python
 Nilai weighted average mempertimbangkan distribusi jumlah sampel di setiap
-```
+
 
 kelas (dalam hal ini, kelas 0 lebih dominan). Kesimpulan: model SVM menunjukkan performa yang lebih baik secara keseluruhan dibanding Logistic Regression untuk dataset ini.
 
 5. Refleksi dan Pengembangan Lanjutan Setelah kita lakukan percobaan di atas, mungkin ada beberapa refleksi dan pertanyaan lanjutan sebagai berikut: ⋄ Apakah fitur-fitur tertentu sangat mempengaruhi hasil? ⋄ Apakah terjadi overfitting? ⋄ Bagaimana hasilnya jika menggunakan model berbeda? 7.2 7.2 Studi Kasus Regresi: Prediksi Harga Rumah California Studi kasus ini bertujuan membangun model regresi untuk memprediksi harga rumah di California berdasarkan fitur-fitur seperti jumlah kamar, kepadatan penduduk, dan luas tanah.
 
-```python
 Dataset yang digunakan adalah California Housing Dataset, tersedia di scikit-learn.
-```
+
 
 1. Membaca Dataset dan Eksplorasi Awal Kode Python:
 
@@ -348,5 +336,5 @@ tree.fit(X_train, y_train)
 y_pred_tree = tree.predict(X_test)
 # Evaluasi fungsi
 def evaluate(y_true, y_pred, model_name):
-print(f"{model_name} Evaluation:")
+    print(f"{model_name} Evaluation:")
 ```

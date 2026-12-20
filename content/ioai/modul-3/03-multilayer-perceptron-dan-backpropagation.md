@@ -98,10 +98,10 @@ Berikut adalah implementasi sederhana jaringan 2-3-1 untuk mempelajari fungsi XO
 import numpy as np
 # Fungsi aktivasi sigmoid dan turunannya
 def sigmoid(x):
-return 1 / (1 + np.exp(-x))
+    return 1 / (1 + np.exp(-x))
 def sigmoid_deriv(x):
-s = sigmoid(x)
-return s * (1 - s)
+    s = sigmoid(x)
+    return s * (1 - s)
 # Data latih XOR
 X = np.array([[0,0],[0,1],[1,0],[1,1]])
 Y = np.array([[0],[1],[1],[0]])
@@ -119,40 +119,40 @@ lr = 0.1
 
 ```python
 for epoch in range(10000):
-# Feedforward
-z1 = X @ w1 + b1
-a1 = sigmoid(z1)
-z2 = a1 @ w2 + b2
-a2 = sigmoid(z2)
-# Backpropagation
-error = a2 - Y
-d_z2 = error * sigmoid_deriv(z2)
-d_w2 = a1.T @ d_z2
-d_b2 = np.sum(d_z2, axis=0, keepdims=True)
-d_a1 = d_z2 @ w2.T
-d_z1 = d_a1 * sigmoid_deriv(z1)
-d_w1 = X.T @ d_z1
-d_b1 = np.sum(d_z1, axis=0, keepdims=True)
-# Update bobot dan bias
-w1 -= lr * d_w1
-b1 -= lr * d_b1
-w2 -= lr * d_w2
-b2 -= lr * d_b2
-# Cetak loss tiap 2000 epoch
-if epoch % 2000 == 0:
-loss = np.mean((a2 - Y)**2)
-print(f"Epoch {epoch}, Loss: {loss:.4f}")
-# Evaluasi akhir
-z1 = X @ w1 + b1
-a1 = sigmoid(z1)
-z2 = a1 @ w2 + b2
-a2 = sigmoid(z2)
-print("\nPrediksi akhir (dibulatkan):")
-print(a2.round().astype(int).ravel())
-print("Label asli:")
-print(Y.ravel())
-akurasi = np.mean((a2.round().astype(int).ravel()) == Y.ravel())
-print(f"Akurasi akhir: {akurasi:.2f}")
+    # Feedforward
+    z1 = X @ w1 + b1
+    a1 = sigmoid(z1)
+    z2 = a1 @ w2 + b2
+    a2 = sigmoid(z2)
+    # Backpropagation
+    error = a2 - Y
+    d_z2 = error * sigmoid_deriv(z2)
+    d_w2 = a1.T @ d_z2
+    d_b2 = np.sum(d_z2, axis=0, keepdims=True)
+    d_a1 = d_z2 @ w2.T
+    d_z1 = d_a1 * sigmoid_deriv(z1)
+    d_w1 = X.T @ d_z1
+    d_b1 = np.sum(d_z1, axis=0, keepdims=True)
+    # Update bobot dan bias
+    w1 -= lr * d_w1
+    b1 -= lr * d_b1
+    w2 -= lr * d_w2
+    b2 -= lr * d_b2
+    # Cetak loss tiap 2000 epoch
+    if epoch % 2000 == 0:
+        loss = np.mean((a2 - Y)**2)
+        print(f"Epoch {epoch}, Loss: {loss:.4f}")
+        # Evaluasi akhir
+        z1 = X @ w1 + b1
+        a1 = sigmoid(z1)
+        z2 = a1 @ w2 + b2
+        a2 = sigmoid(z2)
+        print("\nPrediksi akhir (dibulatkan):")
+        print(a2.round().astype(int).ravel())
+        print("Label asli:")
+        print(Y.ravel())
+        akurasi = np.mean((a2.round().astype(int).ravel()) == Y.ravel())
+        print(f"Akurasi akhir: {akurasi:.2f}")
 ```
 
 ```python
@@ -163,9 +163,8 @@ scikit-learn
 
 Selain membangun MLP dari awal secara manual, kita juga bisa menggunakan pustaka
 
-```python
 Python seperti scikit-learn untuk membangun dan melatih model MLP dengan lebih
-```
+
 
 mudah dan efisien. Dalam contoh ini, kita akan menggunakan dataset Iris, yang merupakan dataset klasik untuk klasifikasi tiga kelas berdasarkan panjang dan lebar sepal dan petal bunga Iris. Contoh: Klasifikasi Dataset Iris dengan MLP
 
@@ -180,15 +179,14 @@ iris = load_iris()
 X = iris.data
 y = iris.target
 # Bagi data menjadi data latih dan uji
-X_train, X_test, y_train, y_test =
-train_test_split(X, y, test_size=0.3, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
 # Normalisasi fitur
 scaler = StandardScaler()
 X_train = scaler.fit_transform(X_train)
 X_test = scaler.transform(X_test)
 # Bangun dan latih model MLP
 mlp = MLPClassifier(hidden_layer_sizes=(10,), activation='relu',
-solver='adam', max_iter=1000, random_state=42)
+    solver='adam', max_iter=1000, random_state=42)
 mlp.fit(X_train, y_train)
 # Evaluasi model
 y_pred = mlp.predict(X_test)
@@ -206,26 +204,21 @@ scikit-learn
 
 Multilayer Perceptron dan Backpropagation ⋄
 
-```python
 hidden_layer_sizes=(10,) artinya ada 1 hidden layer dengan 10 neuron.
-```
+
 
 ⋄
 
-```python
-activation='relu' menggunakan fungsi aktivasi ReLU.
-```
+`activation='relu'` menggunakan fungsi aktivasi ReLU.
 
 ⋄
 
-```python
 solver='adam' adalah algoritma optimasi yang digunakan untuk backpropagation.
-```
+
 
 ⋄
 
-```python
 Data diproses dengan StandardScaler agar fitur-fitur memiliki skala yang seim-
-```
+
 
 bang. Output: Program ini akan menampilkan matriks kebingungan dan metrik evaluasi seperti akurasi, precision, recall, dan F1-score untuk masing-masing kelas pada data Iris. Catatan Walaupun implementasi ini sangat singkat dan efisien, penting untuk tetap memahami prinsip dasar feedforward, aktivasi, dan backpropagation seperti yang telah dibahas sebelumnya. Dengan pemahaman tersebut, kita dapat lebih bijak memilih arsitektur, fungsi aktivasi, serta algoritme pelatihan yang tepat. Penutup MLP membuka jalan bagi jaringan saraf dalam yang lebih kompleks. Namun, untuk bisa benar-benar melatih jaringan besar, kita butuh strategi yang efisien dan stabil , seperti fungsi aktivasi yang tepat, normalisasi, optimisasi yang lebih baik (misalnya Adam), dan arsitektur lanjutan yang akan dibahas di bab-bab berikutnya.

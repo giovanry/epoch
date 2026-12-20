@@ -30,9 +30,8 @@ Untuk mengetahui seberapa baik suatu model klasifikasi bekerja, kita memerlukan 
 
 ⋄ TP: Prediksi positif dan benar ⋄ TN: Prediksi negatif dan benar ⋄ FP: Prediksi positif tapi salah ⋄ FN: Prediksi negatif tapi salah b. Kasus Multi-Kelas Untuk klasifikasi dengan lebih dari dua kelas (multi-kelas), confusion matrix berbentuk tabel n \times n, di mana n adalah jumlah kelas. Setiap baris menunjukkan kelas aktual, dan setiap kolom menunjukkan kelas yang diprediksi.
 
-```python
 Contoh untuk tiga kelas (A, B, C):
-```
+
 
 Diagonal utama (kiri atas ke kanan bawah) menunjukkan jumlah prediksi yang benar, sedangkan nilai-nilai di luar diagonal menunjukkan kesalahan klasifikasi. 3.2.2 2. Akurasi (Accuracy) Akurasi adalah persentase prediksi yang benar dari keseluruhan prediksi: Akurasi = Jumlah prediksi benar Total data Kelemahan: Akurasi bisa menipu pada data yang tidak seimbang. Misalnya, jika 95% data termasuk kelas A, maka model yang selalu memprediksi A akan mendapat akurasi 95%, walaupun sebenarnya tidak berguna. 3.2.3 3. Precision, Recall, dan F1-score (untuk klasifikasi biner) Untuk kasus dua kelas (positif dan negatif), kita gunakan: ⋄ Precision: Proporsi prediksi positif yang benar. Precision = TP TP + FP ⋄ Recall: Proporsi kasus positif yang berhasil ditemukan oleh model. Recall = TP TP + FN ⋄ F1-score: Rata-rata harmonis dari Precision dan Recall. F1 = 2 \times Precision \times Recall Precision + Recall
 
@@ -74,56 +73,54 @@ wj := wj -\eta \cdot \partial J \partial wj dan b := b -\eta \cdot \partial J \p
 import numpy as np
 # Fungsi sigmoid
 def sigmoid(z):
-return 1 / (1 + np.exp(-z))
+    return 1 / (1 + np.exp(-z))
 # Fungsi loss binary cross-entropy
 def compute_loss(y, y_hat):
-eps = 1e-15
-# Untuk mencegah log(0)
-y_hat = np.clip(y_hat, eps, 1 - eps)
-return -np.mean(y * np.log(y_hat) + (1 - y) * np.log(1 - y_hat))
+    eps = 1e-15
+    # Untuk mencegah log(0)
+    y_hat = np.clip(y_hat, eps, 1 - eps)
+    return -np.mean(y * np.log(y_hat) + (1 - y) * np.log(1 - y_hat))
 # Fungsi training regresi logistik
 def train_logistic(X, y, lr=0.1, epochs=1000):
-n_samples, n_features = X.shape
-w = np.zeros(n_features)
-b = 0
-for i in range(epochs):
-z = np.dot(X, w) + b
-y_hat = sigmoid(z)
-# Gradien
-dw = (1 / n_samples) * np.dot(X.T, (y_hat - y))
-db = (1 / n_samples) * np.sum(y_hat - y)
-# Update
-w -= lr * dw
-b -= lr * db
-if i % 100 == 0:
-print(f"Epoch {i}, Loss: {compute_loss(y, y_hat):.4f}")
-return w, b
+    n_samples, n_features = X.shape
+    w = np.zeros(n_features)
+    b = 0
+    for i in range(epochs):
+        z = np.dot(X, w) + b
+        y_hat = sigmoid(z)
+        # Gradien
+        dw = (1 / n_samples) * np.dot(X.T, (y_hat - y))
+        db = (1 / n_samples) * np.sum(y_hat - y)
+        # Update
+        w -= lr * dw
+        b -= lr * db
+        if i % 100 == 0:
+            print(f"Epoch {i}, Loss: {compute_loss(y, y_hat):.4f}")
+            return w, b
 # Prediksi
 def predict(X, w, b):
-probs = sigmoid(np.dot(X, w) + b)
-return (probs >= 0.5).astype(int)
+    probs = sigmoid(np.dot(X, w) + b)
+    return (probs >= 0.5).astype(int)
 
-# Contoh data sederhana
-X = np.array([[1], [2], [3], [4], [5]])
-y = np.array([0, 0, 0, 1, 1])
-# threshold di antara 3 dan 4
-# Training
-w, b = train_logistic(X, y, lr=0.1, epochs=1000)
-# Prediksi
-print("Prediksi:", predict(X, w, b))
+    # Contoh data sederhana
+    X = np.array([[1], [2], [3], [4], [5]])
+    y = np.array([0, 0, 0, 1, 1])
+    # threshold di antara 3 dan 4
+    # Training
+    w, b = train_logistic(X, y, lr=0.1, epochs=1000)
+    # Prediksi
+    print("Prediksi:", predict(X, w, b))
 ```
 
 Interpretasi Model ini belajar dari data bahwa semakin besar nilai input, semakin besar probabilitas masuk ke kelas 1. Contoh di atas sangat sederhana, namun cukup menunjukkan bagaimana regresi logistik bekerja.
 
-```python
 Implementasi Menggunakan scikit-learn
-```
+
 
 Selain membuat sendiri model regresi logistik dari awal, kita juga dapat menggunakan
 
-```python
 pustaka scikit-learn yang menyediakan fungsi siap pakai.
-```
+
 
 Hal ini sangat berguna untuk proyek nyata dan skala data yang lebih besar.
 
@@ -142,22 +139,20 @@ print("Probabilitas:", model.predict_proba(X))
 
 Penjelasan Fungsi: ⋄
 
-```python
 fit(X, y) digunakan untuk melatih model
-```
+
 
 ⋄
 
-```python
 predict(X) menghasilkan prediksi kelas (0 atau 1)
-```
+
 
 ⋄
 
-```python
 predict_proba(X) menghasilkan probabilitas untuk masing-masing kelas
+
+
 Model dari scikit-learn ini secara internal menggunakan optimisasi (biasanya va-
-```
 
 rian dari gradient descent) untuk mencari parameter terbaik. Meskipun penggunaannya lebih singkat, pemahaman konsep di baliknya tetap sangat penting , dan itu telah kita bangun melalui implementasi manual sebelumnya.
 
@@ -179,22 +174,22 @@ import numpy as np
 from collections import Counter
 # Fungsi jarak Euclidean
 def euclidean(a, b):
-return np.sqrt(np.sum((a - b) ** 2))
+    return np.sqrt(np.sum((a - b) **2))
 # Algoritma KNN manual
 def knn_predict(X_train, y_train, x_test, k=3):
-distances = []
-# Hitung jarak dari x_test ke seluruh data latih
-for i in range(len(X_train)):
-dist = euclidean(x_test, X_train[i])
-distances.append((dist, y_train[i]))
-# Urutkan berdasarkan jarak
-distances.sort(key=lambda tup: tup[0])
-# Ambil k tetangga terdekat
-k_neighbors = distances[:k]
-labels = [label for (_, label) in k_neighbors]
-# Voting
-majority = Counter(labels).most_common(1)[0][0]
-return majority
+    distances = []
+    # Hitung jarak dari x_test ke seluruh data latih
+    for i in range(len(X_train)):
+        dist = euclidean(x_test, X_train[i])
+        distances.append((dist, y_train[i]))
+        # Urutkan berdasarkan jarak
+        distances.sort(key=lambda tup: tup[0])
+        # Ambil k tetangga terdekat
+        k_neighbors = distances[:k]
+        labels = [label for (_, label) in k_neighbors]
+        # Voting
+        majority = Counter(labels).most_common(1)[0][0]
+        return majority
 # Contoh data 2D
 X_train = np.array([[1, 2], [2, 3], [3, 1], [6, 5], [7, 7]])
 y_train = np.array([0, 0, 0, 1, 1])
@@ -213,7 +208,7 @@ from sklearn.preprocessing import StandardScaler
 scaler = StandardScaler()
 X_train_scaled = scaler.fit_transform(X_train)
 x_test_scaled = scaler.transform([x_test])
-Implementasi dengan scikit-learn
+# Implementasi dengan scikit-learn
 from sklearn.neighbors import KNeighborsClassifier
 model = KNeighborsClassifier(n_neighbors=3)
 model.fit(X_train, y_train)
@@ -240,10 +235,10 @@ x⊤x' + c d ⋄ Radial Basis Function (RBF) / Gaussian: K (x, x') = exp
 
 Dengan kernel, SVM bisa memisahkan data yang non-linier dengan efektif. Implementasi SVM pada Dataset Iris (Python)
 
-```python
 Kita akan menggunakan dataset iris yang tersedia di scikit-learn. Kita akan klasi-
+
 fikasikan dua kelas bunga: versicolor dan virginica, berdasarkan dua fitur: panjang
-```
+
 
 dan lebar kelopak.
 
@@ -295,9 +290,8 @@ Kriteria Pemisahan (Splitting) Pohon memutuskan pemisahan data berdasarkan seber
 
 Pengacakan Fitur (Feature Randomness) Untuk mencegah semua pohon menjadi serupa, Random Forest juga melakukan pengacakan fitur saat membentuk pohon: ⋄ Pada setiap node, hanya subset kecil dari fitur yang dipertimbangkan untuk pemisahan terbaik. ⋄ Ini menghasilkan variasi antarpohon, sehingga meningkatkan keragaman model dan mengurangi korelasi antar pohon. Prediksi dan Voting ⋄ Untuk klasifikasi: hasil akhir adalah voting mayoritas dari semua pohon. ⋄ Untuk regresi: hasil akhir adalah rata-rata dari semua prediksi pohon. Mengapa Random Forest Lebih Baik? Masalah pada Decision Tree: ⋄ Mudah overfitting ⋄ Terlalu sensitif terhadap perubahan kecil pada data Keunggulan Random Forest: ⋄ Lebih akurat dan stabil ⋄ Mengurangi overfitting ⋄ Dapat menangani data besar dan fitur yang banyak ⋄ Tidak perlu normalisasi data ⋄ Bisa digunakan untuk klasifikasi dan regresi Kelebihan dan Kekurangan Random Forest Kelebihan: ⋄ Robust terhadap overfitting ⋄ Tidak terlalu sensitif terhadap outlier atau noise ⋄ Dapat menangani missing values (secara terbatas) ⋄
 
-```python
 Secara default memiliki fitur feature importance untuk interpretasi
-```
+
 
 Kekurangan: ⋄ Lebih lambat dibanding pohon tunggal ⋄ Lebih sulit diinterpretasi (karena banyak pohon) ⋄ Membutuhkan memori lebih besar
 
@@ -353,46 +347,40 @@ plt.show()
 
 Catatan Tambahan ⋄ Decision Tree mudah diinterpretasi dan cocok untuk eksplorasi awal. ⋄ Random Forest lebih kuat untuk akurasi, tetapi lebih sulit dipahami. ⋄ Keduanya bisa digunakan untuk klasifikasi maupun regresi. Catatan Penting: Ketidakseimbangan Data (Data Imbalance) Dalam tugas klasifikasi, terkadang data memiliki distribusi kelas yang sangat tidak se-
 
-```python
 imbang. Misalnya, dalam dataset deteksi kanker, 95% data bisa merupakan kasus tidak
 kanker, dan hanya 5% sisanya adalah kanker. Ini disebut sebagai data imbalance.
-```
+
 
 ⋄ Jika kita melatih model pada data seperti ini dan hanya mengejar akurasi, maka
 
-```python
 model bisa saja hanya menebak kelas mayoritas (tidak kanker) dan tetap menda-
-```
+
 
 patkan akurasi 95%. ⋄
 
-```python
 Namun, model tersebut sama sekali tidak berguna dalam menemukan kasus kanker
-```
+
 
 yang sebenarnya sangat penting. Contoh: Solusi untuk Menghadapi Data Imbalance: ⋄ Gunakan metrik yang lebih tepat seperti Precision, Recall, dan F1-Score daripada hanya akurasi. ⋄
 
-```python
 Gunakan class_weight='balanced' saat melatih model (misalnya pada Logistic
-```
+
 
 Regression atau SVM). ⋄ Lakukan oversampling kelas minoritas atau undersampling kelas mayoritas. Data imbalance sangat penting diperhatikan, terutama dalam aplikasi dunia nyata dan dalam soal-soal kompetisi seperti IOAI. Mengabaikan hal ini dapat menyebabkan model gagal pada kasus yang justru paling penting. Referensi dan Bahan Bacaan Lanjutan ⋄ Aurélien Géron. Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow. O'Reilly Media, 3rd Edition, 2022. [Bab 3 dan 4 membahas klasifikasi
 
 dan metrik evaluasi]. ⋄ Google Developers Machine Learning Crash Course:
 
-```python
 https://developers.google.com/machine-learning/crash-course/classification/
+
+```python
 video-lecture
 ```
 
 ⋄ Scikit-learn documentation: Classification Overview
 
-```python
 https://scikit-learn.org/stable/supervised_learning.html#supervised-learning
-```
+
 
 ⋄ Hastie, Tibshirani, Friedman. The Elements of Statistical Learning, 2nd edition, Springer, 2009.
 
-```python
 https://web.stanford.edu/~hastie/ElemStatLearn/
-```

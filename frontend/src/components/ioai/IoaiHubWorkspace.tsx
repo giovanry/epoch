@@ -12,9 +12,9 @@ import { IOAI_MODULES, type IoaiChapter } from "@/data/ioai";
 import {
   loadIoaiLocalState,
   saveIoaiModuleProgress,
-  stagePendingNotebook,
   type IoaiModuleProgressMap,
 } from "@/lib/ioaiProgress";
+import { createStudioNotebook, makeCellId } from "@/lib/notebooksStore";
 import { CheckMark } from "@/lib/icons";
 
 function slugifyHeading(text: string): string {
@@ -144,9 +144,23 @@ export const IoaiHubWorkspace: React.FC<IoaiHubWorkspaceProps> = ({
     saveIoaiModuleProgress(next);
   };
 
-  const openCodeInNotebook = (code: string) => {
-    stagePendingNotebook(`${activeChapter?.title || "Modul IOAI"} (Kode)`, code);
-    router.push("/notebooks?tab=mine");
+  const openCodeInNotebook = async (code: string) => {
+    const chTitle = activeChapter?.title || "Modul IOAI";
+    const modId = activeMod?.moduleId || "modul-1";
+    const chSlug = activeChapter?.slug || "00-pengantar";
+    const created = await createStudioNotebook({
+      title: `${chTitle} (Kode)`,
+      description: `Potongan kode dari ${activeMod?.title || "Modul IOAI"}`,
+      category: "ioai",
+      tags: ["ioai", modId],
+      sourceLabel: `${activeMod?.title || "Modul IOAI"} - ${chTitle}`,
+      sourceUrl: `/ioai/modul/${modId}/${chSlug}`,
+      cells: [
+        { id: makeCellId(), kind: "markdown", content: `## ${chTitle}` },
+        { id: makeCellId(), kind: "code", content: code },
+      ],
+    });
+    router.push(`/notebooks/${encodeURIComponent(created.id)}`);
   };
 
   const copySnippet = async (key: string, code: string) => {

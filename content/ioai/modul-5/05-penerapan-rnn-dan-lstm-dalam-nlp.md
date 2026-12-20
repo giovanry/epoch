@@ -34,52 +34,49 @@ Listing 5.1. Model LSTM untuk Sentimen Analisis IMDb
 
 ```python
 import torch
-import torch . nn as nn
+import torch.nn as nn
 ```
 
-from torchtext . legacy import data , datasets
-
 ```python
+from torchtext.legacy import data, datasets
+
 # Setup
-```
+TEXT = data.Field(tokenize="spacy", tokenizer_language="en_core_web_sm", include_lengths=True)
+LABEL = data.LabelField(dtype=torch.float)
+train_data, test_data = datasets.IMDB.splits(TEXT, LABEL)
 
-TEXT = data . Field ( tokenize=' spacy ' , tokenizer_language='en_core_web_sm ' , in LABEL = data . LabelField ( dtype=torch . float ) train_data , test_data = datasets .IMDB. s p l i t s (TEXT, LABEL)
-
-```python
 # Build vocab
-```
+TEXT.build_vocab(train_data, max_size=10000)
+LABEL.build_vocab(train_data)
 
-TEXT. build_vocab ( train_data , max_size=10000) LABEL. build_vocab ( train_data )
-
-```python
 # DataLoader
-```
+train_iter, test_iter = data.BucketIterator.splits(
+    (train_data, test_data), batch_size=64, sort_within_batch=True, device="cuda"
+)
 
-train_iter , t est_it er = data . BucketIterator . s p l i t s (( train_data , test_data ) , batch_size =64, sort_within_batch=True , device=' cuda ' )
-
-```python
 # Define model
-class SentimentLSTM(nn . Module ) :
-def __init__( s e l f ,
+class SentimentLSTM(nn.Module):
+    def __init__(self, vocab_size, embed_dim, hidden_dim):
+        super().__init__()
+        self.embedding = nn.Embedding(vocab_size, embed_dim)
+        self.lstm = nn.LSTM(embed_dim, hidden_dim)
+        self.fc = nn.Linear(hidden_dim, 1)
+        self.sigmoid = nn.Sigmoid()
+
+    def forward(self, text, text_lengths):
+        embedded = self.embedding(text)
+        packed = nn.utils.rnn.pack_padded_sequence(embedded, text_lengths)
+        _, (hidden, _) = self.lstm(packed)
+        return self.sigmoid(self.fc(hidden[-1]))
+
+        # Instantiate and train
+        model = SentimentLSTM(len(TEXT.vocab), 100, 128).to("cuda")
+        criterion = nn.BCELoss()
+        optimizer = torch.optim.Adam(model.parameters())
 ```
 
-vocab_size , embed_dim , hidden_dim ) : super ( ) . __init__ () s e l f . embedding = nn . Embedding( vocab_size , embed_dim) s e l f . lstm = nn .LSTM(embed_dim , hidden_dim ) s e l f . fc = nn . Linear ( hidden_dim , 1) s e l f . sigmoid = nn . Sigmoid ()
+Kode ini hanya menampilkan struktur awal. Untuk pelatihan penuh, kita perlu menambahkan loop `train()` dan `evaluate()` dengan epoch, akurasi, dan perhitungan loss.
 
-```python
-def forward ( s e l f ,
-```
-
-text , text_lengths ) : embedded = s e l f . embedding ( text ) packed = nn . u t i l s . rnn . pack_padded_sequence (embedded , text_lengths ) _, ( hidden , _) = s e l f . lstm ( packed ) return s e l f . sigmoid ( s e l f . fc ( hidden [ -1]))
-
-```python
-# I n s t a n t i a t e and train
-```
-
-model = SentimentLSTM( len (TEXT. vocab ) , 100 , 128). to ( ' cuda ' ) c r i t e r i o n = nn . BCELoss () optimizer = torch . optim .Adam( model . parameters ( ) ) Kode ini hanya menampilkan struktur awal. Untuk pelatihan penuh, kita perlu me-
-
-```python
-nambahkan loop train() dan evaluate() dengan epoch, akurasi, dan perhitungan loss.
-```
 
 ### 5.2.3 Catatan Penting
 
@@ -107,52 +104,48 @@ Model RNN untuk text generation dilatih untuk memprediksi karakter atau kata ber
 
 ### 5.3.3 Contoh Implementasi PyTorch (Karakter-level)
 
-Penerapan RNN dan LSTM dalam NLP Listing 5.2. Text Generation RNN dengan karakter
+Penerapan RNN dan LSTM dalam NLP **Listing 5.2. Text Generation RNN dengan karakter**
 
 ```python
-import torch ,
-```
-
-torch . nn as nn
-
-```python
+import torch
+import torch.nn as nn
 import numpy as np
-```
 
-text = " h e l l o ␣world , ␣t h i s ␣i s ␣a␣demo␣for ␣text ␣generation " chars = sorted ( set ( text )) char2idx = {c : i for i , c in enumerate( chars )} idx2char = { i : c for c , i in char2idx . items ()}
+text = "hello world, this is a demo for text generation"
+chars = sorted(set(text))
+char2idx = {c: i for i, c in enumerate(chars)}
+idx2char = {i: c for c, i in char2idx.items()}
 
-```python
-# Encode
-```
+# Encode text
+encoded = [char2idx[c] for c in text]
 
-t e x t encoded = [ char2idx [ c ]
-
-```python
-for c in text ]
 # Hyperparameter
-```
+seq_length = 10
+X, Y = [], []
+for i in range(len(encoded) - seq_length):
+    X.append(encoded[i : i + seq_length])
+    Y.append(encoded[i + 1 : i + seq_length + 1])
+X = torch.tensor(X)
+Y = torch.tensor(Y)
 
-seq_length = 10 X = [ ] Y = [ ] for i in range( len ( encoded ) -seq_length ) : X. append ( encoded [ i : i+seq_length ] ) Y. append ( encoded [ i +1: i+seq_length +1]) X = torch . tensor (X) Y = torch . tensor (Y)
-
-```python
 # Model
-class CharRNN(nn . Module ) :
-def __init__( s e l f ,
+class CharRNN(nn.Module):
+    def __init__(self, vocab_size, hidden_size):
+        super().__init__()
+        self.embed = nn.Embedding(vocab_size, hidden_size)
+        self.rnn = nn.RNN(hidden_size, hidden_size, batch_first=True)
+        self.fc = nn.Linear(hidden_size, vocab_size)
+
+    def forward(self, x, hidden=None):
+        x = self.embed(x)
+        out, hidden = self.rnn(x, hidden)
+        out = self.fc(out)
+        return out, hidden
+
+model = CharRNN(len(chars), 64)
+loss_fn = nn.CrossEntropyLoss()
+optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
 ```
-
-vocab_size , hidden_size ) : super ( ) . __init__ () s e l f . embed = nn . Embedding( vocab_size , hidden_size ) s e l f . rnn = nn .RNN( hidden_size , hidden_size , batch_first=True ) s e l f . fc = nn . Linear ( hidden_size , vocab_size )
-
-```python
-def forward ( s e l f , x ,
-```
-
-hidden=None ) : x = s e l f . embed(x) out , hidden = s e l f . rnn (x , hidden ) out = s e l f . fc ( out )
-
-```python
-return out ,
-```
-
-hidden model = CharRNN( len ( chars ) , 64) loss_fn = nn . CrossEntropyLoss () optimizer = torch . optim .Adam( model . parameters () , l r =0.01)
 
 ```python
 # Training (1 epoch contoh )
@@ -180,9 +173,8 @@ Dalam pemodelan sekuensial menggunakan RNN atau LSTM, struktur input-output dari
 
 Model many-to-one adalah arsitektur di mana masukan berupa rangkaian token (kata atau karakter), namun hanya menghasilkan satu output. Ini umum digunakan dalam: ⋄ Klasifikasi teks: seperti analisis sentimen. ⋄ Prediksi label tunggal: seperti deteksi emosi dalam kalimat. Contoh:
 
-```python
 [I am very happy today] \to Positive
-```
+
 
 Pada implementasi, RNN/LSTM akan membaca seluruh input sequence, dan hidden state terakhir digunakan sebagai representasi untuk menghasilkan output.
 
@@ -192,15 +184,13 @@ Dalam model many-to-many, baik input maupun output berupa urutan. Ini digunakan 
 
 Penerapan RNN dan LSTM dalam NLP Models ⋄ Machine Translation Contoh:
 
-```python
 [Saya tinggal di Jakarta] \to [PRON VERB ADP PROPN]
-```
+
 
 Pada implementasi, model memberikan prediksi untuk setiap elemen input, seringkali
 
-```python
 dengan satu layer nn.Linear yang mengubah hidden state menjadi output label/token.
-```
+
 
 ### 5.4.3 Variasi Arsitektur Many-to-Many
 
@@ -208,29 +198,22 @@ dengan satu layer nn.Linear yang mengubah hidden state menjadi output label/toke
 
 ### 5.4.4 Contoh Kode PyTorch (Many-to-One)
 
-Listing 5.3. Contoh struktur Many-to-One dengan PyTorch
+**Listing 5.3. Contoh struktur Many-to-One dengan PyTorch**
 
 ```python
-class SentimentLSTM(nn . Module ) :
-def __init__( s e l f ,
-```
+class SentimentLSTM(nn.Module):
+    def __init__(self, vocab_size, hidden_dim):
+        super().__init__()
+        self.embedding = nn.Embedding(vocab_size, hidden_dim)
+        self.lstm = nn.LSTM(hidden_dim, hidden_dim, batch_first=True)
+        self.fc = nn.Linear(hidden_dim, 1)
 
-vocab_size , hidden_dim ) : super ( ) . __init__ () s e l f . embedding = nn . Embedding( vocab_size , hidden_dim ) s e l f . lstm = nn .LSTM( hidden_dim , hidden_dim , batch_first=True ) s e l f . fc = nn . Linear ( hidden_dim , 1)
-
-```python
-def forward ( s e l f , x ) :
-```
-
-x = s e l f . embedding (x) _, (hn , _) = s e l f . lstm (x)
-
-```python
-# ambil hidden
-```
-
-s t a t e terakhir out = torch . sigmoid ( s e l f . fc (hn . squeeze ( 0 ) ) )
-
-```python
-return out
+    def forward(self, x):
+        x = self.embedding(x)
+        _, (hn, _) = self.lstm(x)
+        # ambil hidden state terakhir
+        out = torch.sigmoid(self.fc(hn.squeeze(0)))
+        return out
 ```
 
 ### 5.4.5 Catatan Tambahan
@@ -261,33 +244,23 @@ Fine-tuning adalah proses menyempurnakan bobot pre-trained model pada dataset sp
 
 Sebagai ilustrasi, kita akan menggunakan model LSTM pre-trained untuk bahasa Inggris
 
-```python
 (misalnya dari repositori seperti torchtext), dan menyesuaikannya untuk tugas analisis
-```
 
-sentimen. Listing 5.4. Struktur Fine-tuning LSTM
 
-```python
-class FineTuneLSTM(nn . Module ) :
-def __init__( s e l f ,
-```
-
-pretrained_lstm , hidden_dim ) : super ( ) . __init__ () s e l f . embedding = pretrained_lstm . embedding s e l f . lstm = pretrained_lstm . lstm s e l f . fc = nn . Linear ( hidden_dim , 1)
+sentimen. **Listing 5.4. Struktur Fine-tuning LSTM**
 
 ```python
-# disesuaikan dengan tugas
-```
+class FineTuneLSTM(nn.Module):
+    def __init__(self, pretrained_lstm, hidden_dim):
+        super().__init__()
+        self.embedding = pretrained_lstm.embedding
+        self.lstm = pretrained_lstm.lstm
+        self.fc = nn.Linear(hidden_dim, 1)  # disesuaikan dengan tugas baru
 
-baru
-
-```python
-def forward ( s e l f , x ) :
-```
-
-x = s e l f . embedding (x) _, (hn , _) = s e l f . lstm (x)
-
-```python
-return torch . sigmoid ( s e l f . fc (hn . squeeze ( 0 ) ) )
+    def forward(self, x):
+        x = self.embedding(x)
+        _, (hn, _) = self.lstm(x)
+        return torch.sigmoid(self.fc(hn.squeeze(0)))
 ```
 
 ### 5.5.4 Sumber Pre-trained LSTM

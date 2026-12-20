@@ -18,21 +18,18 @@ Python adalah bahasa pemrograman yang populer di bidang data science dan AI kare
 
 Untuk mulai menulis dan menjalankan kode Python, peserta dapat memilih berbagai jenis lingkungan pengembangan yang sesuai dengan kebutuhan dan kenyamanan masingmasing: ⋄ Instalasi Lokal Python + Editor Teks: Python dapat diunduh dan diinstal dari
 
-```python
 situs resmi (https://www.python.org/). Setelah terinstal, peserta dapat menulis
-```
+
 
 kode Python menggunakan editor teks seperti Visual Studio Code atau Sublime Text, dan menjalankannya melalui terminal atau command prompt. ⋄ Jupyter Notebook: Merupakan platform interaktif berbasis web yang sangat populer dalam data science. Jupyter memungkinkan pengguna menulis kode, menampilkan grafik, dan menambahkan catatan atau penjelasan dalam satu dokumen.
 
-```python
 Dapat diinstal melalui distribusi Anaconda (https://www.anaconda.com/).
-```
+
 
 ⋄ Google Colab: Alternatif yang sangat mudah digunakan tanpa perlu instalasi.
 
-```python
 Google Colab (https://colab.research.google.com/) adalah platform berbasis
-```
+
 
 cloud yang mendukung Jupyter Notebook. Peserta hanya perlu akun Google untuk mulai menulis dan menjalankan kode Python, bahkan dengan dukungan GPU jika diperlukan. Semua pendekatan di atas mendukung pembelajaran Python untuk keperluan AI dan data science. Bagi pemula, Google Colab menjadi pilihan yang praktis karena langsung bisa digunakan di browser tanpa instalasi apa pun.
 
@@ -71,21 +68,22 @@ orang = {"nama": "Fafa", "umur": 17}
 
 Kontrol alur memungkinkan kita menentukan bagaimana program berjalan berdasarkan kondisi tertentu (percabangan) atau mengulang blok kode tertentu (perulangan). Python
 
-```python
 menggunakan kata kunci seperti if, else,for, dan while untuk mengatur logika ini.
+
+```python
 # If-else
 if x % 2 == 0:
-print("Genap")
+    print("Genap")
 else:
-print("Ganjil")
-# For loop
-for v in angka:
-print(v * 2)
-# While loop
-i = 0
-while i < 3:
-print(i)
-i += 1
+    print("Ganjil")
+    # For loop
+    for v in angka:
+        print(v * 2)
+        # While loop
+        i = 0
+        while i < 3:
+            print(i)
+            i += 1
 ```
 
 4.5. Fungsi dan Input/Ouput Sederhana Pengantar Pemrograman Python
@@ -94,17 +92,17 @@ i += 1
 
 Fungsi adalah blok kode yang bisa digunakan kembali untuk menjalankan tugas terten-
 
-```python
 tu. Python mendukung pembuatan fungsi dengan kata kunci def. Fungsi dapat mene-
-```
+
 
 rima parameter dan mengembalikan hasil. Untuk mencetak keluaran, digunakan fungsi
 
-```python
 print().
+
+```python
 # Definisi fungsi
 def kuadrat(a):
-return a * a
+    return a * a
 print(kuadrat(5))
 # Output: 25
 ```
@@ -141,8 +139,8 @@ Pengantar Pemrograman Python Efisien
 
 ```python
 def multiply (x ) :
-return x ∗factor
-return multiply
+    return x *factor
+    return multiply
 ```
 
 double = m u l t i p l i e r (2) print ( double (5))
@@ -151,36 +149,43 @@ double = m u l t i p l i e r (2) print ( double (5))
 # Output : 10
 ```
 
-*args dan **kwargs Kadang kita ingin fungsi menerima jumlah argumen yang fleksibel. def t o t a l (∗args ) :
+`*args` dan `**kwargs` Kadang kita ingin fungsi menerima jumlah argumen yang fleksibel.
 
 ```python
-return sum( args )
-def describe_person (name ,
+def total(*args):
+    return sum(args)
+
+def describe_person(name, **kwargs):
+    print(f"Name: {name}")
+    for key, value in kwargs.items():
+        print(f"{key}: {value}")
+
+describe_person("Alya", age=17, hobby="chess")
 ```
 
-∗∗kwargs ) : print ( f "Name: ␣{name} " ) for key , value in kwargs . items ( ) : print ( f " {key }: ␣{ value } " ) describe_person ( " Alya " , age=17, hobby=" chess " ) Enumerate dan Zip
+Enumerate dan Zip
+
+`enumerate()` memberikan indeks saat iterasi, dan `zip()` menggabungkan dua list secara berpasangan.
 
 ```python
-enumerate() memberikan indeks saat iterasi, dan zip() menggabungkan dua list secara
+names = ["Ali", "Budi", "Cici"]
+scores = [85, 90, 78]
+
+for i, name in enumerate(names):
+    print(i, name)
+
+for name, score in zip(names, scores):
+    print(f"{name} scored {score}")
 ```
 
-berpasangan. names = [ ' Ali ' , ' Budi ' , ' Cici ' ] scores = [85 , 90 , 78]
-
-```python
-for i , name in enumerate(names ) :
-```
-
-print ( i , name) for name , score in zip (names , scores ) : print ( f " {name}␣scored ␣{ score } " ) Latihan Mini ⋄ Buatlah list comprehension untuk menghasilkan daftar bilangan kubik dari 1 sampai 10. ⋄
-
-```python
+Latihan Mini ⋄ Buatlah list comprehension untuk menghasilkan daftar bilangan kubik dari 1 sampai 10. ⋄
 Gunakan zip() untuk menggabungkan dua list dan menghasilkan dictionary.
-```
+
 
 ⋄
 
-```python
 Buat fungsi make_power(n) yang menghasilkan fungsi untuk mempangkatkan bi-
-```
+
 
 langan dengan n. Fitur-fitur ini membuat kode Python lebih ringkas, ekspresif, dan efisien , suatu hal yang penting ketika menyelesaikan soal dengan batasan waktu seperti dalam IOAI.
 
@@ -207,38 +212,18 @@ zeros = np.zeros((2, 3))
 ones = np.ones((2, 2))
 # array 2x2 berisi satu
 randoms = np.random.rand(3, 3)
-# array 3x3 bilangan acak [0, 1)
-# Membuat array dengan range tertentu
-arr_range = np.arange(0, 10, 2)
-# [0 2 4 6 8]
-linspace = np.linspace(0, 1, 5)
-# [0.
-0.25 0.5
-0.75 1.
-]
-# Operasi matriks
-A = np.array([[1, 2], [3, 4]])
-B = np.array([[5, 6], [7, 8]])
-print(A + B)
-# Penjumlahan elemen-wise
-print(A @ B)
-# Perkalian matriks
-print(A.T)
-# Transpos
-print(np.linalg.inv(A)) # Invers matriks
+# array 3x3 bilangan acak [0, 1) # Membuat array dengan range tertentu arr_range = np.arange(0, 10, 2) # [0 2 4 6 8] linspace = np.linspace(0, 1, 5) # [0. 0.25 0.5 0.75 1. ] # Operasi matriks A = np.array([[1, 2], [3, 4]]) B = np.array([[5, 6], [7, 8]]) print(A + B) # Penjumlahan elemen-wise print(A @ B) # Perkalian matriks print(A.T) # Transpos print(np.linalg.inv(A)) # Invers matriks
 ```
 
 Dengan fungsi-fungsi ini, kita dapat dengan cepat melakukan komputasi yang kompleks dan efisien, yang sangat berguna dalam proses machine learning dan data science. Vectorization dan Broadcasting di NumPy
 
-```python
 Salah satu kekuatan utama NumPy dibandingkan Python murni adalah kemampuan un-
-```
+
 
 tuk melakukan operasi vektor dan matriks secara langsung (vectorized operation) tanpa
 
-```python
 menggunakan perulangan eksplisit (for loop).
-```
+
 
 Pengantar Pemrograman Python Vectorization Vectorization berarti menulis operasi dalam bentuk ekspresi aljabar, sehingga NumPy dapat memprosesnya lebih efisien menggunakan optimasi internal dan SIMD (*Single Instruction, Multiple Data*).
 
@@ -298,9 +283,7 @@ ke shape (3 ,3) r e s u l t = A + B
 
 ```python
 # Output:
-# [[11 21 31]
-#  [12 22 32]
-#  [13 23 33]]
+# [[11 21 31] #  [12 22 32] #  [13 23 33]]
 ```
 
 **Prinsip Broadcasting (aturan):**

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import asyncio
 import importlib.metadata
 import json
 import os
@@ -9,16 +10,23 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, Header, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, File, Form, Header, HTTPException, Request, Response, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 
 from . import __version__
+from .datasets import (
+    get_dataset_tree,
+    kaggle_fetch_dataset,
+    mount_dataset,
+    preview_dataset_file,
+    save_uploaded_dataset,
+)
 from .kernel_manager import CompanionKernelRegistry
 from .llm_bridge import forward_ollama_chat
 from .telemetry import detect_gpu, get_telemetry_snapshot
 from .tray import start_tray_icon
-from .workspace import list_workspace_files
+from .workspace import get_workspace_root, list_workspace_files
 
 CONFIG_PATH = Path.home() / ".epoch" / "config.json"
 
@@ -156,6 +164,146 @@ async def llm_chat(body: dict[str, Any], x_epoch_token: str | None = Header(defa
         return await forward_ollama_chat(body)
     except Exception as exc:
         raise HTTPException(status_code=502, detail=f"Ollama proxy unreachable: {exc}") from exc
+
+
+@app.post("/datasets/mount")
+async def datasets_mount(body: dict[str, Any], x_epoch_token: str | None = Header(default=None)) -> dict[str, Any]:
+    require_token(x_epoch_token)
+    slug = str(body.get("slug") or "dataset").strip()
+    try:
+        return await mount_dataset(
+            slug,
+            source_url=body.get("sourceUrl"),
+            filename=body.get("filename"),
+            content_text=body.get("contentText"),
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Gagal mount dataset: {exc}") from exc
+
+
+@app.post("/datasets/kaggle-fetch")
+async def datasets_kaggle_fetch(
+    body: dict[str, Any], x_epoch_token: str | None = Header(default=None)
+) -> dict[str, Any]:
+    require_token(x_epoch_token)
+    slug_or_url = str(body.get("slugOrUrl") or body.get("slug") or "").strip()
+    try:
+        return await kaggle_fetch_dataset(slug_or_url)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Gagal mengunduh dataset Kaggle: {exc}") from exc
+
+
+@app.post("/datasets/upload")
+async def datasets_upload(
+    file: UploadFile = File(...),
+    slug: str = Form("uploaded-dataset"),
+    x_epoch_token: str | None = Header(default=None),
+) -> dict[str, Any]:
+    require_token(x_epoch_token)
+    raw = await file.read()
+    if len(raw) > 250 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Ukuran berkas melebihi batas 250 MB.")
+    try:
+        return save_uploaded_dataset(slug, file.filename or "dataset.csv", raw)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/datasets/tree")
+async def datasets_tree(x_epoch_token: str | None = Header(default=None)) -> dict[str, Any]:
+    require_token(x_epoch_token)
+    return get_dataset_tree()
+
+
+@app.get("/datasets/preview")
+async def datasets_preview(
+    path: str,
+    rows: int = 20,
+    x_epoch_token: str | None = Header(default=None),
+) -> dict[str, Any]:
+    require_token(x_epoch_token)
+    try:
+        return preview_dataset_file(path, max_rows=rows)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Gagal mempratinjau berkas: {exc}") from exc
+
+
+@app.websocket("/ws/terminal")
+async def ws_terminal(websocket: WebSocket, token: str = "") -> None:
+    if not token or not secrets.compare_digest(token, PAIRING_TOKEN):
+        await websocket.close(code=4401)
+        return
+
+    await websocket.accept()
+    cwd = get_workspace_root()
+    await websocket.send_json({"type": "ready", "cwd": str(cwd)})
+
+    try:
+        while True:
+            payload = await websocket.receive_json()
+            cmd = str(payload.get("command") or "").strip()
+            if not cmd:
+                continue
+
+            if cmd.startswith("cd "):
+                target_arg = cmd[3:].strip().strip('"').strip("'")
+                candidate = (cwd / target_arg).resolve()
+                root = get_workspace_root()
+                if candidate.exists() and candidate.is_dir() and candidate.is_relative_to(root):
+                    cwd = candidate
+                    await websocket.send_json({"type": "output", "stdout": "", "stderr": "", "exitCode": 0, "cwd": str(cwd)})
+                else:
+                    await websocket.send_json(
+                        {
+                            "type": "output",
+                            "stdout": "",
+                            "stderr": "Direktori tidak valid atau berada di luar ~/EpochWorkspace.",
+                            "exitCode": 1,
+                            "cwd": str(cwd),
+                        }
+                    )
+                continue
+
+            proc = await asyncio.create_subprocess_shell(
+                cmd,
+                cwd=str(cwd),
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.PIPE,
+            )
+            try:
+                stdout_b, stderr_b = await asyncio.wait_for(proc.communicate(), timeout=60.0)
+            except asyncio.TimeoutError:
+                proc.kill()
+                await websocket.send_json(
+                    {
+                        "type": "output",
+                        "stdout": "",
+                        "stderr": "Perintah dihentikan karena melewati batas waktu 60 detik.",
+                        "exitCode": 124,
+                        "cwd": str(cwd),
+                    }
+                )
+                continue
+
+            await websocket.send_json(
+                {
+                    "type": "output",
+                    "stdout": stdout_b.decode("utf-8", errors="replace"),
+                    "stderr": stderr_b.decode("utf-8", errors="replace"),
+                    "exitCode": proc.returncode or 0,
+                    "cwd": str(cwd),
+                }
+            )
+    except WebSocketDisconnect:
+        return
 
 
 def cli() -> None:

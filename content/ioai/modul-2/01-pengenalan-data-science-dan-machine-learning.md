@@ -33,9 +33,8 @@ Pengenalan Data Science dan Machine Learning ⋄ Data pelatihan memiliki pasanga
 
 Pengenalan Data Science dan Machine Learning ⋄ Proses evaluasi model ⋄ Interpretasi hasil Contohnya, jika kita ingin memprediksi apakah pasien akan mengalami diabetes
 
-```python
 (ya/tidak), maka itu adalah masalah klasifikasi. Namun jika ingin memprediksi ka-
-```
+
 
 dar gula darah secara numerik, maka itu adalah masalah regresi.
 
@@ -95,7 +94,8 @@ Pada bab ini, kita telah mengenal dasar-dasar penting dalam data science dan mac
 
 Pengenalan Data Science dan Machine Learning akurat. ⋄ Unsupervised Learning: Mengeksplorasi struktur tersembunyi dalam data tanpa label. ⋄ Reinforcement Learning: Belajar dari pengalaman melalui interaksi dengan lingkungan. Selain itu, kita juga membahas berbagai bentuk tugas pembelajaran yang umum dijumpai, seperti klasifikasi, regresi, clustering, deteksi anomali, sistem rekomendasi, dan prediksi urutan. Masing-masing tugas ini dapat ditemukan dalam berbagai aplikasi nyata, mulai dari pengenalan wajah hingga kendaraan otonom. Referensi dan Bahan Bacaan Lanjutan Untuk memahami lebih dalam mengenai topik pada bab ini, pembaca dapat merujuk pada: ⋄ Deisenroth, M. P., Faisal, A. A., & Ong, C. S. (2020). Mathematics for Machine Learning. Cambridge University Press. [DFO20] ⋄
 
-```python
 Google Developers. Machine Learning Crash Course. https://developers.google.
+
+```python
 com/machine-learning/crash-course [Dev23]
 ```

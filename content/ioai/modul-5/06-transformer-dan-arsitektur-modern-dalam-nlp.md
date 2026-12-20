@@ -90,28 +90,27 @@ Transformer dan Arsitektur Modern dalam NLP Transformer Contoh Implementasi Posi
 
 ```python
 import numpy as np
-import matplotlib . pyplot as
+import matplotlib.pyplot as plt
+
+def positional_encoding(max_len, d_model):
+    pe = np.zeros((max_len, d_model))
+    for pos in range(max_len):
+        for i in range(0, d_model, 2):
+            angle = pos / np.power(10000, (2 * i) / d_model)
+            pe[pos, i] = np.sin(angle)
+            if i + 1 < d_model:
+                pe[pos, i + 1] = np.cos(angle)
+    return pe
+
+pe = positional_encoding(50, 16)
+plt.figure(figsize=(10, 6))
+plt.imshow(pe, aspect="auto", cmap="coolwarm")
+plt.xlabel("Embedding Dimensions")
+plt.ylabel("Position")
+plt.title("Positional Encoding Visualization")
+plt.colorbar()
+plt.show()
 ```
-
-plt
-
-```python
-def positional_encoding (max_len , d_model ) :
-```
-
-pe = np . zeros (( max_len , d_model ))
-
-```python
-for pos in range(max_len ) :
-```
-
-for i in range (0 , d_model , 2 ) : angle = pos / np . power (10000 , (2 ∗i )/d_model) pe [ pos , i ] = np . sin ( angle ) i f i + 1 < d_model : pe [ pos , i + 1] = np . cos ( angle )
-
-```python
-return pe
-```
-
-pe = positional_encoding (50 , 16) plt . f i g u r e ( f i g s i z e =(10 , 6)) plt . imshow( pe , aspect=' auto ' , cmap=' coolwarm ' ) plt . xlabel ( " Embedding␣Dimensions " ) plt . ylabel ( " Position " ) plt . t i t l e ( " Positional ␣Encoding␣Visualization " ) plt . colorbar () plt . show ()
 
 ## 6.5 Arsitektur Encoder-Decoder Transformer
 
@@ -180,39 +179,30 @@ Transformer mendorong revolusi dalam NLP karena pendekatan transfer learning: �
 ### 6.6.5 Contoh Implementasi Fine-Tuning dengan HuggingFace (Opsional)
 
 ```python
-from transformers import BertTokenizer ,
-```
-
-BertForSequenceClassification
-
-```python
-from transformers import Trainer ,
-```
-
-TrainingArguments
-
-```python
+from transformers import BertTokenizer, BertForSequenceClassification
+from transformers import Trainer, TrainingArguments
 from datasets import load_dataset
+
 # Load dataset dan tokenizer
-```
+dataset = load_dataset("imdb", split="train[:5000]")
+tokenizer = BertTokenizer.from_pretrained("bert-base-uncased")
 
-dataset = load_dataset ( "imdb" , s p l i t=' train [ : 5 0 0 0 ] ' ) tokenizer = BertTokenizer . from_pretrained ( " bert-base-uncased " )
+def tokenize(example):
+    return tokenizer(example["text"], truncation=True, padding="max_length")
 
-```python
-def tokenize ( example ) :
-return tokenizer ( example [ " text " ] ,
-```
+dataset = dataset.map(tokenize, batched=True)
+dataset = dataset.rename_column("label", "labels")
+dataset.set_format("torch", columns=["input_ids", "attention_mask", "labels"])
 
-truncation=True , padding=" max_length " ) dataset = dataset .map( tokenize , batched=True ) dataset = dataset . rename_column ( " l a b e l " , " l a b e l s " ) dataset . set_format ( " torch " , columns=[ " input_ids " , " attention_mask " , " l a b e l s " ] )
-
-```python
 # Load model
-```
+model = BertForSequenceClassification.from_pretrained("bert-base-uncased")
 
-model = BertForSequenceClassification . from_pretrained ( " bert-base-uncased " )
-
-```python
 # Training
+args = TrainingArguments(
+    output_dir="./results", per_device_train_batch_size=8, num_train_epochs=1
+)
+trainer = Trainer(model=model, args=args, train_dataset=dataset)
+trainer.train()
 ```
 
-args = TrainingArguments ( output_dir=" ./ r e s u l t s " , per_device_train_batch_size =8, num_train_epochs=1) t r a i n e r = Trainer ( model=model , args=args , train_dataset=dataset ) t r a i n e r . train () Catatan: Untuk pelatihan model skala besar, diperlukan GPU dan waktu pelatihan yang cukup lama. Namun, sebagian besar model sudah tersedia dalam bentuk pretrained dan dapat digunakan secara instan.
+``` Catatan: Untuk pelatihan model skala besar, diperlukan GPU dan waktu pelatihan yang cukup lama. Namun, sebagian besar model sudah tersedia dalam bentuk pretrained dan dapat digunakan secara instan.

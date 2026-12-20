@@ -20,7 +20,7 @@
       "slug": "01-pengenalan-pengolahan-citra-digital",
       "chapterNumber": 1,
       "title": "Pengenalan Pengolahan Citra Digital",
-      "estimatedMinutes": 11,
+      "estimatedMinutes": 10,
       "headings": [
         {
           "level": 2,
@@ -54,7 +54,7 @@
       "slug": "02-klasifikasi-citra-image-classification",
       "chapterNumber": 2,
       "title": "Klasifikasi Citra (Image Classification)",
-      "estimatedMinutes": 12,
+      "estimatedMinutes": 9,
       "headings": [
         {
           "level": 2,
@@ -122,7 +122,7 @@
       "slug": "04-segmentasi-citra-image-segmentation",
       "chapterNumber": 4,
       "title": "Segmentasi Citra (Image Segmentation)",
-      "estimatedMinutes": 12,
+      "estimatedMinutes": 7,
       "headings": [
         {
           "level": 2,

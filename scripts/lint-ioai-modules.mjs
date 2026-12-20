@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 
 const ROOT = process.cwd();
 const CONTENT_DIR = path.join(ROOT, "content", "ioai");
@@ -116,6 +117,60 @@ function lintFile(filePath) {
   const singleDollarCount = countUnescapedSingleDollars(bodyNoCode);
   if (singleDollarCount % 2 !== 0) {
     errors.push(`${rel}: jumlah delimiter inline math "$" ganjil (${singleDollarCount}).`);
+  }
+
+  // Validate every fenced ```python block through Python's AST parser.
+  const pyBlocks = [];
+  const rawLines = raw.split(/\r?\n/);
+  let inPy = false;
+  let pyStart = 0;
+  let buf = [];
+  for (let i = 0; i < rawLines.length; i++) {
+    const t = rawLines[i].trim();
+    if (!inPy && t === "```python") {
+      inPy = true;
+      pyStart = i + 1;
+      buf = [];
+    } else if (inPy && t === "```") {
+      inPy = false;
+      pyBlocks.push({ line: pyStart, code: buf.join("\n") });
+    } else if (inPy) {
+      buf.push(rawLines[i]);
+    }
+  }
+  if (inPy) {
+    errors.push(`${rel}:${pyStart}: blok \`\`\`python tidak ditutup.`);
+  }
+  if (pyBlocks.length > 0) {
+    const pyScript = [
+      "import ast, json, sys",
+      "blocks = json.load(sys.stdin)",
+      "errs = []",
+      "for b in blocks:",
+      "    try:",
+      "        ast.parse(b['code'])",
+      "    except SyntaxError as e:",
+      "        errs.append(f\"{b['line']}: {type(e).__name__}: {e.msg} (baris kode {e.lineno})\")",
+      "print(json.dumps(errs))",
+    ].join("\n");
+    const res = spawnSync("python", ["-c", pyScript], {
+      input: JSON.stringify(pyBlocks),
+      encoding: "utf-8",
+    });
+    if (res.error) {
+      errors.push(`${rel}: gagal menjalankan python ast.parse (${res.error.message}).`);
+    } else if (res.status !== 0) {
+      errors.push(`${rel}: python ast.parse error (${(res.stderr || "").trim()}).`);
+    } else {
+      try {
+        const astErrs = JSON.parse((res.stdout || "[]").trim());
+        for (const ae of astErrs) {
+          errors.push(`${rel}:${ae}`);
+        }
+      } catch (e) {
+        errors.push(`${rel}: gagal parse output ast checker.`);
+      }
+    }
   }
 
   return { errors, warnings };

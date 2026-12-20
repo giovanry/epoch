@@ -134,48 +134,52 @@ export async function executePythonCell(
     code: string;
     dataset_id?: string | null;
     timeout_sec?: number;
+    preferredRuntime?: "browser" | "companion";
+    virtualFiles?: { path: string; content: string }[];
   }
 ): Promise<ExecuteResponse> {
   // Prefer paired Companion Engine (127.0.0.1:8765), then local FastAPI, then in-browser Pyodide.
-  const token = getSavedCompanionToken();
-  if (token) {
-    const comp = await probeCompanionHealth(token);
-    if (comp.reachable && comp.paired) {
-      try {
-        const wsRes = await executeViaCompanionWs(payload.session_id, payload.code, token);
-        return {
-          status: wsRes.status,
-          stdout: wsRes.stdout,
-          stderr: wsRes.stderr,
-          execution_time_ms: wsRes.execution_time_ms,
-          variables: [],
-          plot_data: wsRes.plot_data,
-        };
-      } catch {
-        // Continue to next execution engine if WebSocket drops mid-run.
+  if (payload.preferredRuntime !== "browser") {
+    const token = getSavedCompanionToken();
+    if (token) {
+      const comp = await probeCompanionHealth(token);
+      if (comp.reachable && comp.paired) {
+        try {
+          const wsRes = await executeViaCompanionWs(payload.session_id, payload.code, token);
+          return {
+            status: wsRes.status,
+            stdout: wsRes.stdout,
+            stderr: wsRes.stderr,
+            execution_time_ms: wsRes.execution_time_ms,
+            variables: [],
+            plot_data: wsRes.plot_data,
+          };
+        } catch {
+          // Continue to next execution engine if WebSocket drops mid-run.
+        }
       }
     }
-  }
 
-  try {
-    const res = await fetchWithFallback(
-      kernelUrl,
-      "/api/execute",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      },
-      ((payload.timeout_sec ?? 15) + 2) * 1000
-    );
-    if (res.ok) {
-      return (await res.json()) as ExecuteResponse;
+    try {
+      const res = await fetchWithFallback(
+        kernelUrl,
+        "/api/execute",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        },
+        ((payload.timeout_sec ?? 15) + 2) * 1000
+      );
+      if (res.ok) {
+        return (await res.json()) as ExecuteResponse;
+      }
+    } catch {
+      // Fall through to in-browser Pyodide WebAssembly fallback for serverless Vercel deployments.
     }
-  } catch {
-    // Fall through to in-browser Pyodide WebAssembly fallback for serverless Vercel deployments.
   }
 
-  const pyRes = await executeViaPyodide(payload.code);
+  const pyRes = await executeViaPyodide(payload.code, payload.virtualFiles);
   return {
     status: pyRes.status,
     stdout: pyRes.stdout,

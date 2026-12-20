@@ -18,14 +18,13 @@ Klasifikasi Teks Sederhana: Analisis Sentimen Pendahuluan Salah satu aplikasi pa
 
 Dalam contoh ini, kita akan menggunakan dataset ulasan film IMDb yang sederhana, dengan dua kelas: positif dan negatif. Teks akan direpresentasikan menggunakan
 
-```python
 TfidfVectorizer.
-```
+
 
 Listing 3.1. Contoh Dataset Ulasan Sederhana texts = [ " I ␣love ␣t h i s ␣movie , ␣i t ' s␣f a n t a s t i c ! " , " This␣film ␣was␣t e r r i b l e ␣and␣boring . " , " Amazing␣plot ␣and␣characters ! " , " I ␣hated␣the␣ending␣of ␣t h i s ␣movie . " , "What␣a␣great ␣experience ␣watching␣t h i s ! " , " Not␣enjoyable ␣at␣a l l . " ] l a b e l s = [1 , 0 , 1 , 0 , 1 , 0]
 
 ```python
-# 1 = p o s i t i f , 0 = n e g a t i f
+# 1 = p o s i t if , 0 = n e g a t if
 ```
 
 Listing 3.2. TF-IDF Vectorization from sklearn . feature_extraction . text import TfidfVectorizer v e c t o r i z e r = TfidfVectorizer () X = v e c t o r i z e r . fit_transform ( texts )
@@ -48,9 +47,8 @@ Dalam bagian ini, kita akan mempelajari bagaimana melakukan analisis sentimen se
 
 Klasifikasi Teks Sederhana: Analisis Sentimen digunakan adalah IMDb Movie Review Dataset, yang berisi ulasan-ulasan film dalam bahasa Inggris dan label sentimen (positif/negatif). Dataset ini tersedia di:
 
-```python
 https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews
-```
+
 
 Untuk latihan, Anda dapat menggunakan subset kecil dari dataset ini (misalnya 2.000 baris saja). Berikut ini adalah langkah-langkah umum yang dapat dilakukan:
 
@@ -122,53 +120,50 @@ Klasifikasi Teks Sederhana: Analisis Sentimen model . f i t ( X_train , y_train 
 
 y_pred = model . predict ( X_test ) print ( confusion_matrix ( y_test , y_pred )) print ( c l a s s i f i c a t i o n _ r e p o r t ( y_test , y_pred )) Catatan: ⋄
 
-```python
 Pastikan telah menginstall scikit-learn dan pandas
-```
+
 
 ⋄
 
-```python
 Untuk praproses teks lebih lanjut, siswa dapat mempelajari pustaka seperti re
 untuk regex atau spaCy untuk tokenisasi lanjutan
-```
+
 
 Referensi dan Bahan Bacaan Lanjutan ⋄
 
-```python
 https://scikit-learn.org/stable/tutorial/text_analytics/working_with_
+
+```python
 text_data.html
 ```
 
 ⋄
 
-```python
 https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-review
-```
+
 
 ⋄
 
-```python
 https://realpython.com/python-keras-text-classification/
-```
+
 
 Referensi dan Bahan Bacaan Lanjutan ⋄
 
-```python
 Scikit-learn Text Classification Guide: https://scikit-learn.org/stable/tutorial/
+
+```python
 text_analytics/working_with_text_data.html
 ```
 
 ⋄
 
-```python
 "Text Mining with R" by Julia Silge and David Robinson (online book): https:
+
+
 //www.tidytextmining.com/
-```
 
 ⋄
 
-```python
 Dataset IMDb versi sederhana: https://www.kaggle.com/datasets/lakshmi25npathi/
+
 imdb-dataset-of-50k-movie-reviews
-```

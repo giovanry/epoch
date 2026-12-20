@@ -64,3 +64,54 @@ def test_companion_ws_kernel_execution():
         assert "companion-ok: 42" in msg2["stdout"]
         msg3 = ws.receive_json()
         assert msg3["type"] == "status" and msg3["state"] == "idle"
+
+
+def test_companion_datasets_preview_and_terminal():
+    client = TestClient(app)
+
+    tel = client.get("/telemetry", headers={"X-Epoch-Token": PAIRING_TOKEN}).json()
+    assert "diskUsedGb" in tel and "diskTotalGb" in tel
+
+    mount_res = client.post(
+        "/datasets/mount",
+        json={
+            "slug": "pytest-iris",
+            "filename": "iris.csv",
+            "contentText": "sepal_len,sepal_wid,species\n5.1,3.5,setosa\n6.2,2.9,versicolor\n",
+        },
+        headers={"X-Epoch-Token": PAIRING_TOKEN},
+    )
+    assert mount_res.status_code == 200
+    mount_data = mount_res.json()
+    assert mount_data["mountPath"] == "/epoch/input/pytest-iris"
+    assert len(mount_data["files"]) >= 1
+
+    tree_res = client.get("/datasets/tree", headers={"X-Epoch-Token": PAIRING_TOKEN})
+    assert tree_res.status_code == 200
+    slugs = [d["slug"] for d in tree_res.json()["inputs"]]
+    assert "pytest-iris" in slugs
+
+    prev_res = client.get(
+        "/datasets/preview?path=/epoch/input/pytest-iris/iris.csv&rows=5",
+        headers={"X-Epoch-Token": PAIRING_TOKEN},
+    )
+    assert prev_res.status_code == 200
+    prev = prev_res.json()
+    assert prev["totalRows"] == 2
+    assert prev["totalCols"] == 3
+    assert len(prev["columns"]) == 3
+
+    # Path traversal blocked on preview
+    bad_prev = client.get(
+        "/datasets/preview?path=/epoch/input/../../etc/passwd",
+        headers={"X-Epoch-Token": PAIRING_TOKEN},
+    )
+    assert bad_prev.status_code == 403
+
+    with client.websocket_connect(f"/ws/terminal?token={PAIRING_TOKEN}") as ws:
+        ready = ws.receive_json()
+        assert ready["type"] == "ready"
+        ws.send_json({"command": "python -c \"print('term-ok')\""})
+        out = ws.receive_json()
+        assert out["type"] == "output"
+        assert "term-ok" in out["stdout"]

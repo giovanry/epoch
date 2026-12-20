@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { NUMPY_100_EXERCISES } from "@/data/ioai";
-import { stagePendingNotebook } from "@/lib/ioaiProgress";
+import { createStudioNotebook, makeCellId } from "@/lib/notebooksStore";
 
 /** Curated 100 NumPy Exercises pack sourced from rougier/numpy-100 for `/arena`. */
 export const Numpy100Pack: React.FC = () => {
@@ -112,12 +112,20 @@ export const Numpy100Pack: React.FC = () => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    stagePendingNotebook(
-                      `NumPy #${ex.number}`,
-                      `# ${ex.prompt}\nimport numpy as np\n\n# Tulis percobaan Anda di sini\n`
-                    );
-                    router.push("/notebooks?tab=mine");
+                  onClick={async () => {
+                    const created = await createStudioNotebook({
+                      title: `NumPy #${ex.number}`,
+                      description: ex.prompt,
+                      category: "eksperimen",
+                      tags: ["numpy", "arena"],
+                      sourceLabel: "NumPy 100 Exercises",
+                      sourceUrl: "/arena",
+                      cells: [
+                        { id: makeCellId(), kind: "markdown", content: `### Latihan NumPy #${ex.number}\n${ex.prompt}` },
+                        { id: makeCellId(), kind: "code", content: `import numpy as np\n\n# Tulis percobaan Anda di sini\n` },
+                      ],
+                    });
+                    router.push(`/notebooks/${encodeURIComponent(created.id)}`);
                   }}
                   className="rounded-[8px] border border-accent-border bg-canvas px-2.5 py-1.5 text-[11px] font-medium text-accent-ink hover:bg-surface"
                 >

@@ -103,17 +103,17 @@ X, _ = make_blobs(n_samples=300, centers=4, cluster_std=0.6, random_state=0)
 inertias = []
 K = range(1, 11)
 for k in K:
-model = KMeans(n_clusters=k, random_state=0)
-model.fit(X)
-inertias.append(model.inertia_)
-# Plot elbow graph
-plt.figure(figsize=(8, 4))
-plt.plot(K, inertias, 'bo-')
-plt.xlabel('Jumlah Klaster (k)')
-plt.ylabel('Inertia')
-plt.title('Elbow Method untuk Menentukan k')
-plt.grid(True)
-plt.show()
+    model = KMeans(n_clusters=k, random_state=0)
+    model.fit(X)
+    inertias.append(model.inertia_)
+    # Plot elbow graph
+    plt.figure(figsize=(8, 4))
+    plt.plot(K, inertias, 'bo-')
+    plt.xlabel('Jumlah Klaster (k)')
+    plt.ylabel('Inertia')
+    plt.title('Elbow Method untuk Menentukan k')
+    plt.grid(True)
+    plt.show()
 ```
 
 Catatan Elbow Method bersifat visual dan subjektif. Dalam beberapa kasus, tidak terdapat "elbow" yang jelas. Alternatif lain yang bisa digunakan antara lain:
@@ -160,9 +160,8 @@ plt.show()
 
 Untuk memberikan gambaran nyata bagaimana metode clustering bekerja, mari kita bandingkan hasil clustering menggunakan dua algoritma berbeda , K-Means dan Hierarchical Clustering , pada dataset yang sama. Dataset Sintetik
 
-```python
 Kita akan menggunakan make_blobs dari sklearn.datasets untuk membuat data de-
-```
+
 
 ngan 3 klaster terpisah secara visual.
 
@@ -206,30 +205,24 @@ Catatan Perbandingan ⋄ K-Means: cepat dan efisien, cocok untuk data dengan ben
 
 1. Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani. An Introduction to Statistical Learning (2nd Edition). Springer, 2021. ⋄ Bab 10: Unsupervised Learning - membahas clustering dan metode PCA. ⋄
 
-```python
 Tersedia gratis di: https://www.statlearning.com/
-```
+
 
 2. Google Developers Machine Learning Crash Course: ⋄ Materi interaktif dengan visualisasi untuk pemula. ⋄
 
-```python
 https://developers.google.com/machine-learning/crash-course
-```
+
 
 3. Scikit-learn documentation (official): ⋄ Penjelasan dan dokumentasi lengkap untuk semua algoritma clustering. ⋄
 
-```python
 https://scikit-learn.org/stable/modules/clustering.html
-```
+
 
 4. YouTube - StatQuest by Josh Starmer: ⋄ Video penjelasan sangat jernih untuk K-Means dan hierarchical clustering. ⋄
 
-```python
 K-Means: https://youtu.be/4b5d3muPQmA
-```
+
 
 ⋄
 
-```python
 Hierarchical Clustering: https://youtu.be/7xHsRkOdVwo
-```

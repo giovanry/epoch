@@ -36,9 +36,8 @@ Sebuah jaringan CNN terdiri dari beberapa lapisan utama yang bekerja bersama unt
 
 (CNN) Arsitektur Dasar Deep Learning dan diteruskan ke lapisan dense seperti pada MLP untuk prediksi akhir. Struktur umum CNN dapat divisualisasikan sebagai berikut:
 
-```python
 Input Image \to [Conv \to ReLU \to Pool]\times n \to Flatten \to Dense \to Output
-```
+
 
 Contoh jaringan CNN pada dataset MNIST (citra digit 28x28): ⋄ Conv2D: 32 filter 3x3 ⋄ ReLU ⋄ MaxPooling 2x2 ⋄ Conv2D: 64 filter 3x3 ⋄ ReLU ⋄ MaxPooling 2x2 ⋄ Flatten ⋄ Dense: 128 neuron ⋄ Output layer: 10 neuron (softmax)
 
@@ -74,33 +73,33 @@ from torchvision import datasets, transforms
 from torch.utils.data import DataLoader
 # Transformasi data: normalisasi ke [0,1] dan ubah ke tensor
 transform = transforms.Compose([
-transforms.ToTensor()
+    transforms.ToTensor()
 ])
 # Load dataset MNIST
 train_data = datasets.MNIST(root='./data',
-train=True, download=True, transform=transform)
+    train=True, download=True, transform=transform)
 test_data = datasets.MNIST(root='./data',
-train=False, download=True, transform=transform)
+    train=False, download=True, transform=transform)
 train_loader = DataLoader(train_data, batch_size=64, shuffle=True)
 test_loader = DataLoader(test_data, batch_size=64)
 # Definisi CNN
 class CNN(nn.Module):
-def __init__(self):
-super(CNN, self).__init__()
-self.conv1 = nn.Conv2d(1, 32, 3)
-# input channel 1 (grayscale), output 32
-self.pool = nn.MaxPool2d(2, 2)
-self.conv2 = nn.Conv2d(32, 64, 3)
-self.fc1 = nn.Linear(64 * 5 * 5, 128)
-self.fc2 = nn.Linear(128, 10)
-def forward(self, x):
-x = self.pool(F.relu(self.conv1(x)))
-# [batch, 32, 13, 13]
-x = self.pool(F.relu(self.conv2(x)))
-# [batch, 64, 5, 5]
-x = x.view(-1, 64 * 5 * 5)
-# Flatten
-x = F.relu(self.fc1(x))
+    def __init__(self):
+        super(CNN, self).__init__()
+        self.conv1 = nn.Conv2d(1, 32, 3)
+        # input channel 1 (grayscale), output 32
+        self.pool = nn.MaxPool2d(2, 2)
+        self.conv2 = nn.Conv2d(32, 64, 3)
+        self.fc1 = nn.Linear(64 * 5 * 5, 128)
+        self.fc2 = nn.Linear(128, 10)
+    def forward(self, x):
+        x = self.pool(F.relu(self.conv1(x)))
+        # [batch, 32, 13, 13]
+        x = self.pool(F.relu(self.conv2(x)))
+        # [batch, 64, 5, 5]
+        x = x.view(-1, 64 * 5 * 5)
+        # Flatten
+        x = F.relu(self.fc1(x))
 ```
 
 ```python
@@ -112,15 +111,15 @@ criterion = nn.CrossEntropyLoss()
 optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
 # Training loop (sederhana)
 for epoch in range(5):
-running_loss = 0.0
-for images, labels in train_loader:
-optimizer.zero_grad()
-outputs = model(images)
-loss = criterion(outputs, labels)
-loss.backward()
-optimizer.step()
-running_loss += loss.item()
-print(f"Epoch {epoch+1}, Loss: {running_loss/len(train_loader):.4f}")
+    running_loss = 0.0
+    for images, labels in train_loader:
+        optimizer.zero_grad()
+        outputs = model(images)
+        loss = criterion(outputs, labels)
+        loss.backward()
+        optimizer.step()
+        running_loss += loss.item()
+        print(f"Epoch {epoch+1}, Loss: {running_loss/len(train_loader):.4f}")
 ```
 
 Model ini dapat diperluas lebih lanjut dengan menambahkan dropout, batch normalization, atau data augmentation jika dibutuhkan.
@@ -151,16 +150,16 @@ x = np.linspace(0, 100, 1000)
 y = np.sin(x)
 # Normalisasi ke bentuk [batch, time_step, feature]
 def create_sequences(data, seq_length):
-sequences = []
-targets = []
-for i in range(len(data) - seq_length):
-sequences.append(data[i:i+seq_length])
-targets.append(data[i+seq_length])
-return np.array(sequences), np.array(targets)
-SEQ_LEN = 50
-X, Y = create_sequences(y, SEQ_LEN)
-X = X[..., np.newaxis]
-# tambahkan dimensi fitur
+    sequences = []
+    targets = []
+    for i in range(len(data) - seq_length):
+        sequences.append(data[i:i+seq_length])
+        targets.append(data[i+seq_length])
+        return np.array(sequences), np.array(targets)
+    SEQ_LEN = 50
+    X, Y = create_sequences(y, SEQ_LEN)
+    X = X[..., np.newaxis]
+    # tambahkan dimensi fitur
 ```
 
 Sederhana Arsitektur Dasar Deep Learning
@@ -175,18 +174,18 @@ Model RNN dengan PyTorch
 
 ```python
 class SimpleRNN(nn.Module):
-def __init__(self, input_size=1, hidden_size=20, output_size=1):
-super(SimpleRNN, self).__init__()
-self.rnn = nn.RNN(input_size, hidden_size, batch_first=True)
-self.fc = nn.Linear(hidden_size, output_size)
-def forward(self, x):
-out, _ = self.rnn(x)
-out = self.fc(out[:, -1, :])
-# Ambil hanya output terakhir
-return out
-model = SimpleRNN()
-criterion = nn.MSELoss()
-optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
+    def __init__(self, input_size=1, hidden_size=20, output_size=1):
+        super(SimpleRNN, self).__init__()
+        self.rnn = nn.RNN(input_size, hidden_size, batch_first=True)
+        self.fc = nn.Linear(hidden_size, output_size)
+    def forward(self, x):
+        out, _ = self.rnn(x)
+        out = self.fc(out[:, -1, :])
+        # Ambil hanya output terakhir
+        return out
+        model = SimpleRNN()
+        criterion = nn.MSELoss()
+        optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
 ```
 
 Training Model
@@ -194,13 +193,13 @@ Training Model
 ```python
 EPOCHS = 30
 for epoch in range(EPOCHS):
-output = model(X_tensor)
-loss = criterion(output, Y_tensor)
-optimizer.zero_grad()
-loss.backward()
-optimizer.step()
-if epoch % 5 == 0:
-print(f"Epoch {epoch}, Loss: {loss.item():.4f}")
+    output = model(X_tensor)
+    loss = criterion(output, Y_tensor)
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+    if epoch % 5 == 0:
+        print(f"Epoch {epoch}, Loss: {loss.item():.4f}")
 ```
 
 Plot Hasil Prediksi
@@ -248,34 +247,34 @@ x = np.linspace(0, 100, 1000)
 y = np.sin(x)
 # Membuat sequence input dan target
 def create_sequences(data, seq_len):
-X = []
-Y = []
-for i in range(len(data) - seq_len):
-X.append(data[i:i+seq_len])
-Y.append(data[i+seq_len])
-return np.array(X), np.array(Y)
-SEQ_LEN = 50
-X, Y = create_sequences(y, SEQ_LEN)
-# Tambahkan dimensi batch dan fitur
-X = X[..., np.newaxis]
-Y = Y[..., np.newaxis]
-X_tensor = torch.tensor(X, dtype=torch.float32)
-Y_tensor = torch.tensor(Y, dtype=torch.float32)
+    X = []
+    Y = []
+    for i in range(len(data) - seq_len):
+        X.append(data[i:i+seq_len])
+        Y.append(data[i+seq_len])
+        return np.array(X), np.array(Y)
+    SEQ_LEN = 50
+    X, Y = create_sequences(y, SEQ_LEN)
+    # Tambahkan dimensi batch dan fitur
+    X = X[..., np.newaxis]
+    Y = Y[..., np.newaxis]
+    X_tensor = torch.tensor(X, dtype=torch.float32)
+    Y_tensor = torch.tensor(Y, dtype=torch.float32)
 ```
 
 2. Arsitektur LSTM
 
 ```python
 class LSTMModel(nn.Module):
-def __init__(self, input_size=1, hidden_size=50,
-num_layers=1, output_size=1):
-super(LSTMModel, self).__init__()
-self.lstm = nn.LSTM(input_size, hidden_size,
-num_layers, batch_first=True)
-self.fc = nn.Linear(hidden_size, output_size)
-def forward(self, x):
-lstm_out, _ = self.lstm(x)
-# ignore hidden state
+    def __init__(self, input_size=1, hidden_size=50,
+        num_layers=1, output_size=1):
+        super(LSTMModel, self).__init__()
+        self.lstm = nn.LSTM(input_size, hidden_size,
+            num_layers, batch_first=True)
+        self.fc = nn.Linear(hidden_size, output_size)
+    def forward(self, x):
+        lstm_out, _ = self.lstm(x)
+        # ignore hidden state
 ```
 
 ```python
@@ -292,13 +291,13 @@ criterion = nn.MSELoss()
 optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
 EPOCHS = 30
 for epoch in range(EPOCHS):
-output = model(X_tensor)
-loss = criterion(output, Y_tensor)
-optimizer.zero_grad()
-loss.backward()
-optimizer.step()
-if epoch % 5 == 0:
-print(f"Epoch {epoch}, Loss: {loss.item():.4f}")
+    output = model(X_tensor)
+    loss = criterion(output, Y_tensor)
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+    if epoch % 5 == 0:
+        print(f"Epoch {epoch}, Loss: {loss.item():.4f}")
 ```
 
 4. Visualisasi Hasil
@@ -307,13 +306,13 @@ print(f"Epoch {epoch}, Loss: {loss.item():.4f}")
 # Prediksi
 model.eval()
 with torch.no_grad():
-predicted = model(X_tensor).numpy()
-plt.figure(figsize=(10,4))
-plt.plot(Y.flatten(), label='Asli')
-plt.plot(predicted.flatten(), label='Prediksi')
-plt.legend()
-plt.title("Prediksi Deret Sinus dengan LSTM")
-plt.show()
+    predicted = model(X_tensor).numpy()
+    plt.figure(figsize=(10,4))
+    plt.plot(Y.flatten(), label='Asli')
+    plt.plot(predicted.flatten(), label='Prediksi')
+    plt.legend()
+    plt.title("Prediksi Deret Sinus dengan LSTM")
+    plt.show()
 ```
 
 Model ini menunjukkan bahwa LSTM mampu menangkap pola berulang dalam data sekuensial dengan memori yang lebih panjang dibandingkan RNN biasa.
@@ -326,17 +325,17 @@ Arsitektur Dasar Deep Learning menggunakan dua buah gate: update gate (zt) dan r
 
 ```python
 class GRUModel(nn.Module):
-def __init__(self, input_size=1,
-hidden_size=50, num_layers=1, output_size=1):
-super(GRUModel, self).__init__()
-self.gru = nn.GRU(input_size, hidden_size,
-num_layers, batch_first=True)
-self.fc = nn.Linear(hidden_size, output_size)
-def forward(self, x):
-out, _ = self.gru(x)
-out = self.fc(out[:, -1, :])
-return out
-model = GRUModel()
+    def __init__(self, input_size=1,
+        hidden_size=50, num_layers=1, output_size=1):
+        super(GRUModel, self).__init__()
+        self.gru = nn.GRU(input_size, hidden_size,
+            num_layers, batch_first=True)
+        self.fc = nn.Linear(hidden_size, output_size)
+    def forward(self, x):
+        out, _ = self.gru(x)
+        out = self.fc(out[:, -1, :])
+        return out
+        model = GRUModel()
 ```
 
 Prosedur pelatihan dan evaluasi sama seperti LSTM. Hasil prediksi dari GRU biasanya cukup sebanding dengan LSTM dalam tugas sederhana seperti ini, namun dengan waktu pelatihan yang sedikit lebih cepat.
@@ -357,9 +356,8 @@ Autoencoder adalah jenis jaringan neural yang dirancang untuk mempelajari repres
 
 Arsitektur Dasar Deep Learning Gambaran umum arsitektur: Input \to Encoder \to Bottleneck \to Decoder \to Reconstruction Autoencoder dilatih untuk meminimalkan loss antara input dan hasil rekonstruksi, biasanya menggunakan Mean Squared Error (MSE): L = 1 n n i=1 (xi -ˆxi)2 Implementasi Autoencoder Sederhana (PyTorch)
 
-```python
 Kita akan membuat Autoencoder untuk dataset MNIST. Data digit (28x28) akan diencode
-```
+
 
 menjadi vektor berdimensi kecil (32) dan kemudian direkonstruksi.
 
@@ -368,37 +366,40 @@ import torch
 import torch.nn as nn
 import torchvision
 import torchvision.transforms as transforms
+
 # 1. Load dataset
 transform = transforms.ToTensor()
-train_dataset = torchvision.datasets.MNIST(root='./data', train=True,
-transform=transform, download=True)
-train_loader = torch.utils.data.DataLoader(train_dataset, batch_size=128, shuffle=Tru
+train_dataset = torchvision.datasets.MNIST(
+    root='./data', train=True, transform=transform, download=True
+)
+train_loader = torch.utils.data.DataLoader(
+    train_dataset, batch_size=128, shuffle=True
+)
+
 # 2. Definisikan arsitektur Autoencoder
 class Autoencoder(nn.Module):
-def __init__(self):
-super().__init__()
-self.encoder = nn.Sequential(
-nn.Flatten(),
-nn.Linear(28*28, 128),
-nn.ReLU(),
-nn.Linear(128, 32),
-nn.ReLU()
-)
-self.decoder = nn.Sequential(
-nn.Linear(32, 128),
-nn.ReLU(),
-nn.Linear(128, 28*28),
-nn.Sigmoid(),
-# karena pixel [0,1]
-nn.Unflatten(1, (1, 28, 28))
-)
-def forward(self, x):
-x = self.encoder(x)
-x = self.decoder(x)
-```
+    def __init__(self):
+        super().__init__()
+        self.encoder = nn.Sequential(
+            nn.Flatten(),
+            nn.Linear(28 * 28, 128),
+            nn.ReLU(),
+            nn.Linear(128, 32),
+            nn.ReLU(),
+        )
+        self.decoder = nn.Sequential(
+            nn.Linear(32, 128),
+            nn.ReLU(),
+            nn.Linear(128, 28 * 28),
+            nn.Sigmoid(),  # karena pixel [0, 1]
+            nn.Unflatten(1, (1, 28, 28)),
+        )
 
-```python
-return x
+    def forward(self, x):
+        x = self.encoder(x)
+        x = self.decoder(x)
+        return x
+
 model = Autoencoder()
 ```
 
@@ -409,13 +410,13 @@ Training Autoencoder
 criterion = nn.MSELoss()
 optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
 for epoch in range(10):
-for img, _ in train_loader:
-output = model(img)
-loss = criterion(output, img)
-optimizer.zero_grad()
-loss.backward()
-optimizer.step()
-print(f"Epoch {epoch+1}, Loss: {loss.item():.4f}")
+    for img, _ in train_loader:
+        output = model(img)
+        loss = criterion(output, img)
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+        print(f"Epoch {epoch+1}, Loss: {loss.item():.4f}")
 ```
 
 Dari hasil training ini, kita telah mendapatkan sebuah model Autoencoder yang dapat mengkodekan/mentransformasikan data asli (gambar ukuran 28 \times 28 = 784 piksel) menjadi vektor berukuran 32. Visualisasi Rekonstruksi
@@ -428,17 +429,17 @@ reconstructed = model(images)
 # Plot asli vs hasil rekonstruksi
 plt.figure(figsize=(10, 4))
 for i in range(6):
-# Original
-plt.subplot(2, 6, i+1)
-plt.imshow(images[i][0].detach().numpy(), cmap='gray')
-plt.axis('off')
-# Reconstructed
-plt.subplot(2, 6, i+7)
-plt.imshow(reconstructed[i][0].detach().numpy(), cmap='gray')
-plt.axis('off')
-plt.suptitle("Original vs Reconstructed")
-plt.tight_layout()
-plt.show()
+    # Original
+    plt.subplot(2, 6, i+1)
+    plt.imshow(images[i][0].detach().numpy(), cmap='gray')
+    plt.axis('off')
+    # Reconstructed
+    plt.subplot(2, 6, i+7)
+    plt.imshow(reconstructed[i][0].detach().numpy(), cmap='gray')
+    plt.axis('off')
+    plt.suptitle("Original vs Reconstructed")
+    plt.tight_layout()
+    plt.show()
 ```
 
 Dari proses di atas, kita akan mendapatkan representasi gambar/citra hasil rekonstruksi dari encoding yang dilakukan oleh Autoencoder yang kita latih. Gambar 5.5
@@ -449,66 +450,54 @@ Arsitektur Dasar Deep Learning Gambar 5.5. Gambar asli vs hasil rekonstruksi dar
 
 menunjukkan contoh perbandingan gambar asli dibandingkan dengan gambar hasil rekonstruksi dari encoding yang dihasilkan Autoencoder. Encoding dari Autoencoder dapat digunakan sebagai representasi fitur untuk tugas lain seperti klasifikasi atau clustering. Namun, karena Autoencoder dilatih tanpa label, representasi ini tidak selalu optimal untuk membedakan kelas. Kita akan mempelajari pendekatan yang lebih efektif dalam modul-modul berikutnya. Referensi dan Bahan Bacaan Lanjutan ⋄ Neural Networks and Deep Learning by Michael Nielsen Buku online yang sangat baik untuk pemula, membahas ANN dan backpropagation secara intuitif.
 
-```python
 http://neuralnetworksanddeeplearning.com/
-```
+
 
 ⋄ Sklearn Neural Network (MLPClassifier) Dokumentasi resmi scikit-learn untuk MLP.
 
-```python
 https://scikit-learn.org/stable/modules/neural_networks_supervised.html
-```
+
 
 ⋄ 3Blue1Brown - Neural Networks Series (YouTube) Visualisasi konsep backpropagation dan jaringan saraf secara menarik.
 
-```python
 https://www.3blue1brown.com/topics/neural-networks
-```
+
 
 ⋄ CS231n - Convolutional Neural Networks for Visual Recognition (Stanford) Materi kuliah klasik dari Stanford, dengan penjelasan rinci dan gambar.
 
-```python
 https://cs231n.github.io/convolutional-networks/
-```
+
 
 ⋄ PyTorch Official - Training a Classifier with CNN Tutorial resmi membuat CNN dengan PyTorch.
 
-```python
 https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html
-```
+
 
 ⋄ Machine Learning Mastery - CNN for Beginners Panduan praktis untuk membangun CNN dari awal.
 
-```python
 https://machinelearningmastery.com/
-```
+
 
 ⋄ Colah's Blog - Understanding LSTM Networks Penjelasan visual dan intuitif mengenai LSTM oleh Christopher Olah.
 
-```python
 https://colah.github.io/posts/2015-08-Understanding-LSTMs/
-```
+
 
 Arsitektur Dasar Deep Learning ⋄ PyTorch Official Tutorials - Sequence Modeling with LSTM/GRU Tutorial resmi PyTorch mengenai penggunaan LSTM dan GRU dalam modeling sekuens.
 
-```python
 https://pytorch.org/tutorials/beginner/nlp/sequence_models_tutorial.html
-```
+
 
 ⋄ Deep Learning Book by Ian Goodfellow (Bab 10) Buku ini menyediakan penjelasan teoretis tentang RNN, LSTM dan GRU.
 
-```python
 https://www.deeplearningbook.org/
-```
+
 
 ⋄ CS231n - Stanford CNN Course (Winter 2020) Meski berfokus pada Computer Vision, banyak bahasan tentang arsitektur neural network yang relevan.
 
-```python
 https://cs231n.github.io/
-```
+
 
 ⋄ Towards Data Science - Blog tentang LSTM dan GRU Artikel-artikel populer tentang penerapan dan penjelasan LSTM dan GRU.
 
-```python
 https://towardsdatascience.com/
-```

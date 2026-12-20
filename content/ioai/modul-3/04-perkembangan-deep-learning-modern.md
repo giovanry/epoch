@@ -60,11 +60,7 @@ Deep learning telah digunakan dalam berbagai aplikasi dunia nyata: ⋄ Kendaraan
 
 Kemajuan deep learning sangat didukung oleh perkembangan teknologi: ⋄ GPU dan TPU: memungkinkan pelatihan jaringan besar dengan lebih cepat ⋄
 
-```python
-Library populer: TensorFlow, Keras, PyTorch membuat pengembangan model
-```
-
-jauh lebih mudah ⋄ Ekosistem: Jupyter Notebook, Google Colab, Hugging Face Transformers, dll.
+Library populer: TensorFlow, Keras, PyTorch membuat pengembangan model jauh lebih mudah ⋄ Ekosistem: Jupyter Notebook, Google Colab, Hugging Face Transformers, dll.
 
 ## 4.10 Representasi Bertingkat
 

@@ -22,9 +22,8 @@ Gradient Descent (GD) adalah algoritma optimasi yang paling umum digunakan dalam
 
 (a) Kontur fungsi loss (b) Permukaan 3D loss Gambar 6.1. Visualisasi fungsi loss dan proses optimasi dengan Gradient Descent. ⋄ Langkah yang terlalu besar bisa melampaui minimum, sedangkan terlalu kecil membuat proses lambat. ⋄
 
-```python
 Optimizer seperti ADAM menggabungkan momentum dan adaptasi ukuran langkah
-```
+
 
 agar lebih stabil dan cepat. Batch Gradient Descent Pada batch gradient descent, seluruh data digunakan untuk menghitung gradien sebelum parameter diperbarui. Ini membuat proses stabil namun bisa sangat lambat untuk dataset besar. Contoh Python:
 
@@ -32,16 +31,16 @@ agar lebih stabil dan cepat. Batch Gradient Descent Pada batch gradient descent,
 import numpy as np
 # fungsi: f(x) = (x - 3)^2
 def f(x):
-return (x - 3)**2
+    return (x - 3)**2
 # turunan: f'(x) = 2(x - 3)
 def grad_f(x):
-return 2 * (x - 3)
+    return 2 * (x - 3)
 # inisialisasi
 x = 0.0
 eta = 0.1
 history = []
 for i in range(20):
-x = x - eta * grad_f(x)
+    x = x - eta * grad_f(x)
 ```
 
 Gambar 6.2. Lintasan Gradient Descent pada permukaan kontur loss.
@@ -61,11 +60,11 @@ w = 0.0
 # inisialisasi bobot
 eta = 0.05
 for epoch in range(10):
-for i in range(100):
-xi, yi = X[i], y[i]
-grad = 2 * (w * xi - yi) * xi
-w -= eta * grad
-print("Bobot w mendekati:", w)
+    for i in range(100):
+        xi, yi = X[i], y[i]
+        grad = 2 * (w * xi - yi) * xi
+        w -= eta * grad
+        print("Bobot w mendekati:", w)
 ```
 
 Mini-batch Gradient Descent Mini-batch GD adalah kompromi antara batch dan SGD. Data dibagi dalam batch kecil (misal 32 atau 64), dan parameter diperbarui per batch.
@@ -78,14 +77,14 @@ Gambar 6.3. Ilustrasi momentum (sumber: scaler.com)
 
 ```python
 for epoch in range(10):
-perm = np.random.permutation(len(X))
-X_shuffled = X[perm]
-y_shuffled = y[perm]
-for i in range(0, len(X), batch_size):
-xb = X_shuffled[i:i+batch_size]
-yb = y_shuffled[i:i+batch_size]
-grad = 2 * np.mean((w * xb - yb) * xb)
-w -= eta * grad
+    perm = np.random.permutation(len(X))
+    X_shuffled = X[perm]
+    y_shuffled = y[perm]
+    for i in range(0, len(X), batch_size):
+        xb = X_shuffled[i:i+batch_size]
+        yb = y_shuffled[i:i+batch_size]
+        grad = 2 * np.mean((w * xb - yb) * xb)
+        w -= eta * grad
 ```
 
 Momentum Salah satu kelemahan dari metode gradient descent standar adalah kecepatannya yang lambat saat menghadapi lembah yang sempit dan curam dalam satu arah, namun datar pada arah lainnya (contohnya: fungsi kerugian berbentuk seperti mangkuk memanjang). Dalam situasi seperti ini, GD bisa berosilasi maju-mundur di sepanjang arah curam dan bergerak sangat lambat ke arah minimum global. Momentum adalah teknik yang diperkenalkan untuk mengurangi osilasi dan mempercepat konvergensi. Idenya mirip seperti fisika klasik: saat bola menggelinding ke bawah lereng, kecepatannya akan bertambah karena momentum. Dengan momentum, kita tidak hanya mempertimbangkan gradien saat ini, tetapi juga "kecepatan" dari langkah-langkah sebelumnya. Ini membuat pergerakan ke arah gradien menjadi lebih mulus dan cepat, terutama dalam lembah sempit atau permukaan loss yang bergelombang. Gambar 6.3 menunjukkan ilustrasi dampak penerapan momentum terhadap proses optimasi. Rumus: vt = \gammavt-1 + \eta\nabla f
@@ -104,12 +103,12 @@ eta = 0.05
 gamma = 0.9
 # momentum coefficient
 for epoch in range(10):
-for i in range(100):
-xi, yi = X[i], y[i]
-grad = 2 * (w * xi - yi) * xi
-v = gamma * v + eta * grad
-w -= v
-print("Bobot akhir:", w)
+    for i in range(100):
+        xi, yi = X[i], y[i]
+        grad = 2 * (w * xi - yi) * xi
+        v = gamma * v + eta * grad
+        w -= v
+        print("Bobot akhir:", w)
 ```
 
 ## 6.2 Algoritma Optimasi Modern
@@ -120,21 +119,22 @@ Gt = Gt-1 + g2 t \thetat+1 = \thetat - \eta \sqrt{}Gt + ϵgt Kelebihan: Efektif 
 
 6.3. Pembagian Dataset: Latih, Validasi, dan Uji Contoh Implementasi Adam di Python Untuk ilustrasi sederhana: Catatan: Biasanya Adam digunakan melalui library
 
-```python
 seperti PyTorch atau TensorFlow.
+
+```python
 m, v = 0, 0
 beta1, beta2 = 0.9, 0.999
 epsilon = 1e-8
 w = 0.0
 for t in range(1, 101):
-g = 2 * (w - 3)
-# grad dari f(w) = (w - 3)^2
-m = beta1 * m + (1 - beta1) * g
-v = beta2 * v + (1 - beta2) * g**2
-m_hat = m / (1 - beta1**t)
-v_hat = v / (1 - beta2**t)
-w -= 0.1 * m_hat / (np.sqrt(v_hat) + epsilon)
-print("Estimasi w mendekati:", w)
+    g = 2 * (w - 3)
+    # grad dari f(w) = (w - 3)^2
+    m = beta1 * m + (1 - beta1) * g
+    v = beta2 * v + (1 - beta2) * g**2
+    m_hat = m / (1 - beta1**t)
+    v_hat = v / (1 - beta2**t)
+    w -= 0.1 * m_hat / (np.sqrt(v_hat) + epsilon)
+    print("Estimasi w mendekati:", w)
 ```
 
 ## 6.3 Pembagian Dataset: Latih, Validasi, dan Uji
@@ -186,20 +186,19 @@ kf = KFold(n_splits=5, shuffle=True, random_state=42)
 # kf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 scores = []
 for train_index, val_index in kf.split(X):
-X_train, X_val = X[train_index], X[val_index]
-y_train, y_val = y[train_index], y[val_index]
-model = LogisticRegression(max_iter=1000)
-model.fit(X_train, y_train)
-y_pred = model.predict(X_val)
-scores.append(accuracy_score(y_val, y_pred))
-print("Akurasi rata-rata:", np.mean(scores))
+    X_train, X_val = X[train_index], X[val_index]
+    y_train, y_val = y[train_index], y[val_index]
+    model = LogisticRegression(max_iter=1000)
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_val)
+    scores.append(accuracy_score(y_val, y_pred))
+    print("Akurasi rata-rata:", np.mean(scores))
 ```
 
 > **Catatan:** Kapan dan Mengapa Menggunakan Cross-Validation Cross-validation sangat berguna ketika ukuran dataset terbatas. Dengan membagi data menjadi beberapa lipatan, kita dapat: ⋄ Menggunakan seluruh data untuk pelatihan dan evaluasi secara bergantian ⋄ Mendapatkan estimasi performa model yang lebih stabil dan tidak bergantung pada satu pembagian tertentu ⋄ Menghindari bias evaluasi yang dapat terjadi jika kita hanya mengandalkan satu
 
-```python
 train/test split
-```
+
 
 Namun, perlu diperhatikan bahwa: ⋄ Cross-validation memerlukan waktu komputasi yang lebih besar, karena model dilatih berulang kali sebanyak jumlah lipatan (k). ⋄ Oleh karena itu, CV sebaiknya digunakan saat dataset cukup kecil atau saat kita
 
@@ -222,9 +221,8 @@ print("Akurasi terbaik:", grid.best_score_)
 
 Random Search Daripada mencoba semua kombinasi, random search mencoba kombinasi secara acak dari ruang parameter yang telah ditentukan. Ini lebih efisien saat ruang parameter besar. Bayesian Optimization (Lanjutan) Merupakan pendekatan yang lebih cerdas dengan memodelkan fungsi objektif (misalnya akurasi) dan memilih kombinasi hyperparameter berdasarkan prediksi performa terbaik.
 
-```python
 Contoh tools: Optuna, Hyperopt, skopt.
-```
+
 
 ## 6.6 Underfitting dan Overfitting
 
@@ -259,31 +257,27 @@ plt.show()
 
 Referensi dan Bahan Bacaan Lanjutan Untuk mempelajari lebih lanjut tentang optimasi, overfitting, hyperparameter tuning, dan teknik pelatihan model lainnya, berikut beberapa sumber yang direkomendasikan: ⋄ Deep Learning Book - Ian Goodfellow, Yoshua Bengio, Aaron Courville Bab 8 membahas algoritma optimasi berbasis gradient descent dan variannya.
 
-```python
 https://www.deeplearningbook.org/
-```
+
 
 ⋄ CS231n: Optimization for Training Deep Models (Stanford University) Penjelasan singkat dan visual tentang gradient descent, momentum, RMSprop, Adam.
 
-```python
 https://cs231n.github.io/optimization-1/
-```
+
 
 ⋄ Scikit-learn User Guide: Model Evaluation and Tuning Panduan tentang cross-validation, grid search, dan hyperparameter tuning.
 
-```python
 https://scikit-learn.org/stable/model_selection.html
-```
+
 
 ⋄ Google Developers - Machine Learning Crash Course: Generalization Materi interaktif tentang overfitting, underfitting, dan generalisasi.
 
-```python
 https://developers.google.com/machine-learning/crash-course/generalization/
+
+```python
 video-lecture
 ```
 
 ⋄ Machine Learning Mastery - Tutorials and Guides Artikel dan contoh Python praktis untuk evaluasi dan tuning model.
 
-```python
 https://machinelearningmastery.com/
-```

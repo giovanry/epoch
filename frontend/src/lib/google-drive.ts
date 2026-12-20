@@ -160,6 +160,13 @@ export async function loadNotebookFromDrive(userId: string, driveFileId: string)
   return res.data;
 }
 
+export async function deleteNotebookFromDrive(userId: string, driveFileId: string) {
+  const tokens = await getGoogleTokensForUser(userId);
+  if (!tokens) return;
+  const drive = buildDriveClient(tokens.accessToken, tokens.refreshToken);
+  await drive.files.delete({ fileId: driveFileId }).catch(() => null);
+}
+
 export function getColabLink(driveFileId: string): string {
   return `https://colab.research.google.com/drive/${driveFileId}`;
 }

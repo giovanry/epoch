@@ -80,9 +80,8 @@ Kombinatorika membantu menghitung jumlah kemungkinan dalam situasi kompleks tanp
 
 = 36 Hasil: P (A terpilih) = 36 120 = 0.3 Contoh 2: Menyusun Kata dari Huruf
 
-```python
 Dari huruf-huruf dalam kata STATISTIK, akan dibentuk kata baru sepanjang 5 huruf.
-```
+
 
 Berapa peluang bahwa huruf pertama adalah 'S'? Langkah 1: Hitung total kemungkinan kata 5 huruf dari huruf-huruf tersebut. Huruf-huruf dalam "STATISTIK" terdiri dari: - S: 2 buah - T: 3 buah - A, I, K: masing-masing 1 buah Karena huruf ada yang berulang, kita harus gunakan teknik permutasi dengan pengulangan. Tapi karena kombinatorika eksak dari multiset ini cukup rumit, kita sederhanakan dengan asumsi: - Kita ambil 5 huruf secara acak dari huruf-huruf tersebut (tanpa memperhatikan urutan duplikat) - Kita hitung total kemungkinan permutasi dari 5 huruf (tanpa duplikat) Langkah 2: Hitung jumlah cara memilih dan menyusun kata dengan huruf pertama adalah S:
 
